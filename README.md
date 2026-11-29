@@ -1,1 +1,60 @@
-# lysen
+# LYSEN · A Creative Sanctuary
+
+**Site:** https://emillydesign.github.io/lysen/
+
+Estúdio de **Emilly Pesamosca Urbano**, AI-Driven Designer Gráfico e Web (Porto Alegre, RS). Sites e identidades visuais com design sensível, guiado por estratégia e acelerado por Inteligência Artificial.
+
+## O nome
+- **Ly:** assinatura pessoal, vem de Emilly.
+- **Sen (泉):** em japonês, *fonte* ou *nascente de água*, o mesmo caractere de *onsen*.
+
+LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilidades, onde ideias encontram espaço para florescer. A água representa fluidez e movimento, a natureza representa crescimento e autenticidade, e o santuário é o espaço acolhedor onde tudo isso acontece.
+
+## Paleta de cores
+| Cor | Hex | Uso no site |
+|---|---|---|
+| Dark green | `#0A3323` | Fundo principal |
+| Moss green | `#839958` | Detalhes, etiquetas e marcadores |
+| Beige | `#F7F4D5` | Textos e seções claras |
+| Rosy brown | `#D3968C` | Botões e destaques |
+| Midnight green | `#105666` | Seções alternadas |
+
+## Identidade visual
+- **Vibe:** fresca, viva, natural e refrescante (nada quente ou doce).
+- **Símbolos:** ninfeias (lírios-d'água), reflexos de luz na água, ondulações e formas orgânicas.
+- **Tipografia:** Fraunces para títulos (elegante, serifada) e Inter para textos (limpa, moderna).
+- **Banner:** cachoeira na floresta com ninfeias, em tela cheia, sem textos, com gradiente verde e partículas brilhando suavemente.
+
+## Estrutura do site
+1. **Banner** em tela cheia, com o menu escondido até rolar a página
+2. **Sobre:** apresentação da Emilly e a história do nome
+3. **Serviços:** entradas e planos
+4. **Processo:** Conversa → Conceito → Criação → Florescer
+5. **Trajetória:** experiência e formação
+6. **Contato:** e-mail e LinkedIn
+
+## Serviços e preços
+**Para começar** (o valor é abatido se o cliente fechar um plano)
+- Conceito de página: R$ 50
+- Conceito de logo + busca de nome: R$ 75
+
+**Planos**
+- 🌱 **Nascente:** site simples a partir de 3 modelos base, personalizado. R$ 350
+- 🪷 **Essência:** identidade visual (cores, logo e tipografia) para quem já tem nome e conceito, com até 3 rodadas de ajustes. R$ 350
+- 🌊 **Santuário:** identidade visual + site integrado. R$ 600
+- ✨ **Santuário Completo:** marca do zero (conceito, nome, logo, identidade), site de até 3 páginas + 3 posts promocionais. R$ 750
+
+## Trajetória
+- **AI-Driven Designer Gráfico e Web, SMW** (out/2026 até hoje)
+- **Auxiliar de Design Gráfico e Web, SMW** (mai/2026 a out/2026)
+- **Tecnóloga em Design Gráfico, UNINTER** (2024 a 2026)
+- **Certificados UNINTER:** UX Design (2025) e Língua Inglesa (2024–2025)
+- **Ferramentas:** Claude Code, Gemini, ChatGPT Codex, Lovable, GitHub
+
+## Contato
+- E-mail: emillyurbanoo@gmail.com
+- LinkedIn: https://www.linkedin.com/in/emillyurbano6257
+
+## Pendências
+- Adicionar WhatsApp
+- Seção de portfólio (quando houver projetos)
