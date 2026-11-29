@@ -22,8 +22,8 @@ a{color:inherit;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--beige);border:1px solid rgba(247,244,213,.3)}
 .btn.ghost:hover{border-color:var(--rose);color:var(--rose)}
 /* nav */
-nav{position:fixed;inset:0 0 auto;z-index:10;transition:.3s}
-nav.s{background:rgba(6,37,26,.85);backdrop-filter:blur(12px)}
+nav{position:fixed;inset:0 0 auto;z-index:10;transition:.4s;transform:translateY(-100%);opacity:0}
+nav.s{background:rgba(6,37,26,.85);backdrop-filter:blur(12px);transform:none;opacity:1}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
 .logo{font-family:Fraunces,serif;font-size:1.5rem;letter-spacing:.25em;display:flex;align-items:center;gap:10px}
 .logo svg{width:28px}
@@ -32,7 +32,8 @@ nav ul a{opacity:.8}nav ul a:hover{opacity:1;color:var(--rose)}
 @media(max-width:760px){nav ul{display:none}}
 /* hero */
 .hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
- background:radial-gradient(ellipse at 50% 120%,var(--mid) 0%,var(--dark) 55%,var(--deep) 100%)}
+ background:linear-gradient(180deg,rgba(6,37,26,.35) 0%,rgba(6,37,26,.2) 45%,rgba(10,51,35,.95) 100%),url(banner.webp) center/cover no-repeat}
+.hero h1,.hero p{text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .ripples{position:absolute;left:50%;bottom:-10%;transform:translateX(-50%);width:1100px;max-width:200vw;opacity:.35}
 .ripples ellipse{fill:none;stroke:var(--beige);stroke-width:1;transform-origin:center;animation:rip 8s linear infinite;opacity:0}
 .ripples ellipse:nth-child(2){animation-delay:2s}.ripples ellipse:nth-child(3){animation-delay:4s}.ripples ellipse:nth-child(4){animation-delay:6s}
@@ -130,7 +131,6 @@ footer{padding:32px 0;text-align:center;font-size:.8rem;opacity:.6;background:va
 </div></nav>
 
 <header class="hero">
-  <svg class="ripples" viewBox="0 0 1100 400"><ellipse cx="550" cy="200" rx="550" ry="180"/><ellipse cx="550" cy="200" rx="550" ry="180"/><ellipse cx="550" cy="200" rx="550" ry="180"/><ellipse cx="550" cy="200" rx="550" ry="180"/></svg>
   <div id="sparks"></div>
   <div class="hero-in">
     <svg class="lotus"><use href="#lotus"/></svg>
@@ -223,7 +223,7 @@ footer{padding:32px 0;text-align:center;font-size:.8rem;opacity:.6;background:va
 <footer>© 2026 LYSEN · A Creative Sanctuary · Emilly Pesamosca Urbano</footer>
 
 <script>
-const n=document.getElementById('nav');addEventListener('scroll',()=>n.classList.toggle('s',scrollY>40));
+const n=document.getElementById('nav');addEventListener('scroll',()=>n.classList.toggle('s',scrollY>innerHeight*.85));
 const s=document.getElementById('sparks');for(let i=0;i<26;i++){const d=document.createElement('i');d.className='spark';d.style.left=Math.random()*100+'%';d.style.top=40+Math.random()*60+'%';d.style.animationDelay=Math.random()*3+'s';d.style.animationDuration=2+Math.random()*3+'s';s.appendChild(d)}
 const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>o.observe(el));
