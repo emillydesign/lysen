@@ -2,7 +2,7 @@
 
 **Site:** https://emillydesign.github.io/lysen/
 
-Estúdio de **Emilly Pesamosca Urbano**, AI-Driven Designer Gráfico e Web (Porto Alegre, RS). Sites e identidades visuais com design sensível, guiado por estratégia e acelerado por Inteligência Artificial.
+Estúdio de **Emilly Pesamosca Urbano**, AI-Driven Designer Gráfico e Web. Sites e identidades visuais com design sensível, guiado por estratégia e acelerado por Inteligência Artificial.
 
 ## O nome
 - **Ly:** assinatura pessoal, vem de Emilly.
@@ -52,9 +52,8 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 - **Ferramentas:** Claude Code, Gemini, ChatGPT Codex, Lovable, GitHub
 
 ## Contato
-- E-mail: emillyurbanoo@gmail.com
+- E-mail: lysen.estudio@gmail.com
 - LinkedIn: https://www.linkedin.com/in/emillyurbano6257
 
 ## Pendências
-- Adicionar WhatsApp
 - Seção de portfólio (quando houver projetos)
