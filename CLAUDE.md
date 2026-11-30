@@ -1,0 +1,34 @@
+# Site LYSEN (Emilly Urbano, AI-Driven Designer Gráfico e Web)
+
+## Regras obrigatórias
+- Só mexer no repositório **emillydesign/lysen**. Nunca usar outras contas do GitHub, conectores ou extensões ligadas ao Claude.
+- Nunca enviar notificações ou solicitações para dispositivos, navegadores ou contas conectadas.
+- Não instalar nada (sem git). Usar o mínimo de tokens, mantendo o site bonito.
+- Responder em português.
+
+## Publicar (sem git, pela API do GitHub)
+O token fica em `%USERPROFILE%\.lysen-token` (nunca mostrar o conteúdo). Antes de editar, baixar a versão atual do repositório, porque ele pode ter sido editado em outro PC.
+
+```powershell
+$t=(Get-Content "$env:USERPROFILE\.lysen-token" -Raw).Trim()
+$h=@{Authorization="Bearer $t";"User-Agent"="lysen";Accept="application/vnd.github+json"}
+$f="index.html"; $u="https://api.github.com/repos/emillydesign/lysen/contents/$f"
+$sha=$null; try{$sha=(Invoke-RestMethod $u -Headers $h).sha}catch{}
+$b=@{message="Atualização";content=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\$f"))}
+if($sha){$b.sha=$sha}
+Invoke-RestMethod $u -Method Put -Headers $h -Body ($b|ConvertTo-Json) -ContentType "application/json"
+```
+Site no ar: https://emillydesign.github.io/lysen/
+
+## Marca
+- Nome: LYSEN = "Ly" (Emilly) + "sen" (泉, nascente em japonês). Slogan: "A Creative Sanctuary".
+- Paleta: #0A3323 dark green · #839958 moss · #F7F4D5 beige · #D3968C rosy brown · #105666 midnight green.
+- Fontes: Fraunces (títulos) + Inter (texto).
+- Banner: banner2.webp em tela cheia, sem textos, com gradiente verde e partículas; o menu só aparece depois de rolar além do banner.
+
+## Preços (definidos pela Emilly, não alterar sem pedido)
+- Entrada (abatidos ao fechar um plano): conceito de página R$ 50 · conceito de logo + nome R$ 75
+- Planos: Nascente (site simples, 3 modelos) R$ 350 · Essência (identidade para quem já tem nome/conceito, até 3 ajustes) R$ 350 · Santuário (identidade + site) R$ 600 · Santuário Completo (tudo do zero + site até 3 páginas + 3 posts) R$ 750
+
+## Contato
+emillyurbanoo@gmail.com · linkedin.com/in/emillyurbano6257 (WhatsApp ainda não informado)
