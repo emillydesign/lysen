@@ -25,7 +25,7 @@ Site no ar: https://emillydesign.github.io/lysen/
 - Nome: LYSEN = "Ly" (Emilly) + "sen" (泉, nascente em japonês). Slogan: "A Creative Sanctuary".
 - Paleta: #0A3323 dark green · #839958 moss · #F7F4D5 beige · #D3968C rosy brown · #105666 midnight green.
 - Fontes: Lysen Script Regular (títulos) + Lysen Text Regular (textos), hospedadas localmente em `LysenScript-Regular.woff` e `LysenText-Regular.woff`. Usar o mesmo desenho e espaçamento em todas as palavras, sem tratamento especial para “Lysen”. Logo: icon.png (símbolo bege transparente), favicon.png (símbolo rosé).
-- Banner: `banner.gif` animado em loop, com `banner2.webp` como alternativa estática para movimento reduzido e economia de dados. Em tela cheia, sem textos, com uma camada suave de azul-petróleo, preservando a cor da água, e partículas discretas; o menu só aparece depois de rolar além do banner.
+- Banner: `banner2.webp` estático e nítido, em tela cheia, sem textos, com uma camada suave de azul-petróleo, preservando a cor da água, e partículas discretas; o menu só aparece depois de rolar além do banner.
 
 ## Preços (definidos pela Emilly, não alterar sem pedido)
 - Entrada (abatidos ao fechar um plano): conceito de página R$ 50 · conceito de logo + nome R$ 75
@@ -33,3 +33,7 @@ Site no ar: https://emillydesign.github.io/lysen/
 
 ## Contato
 lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade/endereço, telefone/WhatsApp ou e-mail pessoal)
+
+## Animação do banner
+- O GIF por deformação local da foto foi rejeitado: distorcia pedras, folhas e água e criava movimento de vai-e-volta. Não repetir essa abordagem nem publicar uma animação sem avaliar visualmente a naturalidade.
+- Manter a imagem estática com a camada azul suave até existir uma animação convincente e aprovada. Não usar serviços externos sem autorização da usuária.
