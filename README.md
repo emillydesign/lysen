@@ -22,7 +22,7 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 ## Identidade visual
 - **Vibe:** fresca, viva, natural e refrescante (nada quente ou doce).
 - **Símbolos:** ninfeias (lírios-d'água), reflexos de luz na água, ondulações e formas orgânicas.
-- **Tipografia:** Fraunces para títulos (elegante, serifada) e Inter para textos (limpa, moderna).
+- **Tipografia:** Pacifico para títulos (script, combina com a logo) e Nunito para textos (arredondada e leve).
 - **Banner:** cachoeira na floresta com ninfeias, em tela cheia, sem textos, com gradiente verde e partículas brilhando suavemente.
 
 ## Estrutura do site
