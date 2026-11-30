@@ -34,7 +34,7 @@ nav ul a{opacity:.8}nav ul a:hover{opacity:1;color:var(--rose)}
 @media(max-width:760px){nav ul{display:none}}
 /* hero */
 .hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
- background:linear-gradient(180deg,rgba(6,37,26,.35) 0%,rgba(6,37,26,.2) 45%,rgba(10,51,35,.95) 100%),url(banner2.webp) center/cover no-repeat}
+ background:linear-gradient(180deg,rgba(4,22,33,.10) 0%,rgba(8,55,74,.06) 48%,rgba(8,50,67,.12) 80%,rgba(10,51,35,.62) 100%),url(banner2.webp) center/cover no-repeat}
 .hero h1,.hero p{text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .ripples{position:absolute;left:50%;bottom:-10%;transform:translateX(-50%);width:1100px;max-width:200vw;opacity:.35}
 .ripples ellipse{fill:none;stroke:var(--beige);stroke-width:1;transform-origin:center;animation:rip 8s linear infinite;opacity:0}
@@ -42,7 +42,7 @@ nav ul a{opacity:.8}nav ul a:hover{opacity:1;color:var(--rose)}
 @keyframes rip{0%{transform:scale(.1);opacity:.9}100%{transform:scale(1);opacity:0}}
 #sparks{position:absolute;inset:0;animation:fin 2.5s ease-out both}
 @keyframes fin{from{opacity:0}}
-.spark{opacity:0;position:absolute;width:4px;height:4px;border-radius:50%;background:#fff6c8;box-shadow:0 0 12px 3px rgba(255,236,170,.7);animation:tw 3s ease-in-out infinite}
+.spark{opacity:0;position:absolute;width:4px;height:4px;border-radius:50%;background:#def6fa;box-shadow:0 0 10px 2px rgba(153,216,235,.4);animation:tw 3s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 .hero-in{position:relative;z-index:2;padding:120px 24px 80px}
 .lotus{width:90px;margin:0 auto 28px;animation:float 6s ease-in-out infinite}
@@ -117,6 +117,7 @@ footer{padding:32px 0;text-align:center;font-size:.8rem;opacity:.6;background:va
 .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media(min-width:1001px){.plan h3{min-height:2.8em}.plan .d{min-height:5.1em}}
+@media(max-width:760px){.hero{background-position:72% center}}
 </style>
 </head>
 <body>
