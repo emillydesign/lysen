@@ -25,7 +25,7 @@ Site no ar: https://emillydesign.github.io/lysen/
 - Nome: LYSEN = "Ly" (Emilly) + "sen" (泉, nascente em japonês). Slogan: "A Creative Sanctuary".
 - Paleta: #0A3323 dark green · #839958 moss · #F7F4D5 beige · #D3968C rosy brown · #105666 midnight green.
 - Fontes: Lysen Script Regular (títulos) + Lysen Text Regular (textos), hospedadas localmente em `LysenScript-Regular.woff` e `LysenText-Regular.woff`. Usar o mesmo desenho e espaçamento em todas as palavras, sem tratamento especial para “Lysen”. Logo: icon.png (símbolo bege transparente), favicon.png (símbolo rosé).
-- Banner: `banner2.webp` estático e nítido, em tela cheia, sem textos, com uma camada suave de azul-petróleo, preservando a cor da água, e partículas discretas; o menu só aparece depois de rolar além do banner.
+- Banner: `banner2.webp` estático e nítido, em tela cheia, sem textos, com uma camada suave de azul-petróleo, preservando a cor da água, e vagalumes suaves desenhados em canvas; o menu só aparece depois de rolar além do banner.
 
 ## Preços (definidos pela Emilly, não alterar sem pedido)
 - Entrada (abatidos ao fechar um plano): conceito de página R$ 50 · conceito de logo + nome R$ 75
@@ -37,3 +37,7 @@ lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade
 ## Animação do banner
 - O GIF por deformação local da foto foi rejeitado: distorcia pedras, folhas e água e criava movimento de vai-e-volta. Não repetir essa abordagem nem publicar uma animação sem avaliar visualmente a naturalidade.
 - Manter a imagem estática com a camada azul suave até existir uma animação convincente e aprovada. Não usar serviços externos sem autorização da usuária.
+
+## Cabeçalho e atmosfera
+- Barra fixa de 72 px: símbolo `icon.png` sem nome escrito, em destaque à esquerda; links maiores. No celular, menu expansível sobreposto, sem alterar a altura da barra.
+- Vagalumes no banner e atrás do menu, com abdômen luminoso alongado, asas discretas, brilho independente e voo em curvas suaves. Desenho local, sem bibliotecas externas; interrompido fora da tela, em aba oculta e com movimento reduzido. A fotografia permanece estática.
