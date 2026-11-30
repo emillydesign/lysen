@@ -23,7 +23,7 @@ Site no ar: https://emillydesign.github.io/lysen/
 ## Marca
 - Nome: LYSEN = "Ly" (Emilly) + "sen" (泉, nascente em japonês). Slogan: "A Creative Sanctuary".
 - Paleta: #0A3323 dark green · #839958 moss · #F7F4D5 beige · #D3968C rosy brown · #105666 midnight green.
-- Fontes: Fraunces (títulos) + Inter (texto).
+- Fontes: Pacifico (títulos) + Nunito (texto). Logo: icon.png (símbolo bege transparente), favicon.png (símbolo rosé).
 - Banner: banner2.webp em tela cheia, sem textos, com gradiente verde e partículas; o menu só aparece depois de rolar além do banner.
 
 ## Preços (definidos pela Emilly, não alterar sem pedido)
