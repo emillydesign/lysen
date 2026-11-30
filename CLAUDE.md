@@ -31,4 +31,4 @@ Site no ar: https://emillydesign.github.io/lysen/
 - Planos: Nascente (site simples, 3 modelos) R$ 350 · Essência (identidade para quem já tem nome/conceito, até 3 ajustes) R$ 350 · Santuário (identidade + site) R$ 600 · Santuário Completo (tudo do zero + site até 3 páginas + 3 posts) R$ 750
 
 ## Contato
-emillyurbanoo@gmail.com · linkedin.com/in/emillyurbano6257 (WhatsApp ainda não informado)
+lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade/endereço, telefone/WhatsApp ou e-mail pessoal)
