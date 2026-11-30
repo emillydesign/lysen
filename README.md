@@ -23,7 +23,7 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 - **Vibe:** fresca, viva, natural e refrescante (nada quente ou doce).
 - **Símbolos:** ninfeias (lírios-d'água), reflexos de luz na água, ondulações e formas orgânicas.
 - **Tipografia:** Lysen Script Regular para títulos e Lysen Text Regular para textos. Fontes personalizadas hospedadas no próprio repositório (`LysenScript-Regular.woff` e `LysenText-Regular.woff`), com o mesmo padrão de letras e espaçamento em todas as palavras.
-- **Banner:** cachoeira na floresta com ninfeias, em tela cheia, sem textos, com uma camada suave de azul-petróleo, preservando a cor da água, e partículas discretas brilhando suavemente.
+- **Banner:** cachoeira na floresta com ninfeias em um GIF local (`banner.gif`), em tela cheia, sem textos, com uma camada suave de azul-petróleo, preservando a cor da água, e partículas discretas brilhando suavemente. A imagem `banner2.webp` serve para o carregamento inicial e para quem prefere movimento reduzido ou economia de dados. Animação suave simulada a partir da imagem original, processada apenas neste PC.
 
 ## Estrutura do site
 1. **Banner** em tela cheia, com o menu escondido até rolar a página
