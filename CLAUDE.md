@@ -43,3 +43,5 @@ lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade
 - Vagalumes no banner e atrás do menu, com abdômen luminoso alongado, asas discretas, brilho independente e voo em curvas suaves. Desenho local, sem bibliotecas externas; interrompido fora da tela, em aba oculta e com movimento reduzido. A fotografia permanece estática.
 
 - O símbolo deve aparecer inteiro, com margem dentro da barra. Não usar imagem maior que a área disponível nem botões em cápsula ao redor dos links.
+
+- `icon.png` foi recuperado da arte original completa, com as pontas das pétalas preservadas e margem transparente. O arquivo anterior já continha um corte no desenho; não reutilizar essa versão antiga.
