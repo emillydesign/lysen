@@ -25,7 +25,7 @@ Site no ar: https://emillydesign.github.io/lysen/
 - Nome: LYSEN = "Ly" (Emilly) + "sen" (泉, nascente em japonês). Slogan: "A Creative Sanctuary".
 - Paleta: #0A3323 dark green · #839958 moss · #F7F4D5 beige · #D3968C rosy brown · #105666 midnight green.
 - Fontes: Lysen Script Regular (títulos) + Lysen Text Regular (textos), hospedadas localmente em `LysenScript-Regular.woff` e `LysenText-Regular.woff`. Usar o mesmo desenho e espaçamento em todas as palavras, sem tratamento especial para “Lysen”. Logo: icon.png (símbolo bege transparente), favicon.png (símbolo rosé).
-- Banner: `banner2.webp` estático e nítido, em tela cheia, sem textos, com uma camada suave de azul-petróleo, preservando a cor da água, e vagalumes suaves desenhados em canvas; o menu só aparece depois de rolar além do banner.
+- Banner: `banner2.webp` estático e nítido, em tela cheia, com símbolo e nome Lysen luminosos ao centro, chamada de impacto e botão “Conhecer os planos”, com uma camada suave de azul-petróleo, preservando a cor da água, e vagalumes suaves desenhados em canvas; o menu só aparece depois de rolar além do banner.
 
 ## Preços (definidos pela Emilly, não alterar sem pedido)
 - Entrada (abatidos ao fechar um plano): conceito de página R$ 50 · conceito de logo + nome R$ 75
@@ -45,3 +45,5 @@ lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade
 - O símbolo deve aparecer inteiro, com margem dentro da barra. Não usar imagem maior que a área disponível nem botões em cápsula ao redor dos links.
 
 - `icon.png` foi recuperado da arte original completa, com as pontas das pétalas preservadas e margem transparente. O arquivo anterior já continha um corte no desenho; não reutilizar essa versão antiga.
+
+- Composição atual do banner: símbolo completo e Lysen Script com brilho suave, frase “Sua marca merece ser lembrada.”, texto de apoio sobre identidade visual e sites, e CTA para `#servicos`. Manter legibilidade e espaço no celular sem alterar a fotografia.
