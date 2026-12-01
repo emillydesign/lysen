@@ -24,18 +24,18 @@ a{color:inherit;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--beige);border:1px solid rgba(247,244,213,.3)}
 .btn.ghost:hover{border-color:var(--rose);color:var(--rose)}
 /* nav */
-nav{position:fixed;inset:0 0 auto;z-index:10;height:72px;isolation:isolate;transform:translateY(-100%);opacity:0;visibility:hidden;transition:transform .4s ease,opacity .4s ease,visibility .4s}
-nav.s{background:linear-gradient(110deg,rgba(6,37,26,.94),rgba(8,43,39,.90));backdrop-filter:blur(16px) saturate(115%);border-bottom:1px solid rgba(247,244,213,.10);box-shadow:0 10px 36px rgba(0,15,10,.16);transform:none;opacity:1;visibility:visible}
+nav{position:fixed;inset:0 0 auto;z-index:10;height:64px;isolation:isolate;transform:translateY(-100%);opacity:0;visibility:hidden;transition:transform .4s ease,opacity .4s ease,visibility .4s}
+nav.s{background:linear-gradient(110deg,rgba(6,37,26,.94),rgba(8,43,39,.90));backdrop-filter:blur(16px) saturate(115%);border-bottom:1px solid rgba(247,244,213,.10);box-shadow:0 6px 22px rgba(0,15,10,.12);transform:none;opacity:1;visibility:visible}
 .nav-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-nav .wrap{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:24px;height:72px}
-.logo{display:flex;align-items:center;justify-content:center;flex:0 0 96px;width:96px;height:64px;border-radius:14px;transition:filter .25s ease}
-.logo img{display:block;flex:none;width:86px;height:86px;max-width:none;object-fit:contain;filter:drop-shadow(0 0 10px rgba(247,244,213,.12))}
+nav .wrap{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;justify-content:center;flex:0 0 82px;width:82px;height:56px;border-radius:14px;transition:filter .25s ease}
+.logo svg{display:block;flex:none;width:76px;height:54px;overflow:visible;filter:drop-shadow(0 0 7px rgba(247,244,213,.10))}
 .logo:hover{filter:brightness(1.1)}
 .nav-links{display:flex;align-items:center;gap:10px;list-style:none}
-.nav-links a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 16px;border:1px solid rgba(247,244,213,.05);border-radius:999px;background:rgba(247,244,213,.035);font-size:1.1875rem;line-height:1.45;color:var(--beige);transition:background .25s,border-color .25s,color .25s,transform .25s}
-.nav-links a:hover{background:rgba(131,153,88,.16);border-color:rgba(247,244,213,.19);transform:translateY(-1px)}
+.nav-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:0;border-radius:0;background:transparent;font-size:1.125rem;line-height:1.45;color:var(--beige);opacity:.88;transition:color .2s,opacity .2s}
+.nav-links a:hover{color:var(--rose);opacity:1}
 .logo:focus-visible,.nav-links a:focus-visible,.menu-toggle:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.menu-toggle{display:none;align-items:center;justify-content:center;gap:10px;min-width:100px;height:46px;padding:0 16px;border:1px solid rgba(247,244,213,.2);border-radius:999px;color:var(--beige);background:rgba(247,244,213,.05);font:inherit;font-size:1.125rem;cursor:pointer}
+.menu-toggle{display:none;align-items:center;justify-content:center;gap:10px;min-width:90px;height:44px;padding:0 10px;border:0;border-radius:8px;color:var(--beige);background:transparent;font:inherit;font-size:1.125rem;cursor:pointer}
 .menu-icon{position:relative;width:20px;height:16px}
 .menu-icon::before,.menu-icon::after{content:"";position:absolute;left:0;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,top .25s}
 .menu-icon::before{top:4px}.menu-icon::after{top:11px}
@@ -44,8 +44,8 @@ nav .wrap{position:relative;z-index:1;display:flex;justify-content:space-between
 @media(max-width:760px){
  nav .wrap{gap:12px}
  .menu-toggle{display:flex}
- .nav-links{position:absolute;top:82px;left:20px;right:20px;display:grid;gap:4px;padding:10px;background:#06251a;border:1px solid rgba(247,244,213,.15);border-radius:20px;box-shadow:0 20px 44px rgba(0,15,10,.35);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
- .nav-links a{justify-content:flex-start;min-height:48px;padding:10px 18px;background:transparent;border-color:transparent;font-size:1.125rem;border-radius:12px}
+ .nav-links{position:absolute;top:74px;left:20px;right:20px;display:grid;gap:4px;padding:10px;background:#06251a;border:1px solid rgba(247,244,213,.15);border-radius:20px;box-shadow:0 20px 44px rgba(0,15,10,.35);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+ .nav-links a{justify-content:flex-start;min-height:48px;padding:10px 18px;background:transparent;border:0;font-size:1.125rem;border-radius:0}
  nav.menu-open .nav-links{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 }
 /* hero */
@@ -151,7 +151,7 @@ footer{padding:32px 0;text-align:center;font-size:.8rem;opacity:.6;background:va
 <nav id="nav" aria-label="Navegação principal" inert>
   <div class="nav-atmosphere" aria-hidden="true"><canvas class="firefly-field" data-fireflies="nav"></canvas></div>
   <div class="wrap">
-    <a href="#" class="logo" aria-label="LYSEN — voltar ao início"><img src="icon.png" alt="" width="86" height="86"></a>
+    <a href="#" class="logo" aria-label="LYSEN — voltar ao início"><svg viewBox="-12 30 280 198" width="76" height="54" aria-hidden="true" focusable="false"><image href="icon.png" width="256" height="256"/></svg></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menu de navegação"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
     <ul class="nav-links" id="menu-links"><li><a href="#sobre">Sobre</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#processo">Processo</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#contato">Contato</a></li></ul>
   </div>
