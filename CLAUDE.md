@@ -39,5 +39,7 @@ lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade
 - Manter a imagem estática com a camada azul suave até existir uma animação convincente e aprovada. Não usar serviços externos sem autorização da usuária.
 
 ## Cabeçalho e atmosfera
-- Barra fixa de 72 px: símbolo `icon.png` sem nome escrito, em destaque à esquerda; links maiores. No celular, menu expansível sobreposto, sem alterar a altura da barra.
+- Barra fixa de 64 px: símbolo `icon.png` sem nome escrito, em destaque à esquerda; links de texto sem bordas ou fundos de botão. No celular, menu expansível sobreposto, sem alterar a altura da barra.
 - Vagalumes no banner e atrás do menu, com abdômen luminoso alongado, asas discretas, brilho independente e voo em curvas suaves. Desenho local, sem bibliotecas externas; interrompido fora da tela, em aba oculta e com movimento reduzido. A fotografia permanece estática.
+
+- O símbolo deve aparecer inteiro, com margem dentro da barra. Não usar imagem maior que a área disponível nem botões em cápsula ao redor dos links.
