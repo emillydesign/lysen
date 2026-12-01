@@ -24,7 +24,7 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 - **Símbolos:** ninfeias (lírios-d'água), reflexos de luz na água, ondulações e formas orgânicas.
 - **Tipografia:** Lysen Script Regular para títulos e Lysen Text Regular para textos. Fontes personalizadas hospedadas no próprio repositório (`LysenScript-Regular.woff` e `LysenText-Regular.woff`), com o mesmo padrão de letras e espaçamento em todas as palavras.
 - **Banner:** imagem estática nítida (`banner2.webp`) de uma cachoeira na floresta com ninfeias, em tela cheia, sem textos, com camada suave de azul-petróleo e vagalumes de brilho suave e voo orgânico.
-- **Cabeçalho:** símbolo sem o nome escrito, links ampliados e barra de 72 px. Vagalumes decorativos ao fundo; menu expansível no celular. Movimento reduzido e pausas fora da tela são respeitados.
+- **Cabeçalho:** símbolo sem o nome escrito, links de texto sem bordas ou fundos e barra de 64 px. Vagalumes decorativos ao fundo; menu expansível no celular. Movimento reduzido e pausas fora da tela são respeitados.
 
 ## Estrutura do site
 1. **Banner** em tela cheia, com o menu escondido até rolar a página
