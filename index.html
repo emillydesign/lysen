@@ -94,13 +94,20 @@ nav .wrap{position:relative;z-index:1;display:flex;justify-content:space-between
 .hero-in{position:relative;z-index:3;width:100%;max-width:820px;padding:70px 24px 80px;display:flex;align-items:center;flex-direction:column}
 .hero-brand{position:relative;--logo-size:clamp(230px,35vh,330px);width:calc(var(--logo-size)*.93059490);height:var(--logo-size);margin:0 0 26px;line-height:1;overflow:visible}
 .hero-brand img,.hero-petals{position:absolute;top:calc(var(--logo-size)*-.22662890);left:calc(var(--logo-size)*-.22662890);display:block;width:calc(var(--logo-size)*1.38385269);height:calc(var(--logo-size)*1.45325779);margin:0;max-width:none;object-fit:contain}
-.hero .hero-impact{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.4;color:var(--beige);margin:0 0 14px;text-wrap:balance;text-shadow:0 2px 16px rgba(0,0,0,.8)}
-.hero .hero-lead{max-width:540px;font-size:1.125rem;line-height:1.65;color:rgba(247,244,213,.93);margin:0 0 30px;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.9)}
-.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:14px 28px;font-size:1.125rem;box-shadow:0 8px 30px rgba(0,0,0,.22)}
-.hero-cta svg{width:18px;height:18px;flex:none}
+.hero .hero-impact{max-width:680px;font-family:"Lysen Script",cursive;font-size:clamp(2.15rem,4.3vw,3.25rem);font-weight:400;line-height:1.22;color:var(--beige);margin:0 0 20px;text-wrap:balance;text-shadow:0 2px 20px rgba(0,18,13,.6),0 0 28px rgba(247,244,213,.10)}
+.hero .hero-lead{max-width:550px;font-size:1.125rem;line-height:1.75;color:rgba(247,244,213,.95);margin:0 0 32px;text-wrap:balance;text-shadow:0 2px 14px rgba(0,15,12,.8)}
+.hero .hero-cta{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:15px 34px;border:1px solid rgba(255,255,241,.7);border-radius:38px 14px 38px 14px;background:linear-gradient(135deg,#fffdeb 0%,#f7f4d5 56%,#e2e7bd 100%);color:var(--dark);font-size:1.125rem;font-weight:400;line-height:1.4;box-shadow:0 0 25px rgba(247,244,213,.24),0 12px 30px rgba(0,20,14,.32),inset 0 1px 0 rgba(255,255,255,.9);transition:box-shadow .35s ease,border-color .35s ease}
+.hero-cta span{position:relative;z-index:1}
+.hero-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 0%,rgba(255,255,255,.95),transparent 75%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.hero-cta::after{content:"";position:absolute;inset:-20% -45%;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);transition:transform .75s ease;pointer-events:none}
+.hero .hero-cta:hover,.hero .hero-cta:focus-visible{transform:none;border-color:#fffdeb;box-shadow:0 0 34px rgba(247,244,213,.4),0 14px 34px rgba(0,20,14,.36),inset 0 1px 0 #fff}
+.hero-cta:hover::before,.hero-cta:focus-visible::before{opacity:.7}
+.hero-cta:hover::after,.hero-cta:focus-visible::after{transform:translateX(100%)}
+.hero .hero-cta:active{transform:none;box-shadow:0 0 18px rgba(247,244,213,.3),0 6px 16px rgba(0,20,14,.28),inset 0 2px 5px rgba(10,51,35,.12)}
 .hero-cta:focus-visible{outline:2px solid var(--beige);outline-offset:5px}
-@media(max-width:600px){.hero-in{padding:64px 24px 72px}.hero-brand{position:relative;--logo-size:clamp(205px,31vh,270px);margin-bottom:26px}.hero .hero-lead{max-width:330px}.hero .hero-impact{max-width:340px}.hero-cta{min-height:54px;padding:13px 24px}}
-@media(max-height:600px) and (min-width:600px){.hero-in{padding:28px 24px}.hero-brand{position:relative;--logo-size:145px;margin-bottom:16px}.hero .hero-impact{font-size:1.5rem;margin-bottom:8px}.hero .hero-lead{margin-bottom:18px}}
+@media(max-width:600px){.hero-in{padding:56px 24px 64px}.hero-brand{position:relative;--logo-size:clamp(205px,29vh,255px);margin-bottom:30px}.hero .hero-impact{max-width:360px;font-size:clamp(2rem,8.5vw,2.65rem);line-height:1.25;margin-bottom:18px}.hero .hero-lead{max-width:340px;font-size:1.05rem;line-height:1.7;margin-bottom:28px}.hero .hero-cta{min-height:56px;padding:14px 28px;font-size:1.05rem}}
+@media(max-height:680px) and (max-width:600px){.hero-in{padding:32px 24px 40px}.hero-brand{--logo-size:175px;margin-bottom:22px}.hero .hero-impact{font-size:2rem;margin-bottom:14px}.hero .hero-lead{font-size:1rem;line-height:1.6;margin-bottom:24px}}
+@media(max-height:600px) and (min-width:601px){.hero-in{padding:30px 24px}.hero-brand{position:relative;--logo-size:125px;margin-bottom:18px}.hero .hero-impact{max-width:700px;font-size:2rem;line-height:1.2;margin-bottom:12px}.hero .hero-lead{max-width:620px;font-size:1rem;line-height:1.5;margin-bottom:20px}.hero .hero-cta{min-height:50px;padding:12px 28px;font-size:1rem}}
 /* Entrada: fundo primeiro, marca e mensagem em profundidade. */
 html[data-hero-intro] .hero::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#061d18;opacity:0;transition:opacity .65s ease}
 html[data-hero-intro="waiting"] .hero::after{opacity:1}
@@ -212,10 +219,10 @@ footer{padding:32px 0;text-align:center;font-size:.8rem;opacity:.6;background:va
     <div class="hero-reveal"><div class="hero-content">
     <h1 class="hero-brand"><img src="logo-lysen.png?v=recorte-2" width="977" height="1026" alt="Lysen" fetchpriority="high" decoding="async"><canvas class="hero-petals" width="977" height="1026" aria-hidden="true"></canvas></h1>
     <div class="hero-copy">
-    <p class="hero-impact">Sua marca merece ser lembrada.</p>
-    <p class="hero-lead">Identidade visual e sites que transformam boas ideias em marcas que conquistam.</p>
+    <p class="hero-impact">Permita que suas ideias floresçam.</p>
+    <p class="hero-lead">Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir</p>
     </div>
-    <a class="btn hero-cta" href="#servicos">Conhecer os planos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn hero-cta" href="#servicos"><span>Explorar possibilidades</span></a>
     </div></div>
   </div>
 </header>
