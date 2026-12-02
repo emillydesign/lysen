@@ -51,3 +51,6 @@ lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade
 - Logo do banner: usar a composição original enviada pela Emilly, sem redigitar o nome ou reorganizar símbolo e lettering. `logo-lysen.png` tem 657 × 706 px, extraída localmente da referência com transparência. Manter `icon.png` no menu.
 
 - Movimento do banner: `banner-motion.js` usa a arte original e texturas auxiliares locais. Pausa fora da tela e em abas ocultas; com movimento reduzido, WebGL indisponível ou erro, mantém `banner2.webp` estático. Recorte central no computador e 72% no celular, igual ao fundo CSS.
+
+- Entrada do banner: espera pelo primeiro quadro da animação, com limite de 1 segundo antes de revelar a alternativa estática. Fundo surge primeiro; logo, frase, apoio e botão entram em sequência com opacidade e escala suave de frente para o lugar final. Sem espera com movimento reduzido, JavaScript desativado ou acesso direto por âncora.
+- Atmosfera: logo flutua até 3 px e textos até 1,5 px, em ciclos lentos. O botão permanece estável. Luz e sombra variam suavemente no mesmo shader WebGL, sem mídia adicional; movimentos contínuos pausam fora da tela e em aba oculta.
