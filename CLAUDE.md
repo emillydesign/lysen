@@ -46,4 +46,6 @@ lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade
 
 - `icon.png` foi recuperado da arte original completa, com as pontas das pétalas preservadas e margem transparente. O arquivo anterior já continha um corte no desenho; não reutilizar essa versão antiga.
 
-- Composição atual do banner: símbolo completo e Lysen Script com brilho suave, frase “Sua marca merece ser lembrada.”, texto de apoio sobre identidade visual e sites, e CTA para `#servicos`. Manter legibilidade e espaço no celular sem alterar a fotografia.
+- Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Sua marca merece ser lembrada.”, texto de apoio sobre identidade visual e sites, e CTA para `#servicos`. Manter legibilidade e espaço no celular sem alterar a fotografia.
+
+- Logo do banner: usar a composição original enviada pela Emilly, sem redigitar o nome ou reorganizar símbolo e lettering. `logo-lysen.png` tem 657 × 706 px, extraída localmente da referência com transparência. Manter `icon.png` no menu.
