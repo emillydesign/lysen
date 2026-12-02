@@ -61,9 +61,11 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 
 - Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Sua marca merece ser lembrada.”, texto de apoio sobre identidade visual e sites, e CTA para `#servicos`. Manter legibilidade e espaço no celular preservando a composição da fotografia e a animação aprovada.
 
-- Logo do banner: usar a composição original enviada pela Emilly, sem redigitar o nome ou reorganizar símbolo e lettering. `logo-lysen.png` tem 657 × 706 px, extraída localmente da referência com transparência. Manter `icon.png` no menu.
+- Logo do banner: usar a composição original enviada pela Emilly, sem redigitar o nome ou reorganizar símbolo e lettering. `logo-lysen.png` tem 977 × 1026 px, com desenho original preservado, contorno transparente limpo e brilho incorporado com margem. Não reaplicar filtros drop-shadow na imagem durante a escala; isso evita bordas de composição na entrada. Manter `icon.png` no menu.
 
 - Movimento do banner: `banner-motion.js` usa a arte original e texturas auxiliares locais. Pausa fora da tela e em abas ocultas; com movimento reduzido, WebGL indisponível ou erro, mantém `banner2.webp` estático. Recorte central no computador e 72% no celular, igual ao fundo CSS.
 
-- Entrada do banner: espera pelo primeiro quadro da animação, com limite de 1 segundo antes de revelar a alternativa estática. Fundo surge primeiro; logo, frase, apoio e botão entram em sequência com opacidade e escala suave de frente para o lugar final. Sem espera com movimento reduzido, JavaScript desativado ou acesso direto por âncora.
-- Atmosfera: logo flutua até 3 px e textos até 1,5 px, em ciclos lentos. O botão permanece estável. Luz e sombra variam suavemente no mesmo shader WebGL, sem mídia adicional; movimentos contínuos pausam fora da tela e em aba oculta.
+- Entrada do banner: espera pelo primeiro quadro da animação, com limite de 1 segundo antes de revelar a alternativa estática. Fundo surge primeiro; logo, frase, apoio e botão entram juntos em um único grupo com opacidade e escala suave de frente para o lugar final. Sem espera com movimento reduzido, JavaScript desativado ou acesso direto por âncora.
+- Atmosfera: logo, textos e botão flutuam juntos até 6 px em ciclo suave de 9 segundos, com pausa ao focar os controles. Brilho incorporado ao PNG com margem transparente, sem filtros CSS na logo. Luz e sombra variam suavemente no mesmo shader WebGL, sem mídia adicional; movimentos contínuos pausam fora da tela e em aba oculta.
+
+- Acabamento e sincronia: a entrada usa somente `.hero-reveal`; o movimento contínuo usa `.hero-content`, sem escalas ou animações individuais na logo e nos textos. Luz e sombra têm variação um pouco mais perceptível em ciclos de aproximadamente 18–29 s; a geometria e a correnteza aprovadas são preservadas.
