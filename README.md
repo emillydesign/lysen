@@ -23,7 +23,7 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 - **Vibe:** fresca, viva, natural e refrescante (nada quente ou doce).
 - **Símbolos:** ninfeias (lírios-d'água), reflexos de luz na água, ondulações e formas orgânicas.
 - **Tipografia:** Lysen Script Regular para títulos e Lysen Text Regular para textos. Fontes personalizadas hospedadas no próprio repositório (`LysenScript-Regular.woff` e `LysenText-Regular.woff`), com o mesmo padrão de letras e espaçamento em todas as palavras.
-- **Banner:** arte nítida (`banner2.webp`) com animação WebGL aprovada de uma cachoeira na floresta com ninfeias, em tela cheia, com símbolo e nome Lysen luminosos ao centro, chamada de impacto e botão “Conhecer os planos”, com camada suave de azul-petróleo e vagalumes de brilho suave e voo orgânico.
+- **Banner:** arte nítida (`banner2.webp`) com animação WebGL aprovada de uma cachoeira na floresta com ninfeias, em tela cheia, com símbolo e nome Lysen luminosos ao centro, chamada de impacto e botão “Explorar possibilidades”, com camada suave de azul-petróleo e vagalumes de brilho suave e voo orgânico.
 - **Cabeçalho:** símbolo sem o nome escrito, links de texto sem bordas ou fundos e barra de 64 px. Vagalumes decorativos ao fundo; menu expansível no celular. Movimento reduzido e pausas fora da tela são respeitados.
 
 ## Estrutura do site
@@ -59,7 +59,7 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 ## Pendências
 - Seção de portfólio (quando houver projetos)
 
-- Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Sua marca merece ser lembrada.”, texto de apoio sobre identidade visual e sites, e CTA para `#servicos`. Manter legibilidade e espaço no celular preservando a composição da fotografia e a animação aprovada.
+- Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Permita que suas ideias floresçam.” e apoio “Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir”, e CTA para `#servicos`. Manter legibilidade e espaço no celular preservando a composição da fotografia e a animação aprovada.
 
 - Logo do banner: usar a composição original enviada pela Emilly, sem redigitar o nome ou reorganizar símbolo e lettering. `logo-lysen.png` tem 977 × 1026 px, com desenho original preservado, contorno transparente limpo e brilho incorporado com margem. Não reaplicar filtros drop-shadow na imagem durante a escala; isso evita bordas de composição na entrada. Manter `icon.png` no menu.
 
@@ -71,3 +71,6 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 - Acabamento e sincronia: a entrada usa somente `.hero-reveal`; o movimento contínuo da logo usa `.hero-petals` com `logo-motion.js` e o atlas `logo-petals.png`. Não aplicar flutuação ao conjunto, aos textos ou ao botão. Luz e sombra têm variação um pouco mais perceptível em ciclos de aproximadamente 18–29 s; a geometria e a correnteza aprovadas são preservadas.
 
 - Pétalas aprovadas: camadas originais separadas, desenhadas em canvas 2D com brilho e transparência preservados; nome e aro fixos. Atlas único `logo-petals.png`, sem vídeo ou GIF. Pausa fora da tela, em aba oculta e com movimento reduzido. `logo-lysen.png` continua como alternativa estática e nome acessível. A entrada aguarda o cenário e o primeiro quadro da logo, mantendo o limite de 1 segundo.
+
+- Textos do banner aprovados pela Emilly: “Permita que suas ideias floresçam.” / “Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir” / “Explorar possibilidades”. Preservar esta redação. Frase principal em Lysen Script; apoio e botão em Lysen Text, centralizados com largura e espaçamento próprios.
+- Botão do banner: bege luminoso com texto verde, cantos orgânicos lembrando folha, sombra e luz discreta na interação; sem seta. Continua levando a `#servicos`, parado junto aos textos após a entrada. As pétalas e a animação aprovadas permanecem.
