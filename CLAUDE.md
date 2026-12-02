@@ -25,7 +25,7 @@ Site no ar: https://emillydesign.github.io/lysen/
 - Nome: LYSEN = "Ly" (Emilly) + "sen" (泉, nascente em japonês). Slogan: "A Creative Sanctuary".
 - Paleta: #0A3323 dark green · #839958 moss · #F7F4D5 beige · #D3968C rosy brown · #105666 midnight green.
 - Fontes: Lysen Script Regular (títulos) + Lysen Text Regular (textos), hospedadas localmente em `LysenScript-Regular.woff` e `LysenText-Regular.woff`. Usar o mesmo desenho e espaçamento em todas as palavras, sem tratamento especial para “Lysen”. Logo: icon.png (símbolo bege transparente), favicon.png (símbolo rosé).
-- Banner: `banner2.webp` com animação WebGL aprovada e nítida, em tela cheia, com símbolo e nome Lysen luminosos ao centro, chamada de impacto e botão “Conhecer os planos”, com uma camada suave de azul-petróleo, preservando a cor da água, e vagalumes suaves desenhados em canvas; o menu só aparece depois de rolar além do banner.
+- Banner: `banner2.webp` com animação WebGL aprovada e nítida, em tela cheia, com símbolo e nome Lysen luminosos ao centro, chamada de impacto e botão “Explorar possibilidades”, com uma camada suave de azul-petróleo, preservando a cor da água, e vagalumes suaves desenhados em canvas; o menu só aparece depois de rolar além do banner.
 
 ## Preços (definidos pela Emilly, não alterar sem pedido)
 - Entrada (abatidos ao fechar um plano): conceito de página R$ 50 · conceito de logo + nome R$ 75
@@ -46,7 +46,7 @@ lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade
 
 - `icon.png` foi recuperado da arte original completa, com as pontas das pétalas preservadas e margem transparente. O arquivo anterior já continha um corte no desenho; não reutilizar essa versão antiga.
 
-- Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Sua marca merece ser lembrada.”, texto de apoio sobre identidade visual e sites, e CTA para `#servicos`. Manter legibilidade e espaço no celular preservando a composição da fotografia e a animação aprovada.
+- Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Permita que suas ideias floresçam.” e apoio “Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir”, e CTA para `#servicos`. Manter legibilidade e espaço no celular preservando a composição da fotografia e a animação aprovada.
 
 - Logo do banner: usar a composição original enviada pela Emilly, sem redigitar o nome ou reorganizar símbolo e lettering. `logo-lysen.png` tem 977 × 1026 px, com desenho original preservado, contorno transparente limpo e brilho incorporado com margem. Não reaplicar filtros drop-shadow na imagem durante a escala; isso evita bordas de composição na entrada. Manter `icon.png` no menu.
 
@@ -58,3 +58,6 @@ lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade
 - Acabamento e sincronia: a entrada usa somente `.hero-reveal`; o movimento contínuo da logo usa `.hero-petals` com `logo-motion.js` e o atlas `logo-petals.png`. Não aplicar flutuação ao conjunto, aos textos ou ao botão. Luz e sombra têm variação um pouco mais perceptível em ciclos de aproximadamente 18–29 s; a geometria e a correnteza aprovadas são preservadas.
 
 - Pétalas aprovadas: camadas originais separadas, desenhadas em canvas 2D com brilho e transparência preservados; nome e aro fixos. Atlas único `logo-petals.png`, sem vídeo ou GIF. Pausa fora da tela, em aba oculta e com movimento reduzido. `logo-lysen.png` continua como alternativa estática e nome acessível. A entrada aguarda o cenário e o primeiro quadro da logo, mantendo o limite de 1 segundo.
+
+- Textos do banner aprovados pela Emilly: “Permita que suas ideias floresçam.” / “Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir” / “Explorar possibilidades”. Preservar esta redação. Frase principal em Lysen Script; apoio e botão em Lysen Text, centralizados com largura e espaçamento próprios.
+- Botão do banner: bege luminoso com texto verde, cantos orgânicos lembrando folha, sombra e luz discreta na interação; sem seta. Continua levando a `#servicos`, parado junto aos textos após a entrada. As pétalas e a animação aprovadas permanecem.
