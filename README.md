@@ -59,7 +59,7 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 ## Pendências
 - Seção de portfólio (quando houver projetos)
 
-- Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Permita que suas ideias floresçam.” e apoio “Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir”, e CTA para `#servicos`. Manter legibilidade e espaço no celular preservando a composição da fotografia e a animação aprovada.
+- Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Ideias Florescem” e apoio “Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir”, e CTA para `#servicos`. Manter legibilidade e espaço no celular preservando a composição da fotografia e a animação aprovada.
 
 - Logo do banner: usar a composição original enviada pela Emilly, sem redigitar o nome ou reorganizar símbolo e lettering. `logo-lysen.png` tem 977 × 1026 px, com desenho original preservado, contorno transparente limpo e brilho incorporado com margem. Não reaplicar filtros drop-shadow na imagem durante a escala; isso evita bordas de composição na entrada. Manter `icon.png` no menu.
 
@@ -72,5 +72,7 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 
 - Pétalas aprovadas: camadas originais separadas, desenhadas em canvas 2D com brilho e transparência preservados; nome e aro fixos. Atlas único `logo-petals.png`, sem vídeo ou GIF. Pausa fora da tela, em aba oculta e com movimento reduzido. `logo-lysen.png` continua como alternativa estática e nome acessível. A entrada aguarda o cenário e o primeiro quadro da logo, mantendo o limite de 1 segundo.
 
-- Textos do banner aprovados pela Emilly: “Permita que suas ideias floresçam.” / “Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir” / “Explorar possibilidades”. Preservar esta redação. Frase principal em Lysen Script; apoio e botão em Lysen Text, centralizados com largura e espaçamento próprios.
+- Textos do banner aprovados pela Emilly: “Ideias Florescem” / “Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir” / “Explorar possibilidades”. Preservar esta redação. Frase principal em Lysen Script; apoio e botão em Lysen Text, centralizados com largura compartilhada entre título, descrição e botão, texto de apoio ampliado e entrelinhas mais compactas.
 - Botão do banner: bege luminoso com texto verde, cantos orgânicos lembrando folha, sombra e luz discreta na interação; sem seta. Continua levando a `#servicos`, parado junto aos textos após a entrada. As pétalas e a animação aprovadas permanecem.
+
+- Proporção do banner: “Ideias Florescem” em uma única linha; título, descrição e botão seguem um bloco comum de 480 px no computador, adaptado ao celular. Apoio e botão com texto de 22 px no computador e pelo menos 18 px no celular. Manter as dimensões e a animação da logo; remover o efeito de afunilamento entre descrição e botão.
