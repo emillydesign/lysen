@@ -23,7 +23,7 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 - **Vibe:** fresca, viva, natural e refrescante (nada quente ou doce).
 - **Símbolos:** ninfeias (lírios-d'água), reflexos de luz na água, ondulações e formas orgânicas.
 - **Tipografia:** Lysen Script Regular para títulos e Lysen Text Regular para textos. Fontes personalizadas hospedadas no próprio repositório (`LysenScript-Regular.woff` e `LysenText-Regular.woff`), com o mesmo padrão de letras e espaçamento em todas as palavras.
-- **Banner:** imagem estática nítida (`banner2.webp`) de uma cachoeira na floresta com ninfeias, em tela cheia, com símbolo e nome Lysen luminosos ao centro, chamada de impacto e botão “Conhecer os planos”, com camada suave de azul-petróleo e vagalumes de brilho suave e voo orgânico.
+- **Banner:** arte nítida (`banner2.webp`) com animação WebGL aprovada de uma cachoeira na floresta com ninfeias, em tela cheia, com símbolo e nome Lysen luminosos ao centro, chamada de impacto e botão “Conhecer os planos”, com camada suave de azul-petróleo e vagalumes de brilho suave e voo orgânico.
 - **Cabeçalho:** símbolo sem o nome escrito, links de texto sem bordas ou fundos e barra de 64 px. Vagalumes decorativos ao fundo; menu expansível no celular. Movimento reduzido e pausas fora da tela são respeitados.
 
 ## Estrutura do site
@@ -59,6 +59,8 @@ LYSEN é uma **nascente criativa**: um lugar de origem, renovação e possibilid
 ## Pendências
 - Seção de portfólio (quando houver projetos)
 
-- Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Sua marca merece ser lembrada.”, texto de apoio sobre identidade visual e sites, e CTA para `#servicos`. Manter legibilidade e espaço no celular sem alterar a fotografia.
+- Composição atual do banner: logo original completa em `logo-lysen.png` (nome acima do símbolo), com fundo transparente e brilho suave, frase “Sua marca merece ser lembrada.”, texto de apoio sobre identidade visual e sites, e CTA para `#servicos`. Manter legibilidade e espaço no celular preservando a composição da fotografia e a animação aprovada.
 
 - Logo do banner: usar a composição original enviada pela Emilly, sem redigitar o nome ou reorganizar símbolo e lettering. `logo-lysen.png` tem 657 × 706 px, extraída localmente da referência com transparência. Manter `icon.png` no menu.
+
+- Movimento do banner: `banner-motion.js` usa a arte original e texturas auxiliares locais. Pausa fora da tela e em abas ocultas; com movimento reduzido, WebGL indisponível ou erro, mantém `banner2.webp` estático. Recorte central no computador e 72% no celular, igual ao fundo CSS.
