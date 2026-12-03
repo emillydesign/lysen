@@ -80,7 +80,7 @@
     else stop();
   }
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();fallback();});
-  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;refresh();},{threshold:0}).observe(hero);
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting&&entries[0].intersectionRatio>.01;refresh();},{threshold:[0,.01]}).observe(hero);
   if('ResizeObserver' in window)new ResizeObserver(resize).observe(hero);
   else addEventListener('resize',resize,{passive:true});
   mobile.addEventListener('change',resize);
