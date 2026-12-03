@@ -49,7 +49,7 @@
     if(inView&&!document.hidden){if(!raf){last=0;raf=requestAnimationFrame(frame);}}else stop();
   }
   if(!ctx){signal();return;}
-  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;refresh()},{threshold:0}).observe(brand);
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting&&entries[0].intersectionRatio>.01;refresh()},{threshold:[0,.01]}).observe(brand);
   if('ResizeObserver' in window)new ResizeObserver(resize).observe(brand);else addEventListener('resize',resize,{passive:true});
   reduced.addEventListener('change',refresh);document.addEventListener('visibilitychange',refresh);refresh();
 })();
