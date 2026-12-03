@@ -96,20 +96,15 @@ nav .wrap{position:relative;z-index:1;display:flex;justify-content:space-between
 .hero-brand img,.hero-petals{position:absolute;top:calc(var(--logo-size)*-.22662890);left:calc(var(--logo-size)*-.22662890);display:block;width:calc(var(--logo-size)*1.38385269);height:calc(var(--logo-size)*1.45325779);margin:0;max-width:none;object-fit:contain}
 .hero .hero-impact{width:100%;max-width:none;font-family:"Lysen Script",cursive;font-size:clamp(2.1rem,4.5vw,3.6rem);font-weight:400;line-height:1.1;white-space:nowrap;color:var(--beige);margin:0 0 16px;text-shadow:0 2px 20px rgba(0,18,13,.6),0 0 28px rgba(247,244,213,.10)}
 .hero .hero-lead{width:100%;max-width:none;font-size:1.375rem;line-height:1.45;color:var(--beige);margin:0 0 24px;text-wrap:balance;text-shadow:0 2px 14px rgba(0,15,12,.85)}
-.hero .hero-cta{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;width:min(100%,var(--hero-message-width));min-height:54px;padding:12px 28px;border:1px solid rgba(247,244,213,.58);border-radius:32px 10px 32px 10px;background:linear-gradient(135deg,rgba(247,244,213,.88),rgba(230,238,211,.76) 52%,rgba(225,235,211,.85));color:#083522;font-size:1.25rem;font-weight:400;line-height:1.3;box-shadow:0 7px 22px rgba(0,20,14,.18),0 0 14px rgba(247,244,213,.09),inset 0 1px 0 rgba(255,255,241,.6),inset 0 -1px 0 rgba(10,51,35,.07);transition:box-shadow .35s ease,border-color .35s ease}
+.hero .hero-cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;width:min(100%,var(--hero-message-width));min-height:58px;padding:12px 28px;border:1px solid rgba(247,244,213,.6);border-radius:32px 12px 32px 12px;background:linear-gradient(135deg,rgba(247,244,213,.9),rgba(225,235,211,.85));color:#083522;font-family:"Lysen Text",sans-serif;font-size:1.375rem;font-weight:400;line-height:1.3;box-shadow:none;transition:color .3s ease}
+.hero .hero-cta.is-fluid{background:transparent;border-color:transparent}
+.hero-cta-art{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none}
 .hero-cta span{position:relative;z-index:1}
-.hero-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 35% 0%,rgba(255,255,241,.4),transparent 80%);opacity:0;transition:opacity .4s ease;pointer-events:none}
-.hero-cta::after{content:"";position:absolute;inset:-45% -30%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,241,.3) 49%,rgba(255,255,241,.6) 50%,transparent 60%);opacity:0;transform:translateX(-100%);animation:hero-water-glint 10s ease-in-out infinite;animation-play-state:paused;pointer-events:none}
-.hero.is-hero-active .hero-cta::after{animation-play-state:running}
-@keyframes hero-water-glint{0%,40%{transform:translateX(-100%);opacity:0}46%{opacity:.5}72%{transform:translateX(100%);opacity:0}100%{transform:translateX(100%);opacity:0}}
-.hero .hero-cta:hover,.hero .hero-cta:focus-visible{transform:none;border-color:rgba(255,255,235,.9);box-shadow:0 8px 24px rgba(0,20,14,.23),0 0 22px rgba(247,244,213,.21),inset 0 1px 0 rgba(255,255,241,.85)}
-.hero-cta:hover::before,.hero-cta:focus-visible::before{opacity:.7}
-.hero .hero-cta:active{transform:none;box-shadow:0 4px 12px rgba(0,20,14,.2),inset 0 1px 4px rgba(10,51,35,.13)}
+.hero .hero-cta:hover,.hero .hero-cta:active,.hero .hero-cta:focus-visible{transform:none;box-shadow:none;color:#062c1c}
 .hero-cta:focus-visible{outline:2px solid var(--beige);outline-offset:5px}
-@media(prefers-reduced-motion:reduce){.hero-cta::after{animation:none;display:none}}
-@media(max-width:600px){.hero-in{padding:48px 24px 56px}.hero-brand{position:relative;--logo-size:clamp(205px,29vh,255px);margin-bottom:26px}.hero .hero-impact{font-size:clamp(2.05rem,10.8vw,2.8rem);line-height:1.1;margin-bottom:14px}.hero .hero-lead{font-size:clamp(1.125rem,5.1vw,1.25rem);line-height:1.45;margin-bottom:22px}.hero .hero-cta{min-height:52px;padding:12px 22px;font-size:1.125rem}}
-@media(max-height:680px) and (max-width:600px){.hero-in{padding:20px 24px 22px}.hero-brand{--logo-size:175px;margin-bottom:18px}.hero .hero-impact{font-size:2.1rem;line-height:1.08;margin-bottom:12px}.hero .hero-lead{font-size:1.125rem;line-height:1.4;margin-bottom:20px}.hero .hero-cta{min-height:50px;padding:11px 20px;font-size:1.125rem}}
-@media(max-height:600px) and (min-width:601px){.hero-in{padding:24px}.hero-brand{position:relative;--logo-size:125px;margin-bottom:16px}.hero-content{--hero-message-width:520px}.hero .hero-impact{font-size:2.25rem;line-height:1.1;margin-bottom:12px}.hero .hero-lead{font-size:1.125rem;line-height:1.4;margin-bottom:18px}.hero .hero-cta{min-height:48px;padding:10px 24px;font-size:1.125rem}}
+@media(max-width:600px){.hero-in{padding:48px 24px 56px}.hero-brand{position:relative;--logo-size:clamp(205px,29vh,255px);margin-bottom:26px}.hero .hero-impact{font-size:clamp(2.05rem,10.8vw,2.8rem);line-height:1.1;margin-bottom:14px}.hero .hero-lead{font-size:clamp(1.125rem,5.1vw,1.25rem);line-height:1.45;margin-bottom:22px}.hero .hero-cta{min-height:54px;padding:12px 22px;font-size:1.25rem}}
+@media(max-height:680px) and (max-width:600px){.hero-in{padding:20px 24px 22px}.hero-brand{--logo-size:175px;margin-bottom:18px}.hero .hero-impact{font-size:2.1rem;line-height:1.08;margin-bottom:12px}.hero .hero-lead{font-size:1.125rem;line-height:1.4;margin-bottom:20px}.hero .hero-cta{min-height:52px;padding:11px 20px;font-size:1.125rem}}
+@media(max-height:600px) and (min-width:601px){.hero-in{padding:24px}.hero-brand{position:relative;--logo-size:125px;margin-bottom:16px}.hero-content{--hero-message-width:520px}.hero .hero-impact{font-size:2.25rem;line-height:1.1;margin-bottom:12px}.hero .hero-lead{font-size:1.125rem;line-height:1.4;margin-bottom:18px}.hero .hero-cta{min-height:50px;padding:10px 24px;font-size:1.125rem}}
 /* Entrada: fundo primeiro, marca e mensagem em profundidade. */
 html[data-hero-intro] .hero::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#061d18;opacity:0;transition:opacity .65s ease}
 html[data-hero-intro="waiting"] .hero::after{opacity:1}
@@ -224,7 +219,7 @@ footer{padding:32px 0;text-align:center;font-size:.8rem;opacity:.6;background:va
     <p class="hero-impact">Ideias Florescem</p>
     <p class="hero-lead">Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir</p>
     </div>
-    <a class="btn hero-cta" href="#servicos"><span>Explorar possibilidades</span></a>
+    <a class="btn hero-cta" href="#servicos"><canvas class="hero-cta-art" aria-hidden="true"></canvas><span>Explorar possibilidades</span></a>
     </div></div>
   </div>
 </header>
@@ -436,5 +431,6 @@ document.querySelectorAll('.rv').forEach(el=>o.observe(el));
 </script>
 <script src="banner-motion.js?v=entrada-conjunta-2" defer></script>
 <script src="logo-motion.js?v=petalas-aprovadas-1" defer></script>
+<script src="button-motion.js?v=agua-1" defer></script>
 </body>
 </html>
