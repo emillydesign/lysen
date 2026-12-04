@@ -95,17 +95,20 @@ nav .wrap{position:relative;z-index:1;display:flex;justify-content:space-between
 .hero-brand{position:relative;--logo-size:clamp(230px,35vh,330px);width:calc(var(--logo-size)*.93059490);height:var(--logo-size);margin:0 0 26px;line-height:1;overflow:visible}
 .hero-brand img,.hero-petals{position:absolute;top:calc(var(--logo-size)*-.22662890);left:calc(var(--logo-size)*-.22662890);display:block;width:calc(var(--logo-size)*1.38385269);height:calc(var(--logo-size)*1.45325779);margin:0;max-width:none;object-fit:contain}
 .hero .hero-impact{width:100%;max-width:none;font-family:"Lysen Script",cursive;font-size:clamp(2.1rem,4.5vw,3.6rem);font-weight:400;line-height:1.1;white-space:nowrap;color:var(--beige);margin:0 0 16px;text-shadow:0 2px 20px rgba(0,18,13,.6),0 0 28px rgba(247,244,213,.10)}
-.hero .hero-lead{width:100%;max-width:none;font-size:1.375rem;line-height:1.45;color:var(--beige);margin:0 0 24px;text-wrap:balance;text-shadow:0 2px 14px rgba(0,15,12,.85)}
-.hero-explore{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:132px;min-height:76px;padding:6px 18px;color:var(--beige);font-family:"Lysen Text",sans-serif;font-size:1.5rem;font-weight:400;line-height:1.3;text-shadow:0 2px 14px rgba(0,18,13,.7);border-radius:10px;transition:color .3s ease,text-shadow .3s ease}
-.hero-explore svg{display:block;width:30px;height:24px;flex:none;animation:explore-down 2.4s ease-in-out infinite;animation-play-state:paused}
-.hero.is-hero-active .hero-explore svg{animation-play-state:running}
-@keyframes explore-down{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(6px);opacity:1}}
+.hero .hero-lead{width:100%;max-width:none;font-size:1.375rem;line-height:1.45;color:var(--beige);margin:0;text-wrap:balance;text-shadow:0 2px 14px rgba(0,15,12,.85)}
+.hero-explore{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:150px;min-height:86px;margin-top:24px;padding:6px 18px;color:var(--beige);font-family:"Lysen Text",sans-serif;font-size:1.5625rem;font-weight:400;line-height:1.3;text-shadow:0 2px 14px rgba(0,18,13,.7);border-radius:10px;transition:color .3s ease,text-shadow .3s ease}
+.hero-explore svg{display:block;width:42px;height:34px;flex:none}
+.hero-explore path{opacity:0;animation:explore-cascade 2s ease-in-out infinite;animation-play-state:paused}
+.hero-explore .explore-lower{animation-delay:.3s}
+.hero.is-hero-active .hero-explore path{animation-play-state:running}
+@keyframes explore-cascade{0%,10%,70%,100%{opacity:0}26%,38%{opacity:1}57%{opacity:0}}
 .hero-explore:hover{color:#fffde8;text-shadow:0 0 18px rgba(247,244,213,.25),0 2px 14px rgba(0,18,13,.7)}
 .hero-explore:focus-visible{outline:2px solid var(--beige);outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.hero-explore svg{animation:none;opacity:1}}
-@media(max-width:600px){.hero-in{padding:48px 24px 56px}.hero-brand{position:relative;--logo-size:clamp(205px,29vh,255px);margin-bottom:26px}.hero .hero-impact{font-size:clamp(2.05rem,10.8vw,2.8rem);line-height:1.1;margin-bottom:14px}.hero .hero-lead{font-size:clamp(1.125rem,5.1vw,1.25rem);line-height:1.45;margin-bottom:18px}.hero-explore{font-size:1.25rem;min-height:70px}}
-@media(max-height:680px) and (max-width:600px){.hero-in{padding:20px 24px 22px}.hero-brand{--logo-size:175px;margin-bottom:18px}.hero .hero-impact{font-size:2.1rem;line-height:1.08;margin-bottom:12px}.hero .hero-lead{font-size:1.125rem;line-height:1.4;margin-bottom:14px}.hero-explore{font-size:1.125rem;min-height:62px;gap:5px}}
-@media(max-height:600px) and (min-width:601px){.hero-in{padding:24px}.hero-brand{position:relative;--logo-size:125px;margin-bottom:16px}.hero-content{--hero-message-width:520px}.hero .hero-impact{font-size:2.25rem;line-height:1.1;margin-bottom:12px}.hero .hero-lead{font-size:1.125rem;line-height:1.4;margin-bottom:10px}.hero-explore{font-size:1.125rem;min-height:58px;gap:4px}}
+.hero-copy::after{content:"";display:block;width:100%;height:1px;margin-top:24px;background:linear-gradient(90deg,transparent,rgba(247,244,213,.42) 25%,rgba(247,244,213,.42) 75%,transparent)}
+@media(prefers-reduced-motion:reduce){.hero-explore path{animation:none;opacity:1}}
+@media(max-width:600px){.hero-in{padding:48px 24px 56px}.hero-brand{position:relative;--logo-size:clamp(205px,29vh,255px);margin-bottom:26px}.hero .hero-impact{font-size:clamp(2.05rem,10.8vw,2.8rem);line-height:1.1;margin-bottom:14px}.hero .hero-lead{font-size:clamp(1.125rem,5.1vw,1.25rem);line-height:1.45;margin-bottom:0}.hero-explore{font-size:1.375rem;min-height:80px;margin-top:20px}.hero-copy::after{margin-top:22px}}
+@media(max-height:680px) and (max-width:600px){.hero-in{padding:20px 24px 22px}.hero-brand{--logo-size:175px;margin-bottom:18px}.hero .hero-impact{font-size:2.1rem;line-height:1.08;margin-bottom:12px}.hero .hero-lead{font-size:1.125rem;line-height:1.4;margin-bottom:0}.hero-explore{font-size:1.125rem;min-height:74px;gap:6px;margin-top:16px}.hero-copy::after{margin-top:18px}}
+@media(max-height:600px) and (min-width:601px){.hero-in{padding:24px}.hero-brand{position:relative;--logo-size:125px;margin-bottom:16px}.hero-content{--hero-message-width:520px}.hero .hero-impact{font-size:2.25rem;line-height:1.1;margin-bottom:12px}.hero .hero-lead{font-size:1.125rem;line-height:1.4;margin-bottom:0}.hero-explore{font-size:1.125rem;min-height:68px;gap:5px;margin-top:12px}.hero-copy::after{margin-top:16px}}
 /* Entrada: fundo primeiro, marca e mensagem em profundidade. */
 html[data-hero-intro] .hero::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#061d18;opacity:0;transition:opacity .65s ease}
 html[data-hero-intro="waiting"] .hero::after{opacity:1}
@@ -220,7 +223,7 @@ footer{padding:32px 0;text-align:center;font-size:.8rem;opacity:.6;background:va
     <p class="hero-impact">Ideias Florescem</p>
     <p class="hero-lead">Vamos descobrir juntos o que torna sua marca única e dar forma ao que você quer transmitir</p>
     </div>
-    <a class="hero-explore" href="#sobre"><span>Explorar</span><svg viewBox="0 0 30 24" aria-hidden="true" focusable="false"><path d="M6 8l9 9 9-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="hero-explore" href="#sobre"><span>Explorar</span><svg viewBox="0 0 60 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="explore-upper" d="m12 8 18 12L48 8"/><path class="explore-lower" d="m12 25 18 12 18-12"/></svg></a>
     </div></div>
   </div>
 </header>
