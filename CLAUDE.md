@@ -24,7 +24,7 @@ Site no ar: https://emillydesign.github.io/lysen/
 ## Marca
 - Nome: LYSEN = "Ly" (Emilly) + "sen" (泉, nascente em japonês). Slogan: "A Creative Sanctuary".
 - Paleta: #0A3323 dark green · #839958 moss · #F7F4D5 beige · #D3968C rosy brown · #105666 midnight green.
-- Fontes: Lysen Script Regular (títulos) + Lysen Text Regular (textos), hospedadas localmente em `LysenScript-Regular.woff` e `LysenText-Regular.woff`. Usar o mesmo desenho e espaçamento em todas as palavras, sem tratamento especial para “Lysen”. Logo: icon.png (símbolo bege transparente), favicon.png (símbolo rosé).
+- Fontes: Lysen Script Regular (títulos) + Lysen Text Regular (textos), hospedadas localmente em `LysenScript-Regular.woff` e `LysenText-Regular.woff`. Usar o mesmo desenho e espaçamento em todas as palavras, sem tratamento especial para “Lysen”. Logo: icon.png (símbolo bege transparente), favicon.png e favicon.ico (símbolo branco transparente, completo e proporcional).
 - Banner: `banner2.webp` com animação WebGL aprovada e nítida, em tela cheia, com símbolo e nome Lysen luminosos ao centro, chamada de impacto e convite “Explorar” com seta para baixo, com uma camada suave de azul-petróleo, preservando a cor da água, e vagalumes suaves desenhados em canvas; o menu só aparece depois de rolar além do banner.
 
 ## Preços (definidos pela Emilly, não alterar sem pedido)
@@ -65,3 +65,5 @@ lysen.estudio@gmail.com · linkedin.com/in/emillyurbano6257 (nunca exibir cidade
 
 
 - Navegação no fim do banner: opção 3 (Cascata) aprovada. “Explorar” em Lysen Text bege, sem caixa, com dois chevrons em SVG de 42 × 34 px. Iluminação sequencial em ciclo de 2 s, atraso de 0,3 s na segunda seta; opacidade zero entre os brilhos, sem linha escura residual. Divisória horizontal suave logo abaixo da descrição. Clicar leva à próxima seção, `#sobre`. A animação pausa fora da tela e em aba oculta; com movimento reduzido, as setas ficam estáticas e legíveis.
+
+- Aba do navegador: título exatamente “Lysen”. Favicon branco sobre transparência em `favicon.png` (256 px) e `favicon.ico` (16, 32, 48 e 64 px), usando o mesmo canal alfa integral de `icon.png`, sem deformação, recorte ou simplificação. Margens transparentes preservadas e URLs com versão para atualizar o cache. `icon.png` permanece bege no cabeçalho.
