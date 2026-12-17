@@ -719,8 +719,13 @@ function driftLeaves(){
  const wind=breeze(o.wx,o.wy)
  const forward=dir*o.speed*(1+.055*sin(t*.84+k)+.26*wind)
  const side=o.speed*(.10+.51*sin(o.wx/W*9+o.lane*7-t*.51)+.36*breeze(o.wx,o.wy))+max(-.28,min(.28,(aim-cross)*.003))
- o.vx=.91*o.vx+.09*(vert?side:forward)
- o.vy=.91*o.vy+.09*(vert?forward:side)
+ const drift=enabled?1-.93*min(1,Math.hypot(liquid.x,liquid.y)*2.7):1
+ o.vx=.91*o.vx+.09*drift*(vert?side:forward)
+ o.vy=.91*o.vy+.09*drift*(vert?forward:side)
+ if(o.extra&&t-o.entry<1.1){
+  const carry=.083*(1-(t-o.entry)/1.1)
+  o.vx+=carry*o.enterX;o.vy+=carry*o.enterY
+ }
  const impulse=min(.22,.34/max(.001,Math.hypot(o.pxForce||0,o.pyForce||0)))
  o.vx+=impulse*(o.pxForce||0);o.vy+=impulse*(o.pyForce||0)
  o.spin=min(.037,max(-.037,o.spin+impulse*(o.twist||0)))
@@ -1070,6 +1075,11 @@ function edge(x,y,target){
 }
 let vxCam=0,vyCam=0,leadX=0,leadY=0
 function camera(dt,now){
+ if(enabled&&zero&&!start&&active)trackPose(dt,now)
+ if(pending!==indicated){
+  indicated=pending
+  tilt.classList.toggle('holding',!!pending&&pending!=='inicio')
+ }
  if(hold&&now-holdSince>280)openPage(hold)
  const w=enabled?7.3:lock?8.15:7.45,k=exp(-dt*w)
  const cx=vxCam+w*(leadX-gx),cy=vyCam+w*(leadY-gy)
@@ -1088,7 +1098,7 @@ function statusUI(){
 const tilt=$('#tilt'),note=$('#note')
 const mobileMotion=matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0
 let active=true,enabled=false,zero=null,tx=0,ty=0,pending='',since=0,armed=true,last=0,watch,msg
-let anchorX=0,anchorY=0,rawX=0,rawY=0,quietUntil=0,kickAt=-1000,gravity=null
+let indicated="",rawX=0,rawY=0,quietUntil=0,kickAt=-1000,gravity=null
 function notify(text){
  note.textContent=text;clearTimeout(msg)
  msg=setTimeout(()=>note.textContent='',3900)
@@ -1105,19 +1115,39 @@ function disable(){
 // Movimento da água em passos de 1/60 s, independente da câmera.
 const liquid={x:0,y:0,vx:0,vy:0,energy:0,next:0,seed:0,dots:[]}
 function toss(x,y,strength,now){
- pending='';quietUntil=now+470
+ pending='';quietUntil=now+370
  if(now-kickAt<100)return
  kickAt=now
  const a=Math.atan2(y,x),kick=min(.115,strength*.093)
  liquid.vx+=kick*cos(a);liquid.vy+=kick*sin(a)
  liquid.energy=min(1,liquid.energy+strength*.46)
 }
+// Three reusable slots. Every new arrival starts beyond the upstream edge.
+let nextLeaf=0,arrival=0
+function inviteLeaf(dx,dy){
+ nextLeaf=t+1.15
+ const vert=abs(dy)>abs(dx),side=++arrival%2
+ const across=(side?.81:.19)+.086*sin(arrival*2.31)
+ const r=max(9,S*(.021+.006*cos(arrival*1.77)))
+ const x=vert?across*W:dx>0?-r*1.6:W+r*1.6
+ const y=vert?(dy>0?-r*1.6:H+r*1.6):across*H
+ const wx=x+px*W*.57,wy=y+py*H*.57
+ if(underPad(x,y)||leaves.some(o=>Math.hypot(o.wx-wx,o.wy-wy)<3*r))return
+ let o=leaves.find(p=>p.extra&&(p.x< -4*r||p.x>W+4*r||p.y< -4*r||p.y>H+4*r))
+ if(!o){
+  if(leaves.length>=55)return
+  o={k:leaves.length,extra:true};leaves.push(o)
+ }
+ Object.assign(o,{wx,wy,x,y,r,angle:arrival*2.4,spin:0,vx:dx*1.45,vy:dy*1.45,
+  pxForce:0,pyForce:0,twist:0,vert:false,dir:1,speed:S*.047/60,lane:y<H*.5?.13:.87,
+  enterX:dx,enterY:dy,entry:t})
+}
 function slosh(){
  const f=liquid
  if(!enabled)return
- const dx=Math.tanh(tx/12),dy=Math.tanh(ty/12)
- f.vx=.91*f.vx+.012*(.47*dx-f.x)
- f.vy=.91*f.vy+.012*(.47*dy-f.y)
+ const dx=Math.tanh(tx/10),dy=Math.tanh(ty/10)
+ f.vx=.885*f.vx+.018*(.58*dx-f.x)
+ f.vy=.885*f.vy+.018*(.58*dy-f.y)
  const cap=max(1,Math.hypot(f.vx,f.vy)/.14)
  f.vx/=cap;f.vy/=cap
  f.x+=f.vx;f.y+=f.vy
@@ -1125,6 +1155,7 @@ function slosh(){
  const speed=Math.hypot(f.x,f.y)
  const pulse=min(1,f.energy+Math.hypot(f.vx,f.vy)*7)
  if(speed+f.energy<.005)return
+ if(speed>.29&&t>=nextLeaf&&page==='inicio'&&!lock)inviteLeaf(f.x/speed,f.y/speed)
  for(const p of objects){
   const w=p.phase+t*2.6,weight=p.pad?1.05:.68
   p.flowX+=weight*(2.15*f.x+1.05*f.energy*cos(w))
@@ -1132,7 +1163,7 @@ function slosh(){
   p.turn+=weight*(1.8*(f.x*sin(w)-f.y*cos(w))+.9*f.energy*sin(w))
  }
  for(const o of leaves){
-  const w=o.k*2.4+t*2.15,scale=.115+.024*cos(w)
+  const w=o.k*2.4+t*2.15,scale=.168+.021*cos(w)
   o.vx+=scale*(f.x+.52*f.energy*sin(w))
   o.vy+=scale*(f.y+.52*f.energy*cos(w))
   o.spin+=.0012*(f.x*sin(w)-f.y*cos(w)+f.energy*cos(w))
@@ -1170,17 +1201,25 @@ function motion(e){
   gravity[0]+=.16*x;gravity[1]+=.16*y;gravity[2]+=.16*z
  }
  const speed=Math.hypot(x,y,z),threshold=withGravity?6:4.8
- if(speed<threshold)return
  const r=rotationAngle()*PI/180
- toss(-x*cos(r)+y*sin(r),x*sin(r)+y*cos(r),min(1.6,speed/9),performance.now())
+ if(speed<threshold){
+  // Ignore sensor noise, but let a gentle translation carry the floating leaves.
+  if(!withGravity&&speed>1.15){
+   const scale=.0016*min(2,max(.45,(e.interval||16.7)/16.7))
+   liquid.vx+=scale*(x*cos(r)-y*sin(r))
+   liquid.vy-=scale*(x*sin(r)+y*cos(r))
+  }
+  return
+ }
+ toss(x*cos(r)-y*sin(r),-x*sin(r)-y*cos(r),min(1.2,speed/10),performance.now())
 }
 function orient(e){
  if(!enabled||paused||!active||document.hidden||start||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return
  const now=performance.now(),rotation=rotationAngle()
- if(!zero||zero.rotation!==rotation||now-last>1400){
+ if(!zero||zero.rotation!==rotation){
   clearTimeout(watch);neutral();zero={b:e.beta,g:e.gamma,rotation};last=now;rawX=rawY=0;return
  }
- const dt=max(8,now-last),f=1-exp(-min(100,dt)/108);last=now
+ const dt=max(8,now-last);last=now
  let b=e.beta-zero.b,g=e.gamma-zero.g
  if(abs(g)>100){g-=180*Math.sign(g);b=180-e.beta-zero.b}
  b=(b+540)%360-180
@@ -1189,10 +1228,14 @@ function orient(e){
  const dx=x-rawX,dy=y-rawY
  rawX=x;rawY=y
  const rate=Math.hypot(dx,dy)*1000/dt
- if(rate>280&&Math.hypot(dx,dy)>3.9)toss(-dx,-dy,min(1.35,rate/350),now)
+ if(rate>280&&Math.hypot(dx,dy)>3.9)toss(dx,dy,min(1.15,rate/395),now)
+}
+// Continue the hold between readings, including on devices that stop reporting at rest.
+function trackPose(dt,now){
+ const f=1-exp(-dt/.096)
  const shaking=now<quietUntil
- const blend=shaking?.12*f:f
- tx+=blend*(x-tx);ty+=blend*(y-ty)
+ const blend=shaking?.32*f:f
+ tx+=blend*(rawX-tx);ty+=blend*(rawY-ty)
  if(shaking){
   pending=''
   gx+=(map[page][0]-gx)*f*.22;gy+=(map[page][1]-gy)*f*.22
@@ -1204,15 +1247,15 @@ function orient(e){
  const horizontal=abs(tx)>abs(ty)
  const dest=horizontal?(tx<0?'designer':'planos'):(ty<0?'portfolio':'contato')
  // Pequenas inclinações afetam só a água. A câmera antecipa a direção dominante.
- const clearAxis=min(abs(tx),abs(ty))<m*.72
- const deliberate=clearAxis&&m>=(pending?18:20)
+ const clearAxis=min(abs(tx),abs(ty))<m*.84
+ const deliberate=clearAxis&&m>=(pending===dest?11.5:14.5)
  const [u,v]=map[page]
  let target=''
  if(page==='inicio'){
-  const p=clearAxis?min(1,max(0,(m-12)/11)):0
+  const p=clearAxis?min(1,max(0,(m-10)/8)):0
   const peek=p*p*(3-2*p)
-  gx=horizontal?.075*peek*Math.sign(tx):0
-  gy=horizontal?0:.048*peek*Math.sign(ty)
+  gx=horizontal?.044*peek*Math.sign(tx):0
+  gy=horizontal?0:.026*peek*Math.sign(ty)
   if(deliberate)target=dest
  }else if(tiltPage){
   // Inclinação em direção ao centro traz o lago de volta, sem exigir o lado oposto.
@@ -1221,14 +1264,14 @@ function orient(e){
   const retreat=.065*progress*progress*(3-2*progress)
   gx=u*(1-retreat)
   gy=v*(1-retreat)
-  if(along<7)target='inicio'
+  if(along<8.5)target='inicio'
  }else if(deliberate){
   target=direction(horizontal?Math.sign(tx):0,horizontal?0:Math.sign(ty))
  }
- if(!target||target===page||dt>300){pending='';return}
- if(pending!==target||Math.hypot(x-anchorX,y-anchorY)>3.6){
-  pending=target;since=now;anchorX=x;anchorY=y
- }else if(now-since>=(target==='inicio'?300:900)){
+ if(!target||target===page){pending='';return}
+ if(pending!==target){
+  pending=target;since=now
+ }else if(now-since>=(target==='inicio'?280:670)){
   openPage(target,false,true)
  }
 }
