@@ -1045,7 +1045,12 @@ let tiltPage=false,tiltTransition=false
 function openPage(key,focus=false,byTilt=false){
  tiltTransition=byTilt
  tiltPage=byTilt&&key!=='inicio'
- if(enabled){armed=tiltPage;centerTime=0;pending=''}
+ if(enabled){
+  pending=''
+  // The return hold has already confirmed any axis close to its neutral position.
+  readyX=byTilt&&abs(rawX)<11&&abs(tx)<11 ? .16 : 0
+  readyY=byTilt&&abs(rawY)<11&&abs(ty)<11 ? .16 : 0
+ }
  page=key;rest();lock=true;stamp=performance.now()
  for(let [k,el] of Object.entries(rooms))el.inert=k!==key
  if(paused){vxCam=vyCam=0;px=leadX=gx;py=leadY=gy;draw()}
@@ -1101,22 +1106,22 @@ function statusUI(){
 // Calibração e movimento locais. Nenhuma leitura sai do aparelho.
 const tilt=$('#tilt'),note=$('#note')
 const mobileMotion=matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0
-let active=true,enabled=false,zero=null,tx=0,ty=0,pending='',since=0,armed=true,last=0,watch,msg
+let active=true,enabled=false,zero=null,tx=0,ty=0,pending='',since=0,last=0,watch,msg
 let indicated="",rawX=0,rawY=0,quietUntil=0,kickAt=-1000,gravity=null
 function notify(text){
  note.textContent=text;clearTimeout(msg)
  msg=setTimeout(()=>note.textContent='',3900)
 }
-let centerTime=0
+let readyX=0,readyY=0
 const references=new Map()
 function suspendPose(){
- gravity=null;pending='';centerTime=0;armed=tiltPage
+ gravity=null;pending='';readyX=readyY=0
  tx=ty=rawX=rawY=0;quietUntil=0;last=0;rest()
 }
 function neutral(){
- references.clear();centerTime=0
+ references.clear();readyX=readyY=0
  zero=null;gravity=null;tx=ty=0;tiltPage=false;
- liquid.x=liquid.y=liquid.vx=liquid.vy=liquid.energy=0;pending='';armed=true;rest()
+ liquid.x=liquid.y=liquid.vx=liquid.vy=liquid.energy=0;pending='';rest()
 }
 function disable(){
  enabled=false;clearTimeout(watch);removeEventListener('deviceorientation',orient)
@@ -1238,7 +1243,7 @@ function orient(e){
  }
  const dt=max(8,now-last);last=now
  const b=Math.atan2(sin(pitch-zero.pitch),cos(pitch-zero.pitch))*180/PI
- const g=(Math.asin(lateral)-Math.asin(zero.lateral))*180/PI/max(.66,abs(cos(zero.pitch)))
+ const g=(Math.asin(lateral)-Math.asin(zero.lateral))*180/PI/max(.32,min(abs(cos(zero.pitch)),abs(cos(pitch))))
  const a=rotation*PI/180
  const x=g*cos(a)+b*sin(a),y=b*cos(a)-g*sin(a)
  const dx=x-rawX,dy=y-rawY
@@ -1257,17 +1262,15 @@ function trackPose(dt,now){
   gx+=(map[page][0]-gx)*f*.22;gy+=(map[page][1]-gy)*f*.22
   return
  }
- const m=max(abs(tx),abs(ty))
- // Require a settled return before a new gesture. Do not re-arm on a quick pass through zero.
- if(!armed){
-  centerTime=m<9&&max(abs(rawX),abs(rawY))<9?centerTime+dt:0
-  if(centerTime>=.16)armed=true
- }
- if(!armed||(now-stamp<320&&lock))return
- const horizontal=abs(tx)>abs(ty)
+ // Re-arm each axis separately. An offset on one axis cannot block the other.
+ if(readyX<.16)readyX=abs(tx)<11&&abs(rawX)<11?readyX+dt:0
+ if(readyY<.16)readyY=abs(ty)<11&&abs(rawY)<11?readyY+dt:0
+ if(now-stamp<320&&lock)return
+ const ax=readyX>=.16?abs(tx):0,ay=readyY>=.16?abs(ty):0
+ const m=max(ax,ay),horizontal=ax>ay
  const dest=horizontal?(tx<0?'designer':'planos'):(ty<0?'portfolio':'contato')
  // Pequenas inclinações afetam só a água. A câmera antecipa a direção dominante.
- const clearAxis=min(abs(tx),abs(ty))<m*.84
+ const clearAxis=min(ax,ay)<m*.84
  const deliberate=clearAxis&&m>=(pending===dest?11.5:14.5)
  const [u,v]=map[page]
  let target=''
