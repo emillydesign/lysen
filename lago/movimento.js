@@ -260,6 +260,11 @@ uniform sampler2D tree,sunlight,skyMap,swimmers;
  // Each bank has its own unshared area. Use one silhouette per pixel.
  vec2 camera=view/.093;
  vec2 p=uv+camera*.455+skyShift*.69+delta*((normal-slope*3.8)*vec2(.36,.61)+slope*vec2(3.382,5.7)+vec2(.04*grain,.055*ripple));
+ // Match the reflected canopy's world scale on portrait displays.
+ float shape=min(1.,crop.x*1.26);
+ float driftY=camera.y*.455*(1.-shape);
+ float above=(p.y-driftY)/shape;
+ float below=(1.-p.y+driftY)/shape;
  float right=step(.5,p.x);
  float x=min(p.x,1.-p.x);
  // Whole reflected branches. Each origin lies beyond the camera travel.
@@ -268,8 +273,8 @@ uniform sampler2D tree,sunlight,skyMap,swimmers;
  vec2 topSize=mix(vec2(.924,1.300),vec2(.865,1.278),right);
  vec2 lowRoot=mix(vec2(-.554,-.074),vec2(-.543,-.149),right);
  vec2 lowSize=mix(vec2(.890,1.267),vec2(.933,1.312),right);
- vec4 upper=bough((vec2(x,p.y)-topRoot)/topSize,.47+right*2.5,mix(.095,-.026,right));
- vec4 lower=bough((vec2(x,1.-p.y)-lowRoot)/lowSize,2.73+right*3.,mix(.028,.117,right));
+ vec4 upper=bough((vec2(x,above)-topRoot)/topSize,.47+right*2.5,mix(.095,-.026,right));
+ vec4 lower=bough((vec2(x,below)-lowRoot)/lowSize,2.73+right*3.,mix(.028,.117,right));
  vec3 tintLeaves=vec3(.056,.101,.224);
  float reflectance=(.184+.145*incidence+.018*bend)*(1.-.39*koi.a);
  waterColor=mix(waterColor,upper.rgb+tintLeaves,upper.a*reflectance);
@@ -408,7 +413,7 @@ function plantSetup(){
  float pitch=.034*wind+.023*bob;
  float cs=cos(angle),sn=sin(angle);
  vec2 q=mat2(cs,sn,-sn,cs)*p;
- q.y*=.968+pitch*.4;
+ q.y*=mix(.968,1.,1.-smoothstep(.64,1.05,screen.x/screen.y))+pitch*.4;
  float edge=smoothstep(.28,.45,d);
  float curl=sin(9.*q.x+4.*q.y-clock*1.64+wind)*edge;
  q+=vec2(.016,.004)*h+vec2(pitch*q.y*.36,.0055*curl);
@@ -492,11 +497,11 @@ function contact(o,p,x,y){
  const f=masks[p.i]
  for(let j=-2;j<=2;j++){
  const dx=x+o.tx*j*o.r*.365,dy=y+o.ty*j*o.r*.365
- const u=96+(dx*cs+dy*sn)*scale,v=96+(dy*cs-dx*sn)*scale/.968
+ const u=96+(dx*cs+dy*sn)*scale,v=96+(dy*cs-dx*sn)*scale/(W<H?1:.968)
  if(u<2||u>189||v<2||v>189)continue
  const depthHere=(abs(j)===2?.14:abs(j)===1?.277:.34)*o.r-sample(f,u,v)/scale
  if(depthHere<=depth)continue
- const a=sample(f,u+1,v)-sample(f,u-1,v),b=(sample(f,u,v+1)-sample(f,u,v-1))/.968
+ const a=sample(f,u+1,v)-sample(f,u-1,v),b=(sample(f,u,v+1)-sample(f,u,v-1))/(W<H?1:.968)
  const d=Math.hypot(a,b)
  if(d<.001)continue
  nx=(a*cs-b*sn)/d;ny=(b*cs+a*sn)/d;depth=depthHere
@@ -532,7 +537,7 @@ function resize(){
  for(let j=-count/2;j<count/2;j++){
  const k=objects.length,id=(j+count)*5+lane
  const flower=j%2===0,i=flower?[2,1,0,9,0,2,9,1][(lane+Math.floor((j+count)/2)*3+8-(count/2*3)%8)%8]:[3,4,5,4][id%4]
- const r=S*(flower?.282+.039*cos(id*2.25):.16+.053*sin(id*.81))
+ const r=S*(W<H?1.075:1)*(flower?.282+.039*cos(id*2.25):.16+.053*sin(id*.81))
  const span=pitch*count,lo=-.57*W-.64*S
  const speed=S*[.014,.015,.018,.016][lane]
  const x=lo+((offset+j*pitch+(flower?.014:.119)*pitch*sin(j*4.79+lane*3.61)+t*speed-lo)%span+span)%span
@@ -841,7 +846,7 @@ function floaters(){
  if(x< -2*r||x>W+2*r||y< -2*r||y>H+2*r)continue
  const lift=.5+.5*sin(k+t*1.3)
  c.save();c.translate(x,y);c.rotate(o.angle+.048*sin(t*.52+k))
- c.scale(1,.924+.018*lift)
+ c.scale(1,(W<H?.991:.924)+.018*lift)
  c.shadowColor='rgba(0,29,29,.44)';c.shadowBlur=.15*r*D
  c.shadowOffsetX=r*.06*D;c.shadowOffsetY=r*(.10+.06*lift)*D
  c.globalAlpha=1
@@ -985,7 +990,7 @@ function draw(){
  if(plantProgram){paintPlant(o,xx,yy,bob,(i<3||i===9?.27*sin(k*3.54):k*1.76)+o.turnAngle+o.roll);continue}
  c.save();c.translate(xx,yy+2*bob)
  c.rotate((i<3?.31*sin(k*3.54):k*1.76)+o.turnAngle+o.roll)
- c.scale(1,.976+.003*o.wind)
+ c.scale(1,(W<H?1:.976)+.003*o.wind)
  c.shadowColor='rgba(0,28,25,.52)';c.shadowBlur=r*.031*D
  c.shadowOffsetY=r*(.019+.005*sin(t+k))*D;c.shadowOffsetX=r*.009*D
  const tile=groups[i],s=r/max(tile.width,tile.height)
@@ -1015,14 +1020,17 @@ let page='inicio',request,px=0,py=0,gx=0,gy=0,lock=false,hold=null,holdSince=0,s
 const map={inicio:[0,0],designer:[-1,0],planos:[1,0],portfolio:[0,-1],contato:[0,1]}
 const rooms={inicio:hero}
 for(let key of Object.keys(pages)){
- let panel=document.createElement('section');panel.innerHTML=pages[key];panel.tabIndex=-1;panel.inert=true;panel.setAttribute('aria-label',key==='portfolio'?'Processo criativo':key);main.insertBefore(panel,$('footer'));rooms[key]=panel
+
+ let panel=document.createElement('section');panel.style.visibility='hidden';panel.innerHTML=pages[key];panel.tabIndex=-1;panel.inert=true;panel.setAttribute('aria-label',key==='portfolio'?'Processo criativo':key);main.insertBefore(panel,$('footer'));rooms[key]=panel
 }
 function position(){
  for(let [key,el] of Object.entries(rooms)){
  let [u,v]=map[key],a=u-px,b=v-py,d=Math.hypot(a,b)
  el.style.visibility=d>1.04?'hidden':'visible'
- let opacity=max(0,min(1,(1.04-d)*2.15));el.style.opacity=String(opacity*opacity*(3-2*opacity))
- el.style.transform='translate3d('+a*W*.94+'px,'+b*H*.94+'px,0) scale('+(1-.1*min(1,d))+')'
+ const ease=enabled?min(1,max(0,(d-.38)/.44)):1
+ let opacity=max(0,min(1,(1.04-d)*2.15));if(enabled)opacity=min(opacity,max(0,(.66-d)*3.7));el.style.opacity=String(opacity*opacity*(3-2*opacity))
+ const travel=.33+.67*ease*ease*(3-2*ease)
+ el.style.transform='translate3d('+a*travel*W*.94+'px,'+b*travel*H*.94+'px,0) scale('+(1-.1*min(1,d))+')'
  }
 }
 function rest(){hold=null;[gx,gy]=map[page]}
@@ -1061,7 +1069,7 @@ function edge(x,y,target){
 let vxCam=0,vyCam=0,leadX=0,leadY=0
 function camera(dt,now){
  if(hold&&now-holdSince>280)openPage(hold)
- const w=lock?8.15:7.45,k=exp(-dt*w)
+ const w=lock?8.15:enabled?15:7.45,k=exp(-dt*w)
  const cx=vxCam+w*(leadX-gx),cy=vyCam+w*(leadY-gy)
  px=gx+((px-gx)+w*dt*(leadX-gx+.5*cx*dt))*k
  py=gy+((py-gy)+w*dt*(leadY-gy+.5*cy*dt))*k
@@ -1074,56 +1082,120 @@ function statusUI(){
  pause.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(paused?'<path style="fill:currentColor" d="M7 4 20 12 7 20Z"/>':'<g fill="currentColor" stroke="none"><rect x="5" y="3" width="5" height="18" rx="2.5"/><rect x="14" y="3" width="5" height="18" rx="2.5"/></g>')+'</svg>'
  pause.title=paused?'Retomar movimento':'Pausar movimento';pause.setAttribute('aria-label',pause.title)
 }
-// Inclinação opcional. Calibração local, sem transmitir leituras.
+// Calibração e movimento locais. Nenhuma leitura sai do aparelho.
 const tilt=$('#tilt'),note=$('#note')
+const mobileMotion=matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0
 let active=true,enabled=false,zero=null,tx=0,ty=0,pending='',since=0,armed=true,last=0,watch,msg
+let anchorX=0,anchorY=0,rawX=0,rawY=0,quietUntil=0,kickAt=-1000,gravity=null
 function notify(text){
  note.textContent=text;clearTimeout(msg)
  msg=setTimeout(()=>note.textContent='',3900)
 }
 function neutral(){
- zero=null;tx=ty=0;pending='';armed=true;rest()
+ zero=null;gravity=null;tx=ty=0;pending='';armed=true;rest()
 }
 function disable(){
  enabled=false;clearTimeout(watch);removeEventListener('deviceorientation',orient)
+ removeEventListener('devicemotion',motion)
  tilt.setAttribute('aria-pressed','false');neutral()
+}
+function toss(x,y,strength,now){
+ pending='';quietUntil=now+620
+ if(now-kickAt<115)return
+ kickAt=now
+ const angle=Math.atan2(y,x)
+ for(const p of objects){
+  const a=angle+.46*sin(p.phase+t),force=strength*(p.pad?1.24:.73)
+  p.vx+=force*cos(a);p.vy+=force*sin(a)
+  p.turn+=strength*7*sin(p.phase+a)
+ }
+ for(const o of leaves){
+  const a=angle+.66*cos(o.k*2.1+t)
+  o.vx+=strength*2.25*cos(a);o.vy+=strength*2.25*sin(a)
+  o.spin+=.033*strength*sin(o.k+a)
+ }
+}
+const rotationAngle=()=>screen.orientation?.angle??window.orientation??0
+function motion(e){
+ if(!enabled||paused||!active||document.hidden||start||!zero)return
+ const a=e.acceleration,withGravity=!Number.isFinite(a?.x)
+ const value=withGravity?e.accelerationIncludingGravity:a
+ if(!Number.isFinite(value?.x)||!Number.isFinite(value.y))return
+ let {x,y,z}=value
+ z=z||0
+ if(withGravity){
+  if(!gravity){gravity=[x,y,z];return}
+  x-=gravity[0];y-=gravity[1];z-=gravity[2]
+  gravity[0]+=.16*x;gravity[1]+=.16*y;gravity[2]+=.16*z
+ }
+ const speed=Math.hypot(x,y,z),threshold=withGravity?6:4.8
+ if(speed<threshold)return
+ const r=rotationAngle()*PI/180
+ toss(-x*cos(r)+y*sin(r),x*sin(r)+y*cos(r),min(1.6,speed/9),performance.now())
 }
 function orient(e){
  if(!enabled||paused||!active||document.hidden||start||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return
- const now=performance.now(),rotation=screen.orientation?.angle??window.orientation??0
+ const now=performance.now(),rotation=rotationAngle()
  if(!zero||zero.rotation!==rotation||now-last>1400){
-  clearTimeout(watch);neutral();zero={b:e.beta,g:e.gamma,rotation};last=now;return
+  clearTimeout(watch);neutral();zero={b:e.beta,g:e.gamma,rotation};last=now;rawX=rawY=0;return
  }
- const f=1-exp(-min(100,now-last)/135);last=now
+ const dt=max(8,now-last),f=1-exp(-min(100,dt)/74);last=now
  let b=e.beta-zero.b,g=e.gamma-zero.g
  if(abs(g)>100){g-=180*Math.sign(g);b=180-e.beta-zero.b}
  b=(b+540)%360-180
  const a=rotation*PI/180
- tx+=f*((g*cos(a)+b*sin(a))-tx);ty+=f*((b*cos(a)-g*sin(a))-ty)
+ const x=g*cos(a)+b*sin(a),y=b*cos(a)-g*sin(a)
+ const dx=x-rawX,dy=y-rawY
+ rawX=x;rawY=y
+ const rate=Math.hypot(dx,dy)*1000/dt
+ if(rate>245&&Math.hypot(dx,dy)>3.4)toss(-dx,-dy,min(1.35,rate/350),now)
+ if(now<quietUntil){rest();tx=ty=0;return}
+ tx+=f*(x-tx);ty+=f*(y-ty)
  const m=max(abs(tx),abs(ty))
  if(m<6){armed=true;pending=''}
  if(lock||!armed)return
+ // Follow both axes continuously. A sustained, stable pose alone can open a panel.
+ const follow=v=>Math.sign(v)*Math.tanh(max(0,abs(v)-.65)/12)
+ gx=map[page][0]+(page==='inicio'?.32:.09)*follow(tx)
+ gy=map[page][1]+(page==='inicio'?.24:.08)*follow(ty)
  const horizontal=abs(tx)>abs(ty),dest=horizontal?direction(Math.sign(tx),0):direction(0,Math.sign(ty))
- if(dest===page||m<2){rest();pending='';return}
- const amount=min(1,(m-2)/16)*.135
- gx=map[page][0]+(map[dest][0]-map[page][0])*amount
- gy=map[page][1]+(map[dest][1]-map[page][1])*amount
- if(m<15||min(abs(tx),abs(ty))>.85*m){pending='';return}
- if(dest!==pending){pending=dest;since=now}
- else if(now-since>530){openPage(dest);pending='';armed=false}
+ if(dest===page||m<17||min(abs(tx),abs(ty))>.72*m||dt>240){
+  pending='';return
+ }
+ if(dest!==pending||Math.hypot(x-anchorX,y-anchorY)>2.8){
+  pending=dest;since=now;anchorX=x;anchorY=y
+ }else if(now-since>=830){openPage(dest);pending='';armed=false}
+}
+function enable(manual=false){
+ if(enabled||paused||!window.DeviceOrientationEvent)return
+ enabled=true;neutral();tilt.setAttribute('aria-pressed','true')
+ addEventListener('deviceorientation',orient)
+ addEventListener('devicemotion',motion)
+ watch=setTimeout(()=>{
+  if(zero)return
+  disable()
+  if(manual)notify('Sensor indisponível. Deslize para explorar.')
+  else if(window.DeviceOrientationEvent.requestPermission)notify('Toque no ícone de celular para permitir a inclinação.')
+ },manual?4500:2000)
+}
+let optedOut=false
+try{optedOut=localStorage.getItem('lysen-motion')==='off'}catch{}
+function remember(off){
+ optedOut=off
+ try{localStorage.setItem('lysen-motion',off?'off':'on')}catch{}
 }
 tilt.onclick=async()=>{
- if(enabled){disable();notify('Inclinação desativada');return}
+ if(enabled&&(!window.DeviceOrientationEvent?.requestPermission||zero)){
+  disable();remember(true);notify('Inclinação desativada');return
+ }
  if(paused){notify('Retome a animação para usar a inclinação.');return}
- tilt.disabled=true
+ disable();tilt.disabled=true
  try{
   const sensor=window.DeviceOrientationEvent
-  if(!sensor||sensor.requestPermission&&await sensor.requestPermission()!=='granted')throw Error()
-  if(paused||!active)return
-  enabled=true;neutral();tilt.setAttribute('aria-pressed','true')
-  notify('Incline devagar e mantenha a posição para explorar.')
-  addEventListener('deviceorientation',orient)
-  watch=setTimeout(()=>{if(!zero){disable();notify('Sensor indisponível. Deslize para explorar.')}},4500)
+  if(!sensor)throw Error()
+  if(sensor.requestPermission&&await sensor.requestPermission()!=='granted')throw Error()
+  remember(false);enable(true)
+  notify('Mantenha a inclinação para abrir uma seção.')
  }catch{disable();notify('Inclinação indisponível. Deslize para explorar.')}
  finally{tilt.disabled=false}
 }
@@ -1143,8 +1215,9 @@ function run(){cancelAnimationFrame(request);if(W&&active&&!paused&&!document.hi
 Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.decode(),$('#petals').decode()]).then(()=>{
  try{setup();if(gl)setupKoi()}catch(e){console.warn(e);gl=null;water.hidden=true}
  prepare();try{plantSetup()}catch(e){console.warn(e)}resize();statusUI();run();window.addEventListener('resize',resize)
+ if(mobileMotion&&!optedOut)enable()
  document.onvisibilitychange=sync
- pause.onclick=()=>{paused=!paused;resetPointer();neutral();if(paused){vxCam=vyCam=0;px=leadX=gx;py=leadY=gy;draw()}statusUI();run()}
+ pause.onclick=()=>{paused=!paused;resetPointer();neutral();if(!paused&&mobileMotion&&!optedOut)enable();if(paused){vxCam=vyCam=0;px=leadX=gx;py=leadY=gy;draw()}statusUI();run()}
  main.onpointermove=glide
  main.onpointerdown=e=>{
  if(e.pointerType!=='mouse'&&e.isPrimary&&!e.target.closest('button,a,section')){start=[e.clientX,e.clientY];pending='';pointer=null;glide(e);if(!paused)wake(e.clientX,e.clientY,5,1,22)}
