@@ -1424,6 +1424,6 @@ Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.dec
    neutral();notify('Centro ajustado à posição do celular.')
   }else suspendPose()
   openPage('inicio',true)
- };cta.onclick=()=>{visit('#sobre')}
+ }
  document.onkeydown=e=>{let dest={ArrowLeft:'designer',ArrowRight:'planos',ArrowUp:'portfolio',ArrowDown:'contato',Escape:'inicio',Home:'inicio'}[e.key];if(dest&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openPage(dest,true)}}
 })
