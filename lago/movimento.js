@@ -1071,7 +1071,7 @@ function edge(x,y,target){
 let vxCam=0,vyCam=0,leadX=0,leadY=0
 function camera(dt,now){
  if(hold&&now-holdSince>280)openPage(hold)
- const w=enabled?8.4:lock?8.15:7.45,k=exp(-dt*w)
+ const w=enabled?7.3:lock?8.15:7.45,k=exp(-dt*w)
  const cx=vxCam+w*(leadX-gx),cy=vyCam+w*(leadY-gy)
  px=gx+((px-gx)+w*dt*(leadX-gx+.5*cx*dt))*k
  py=gy+((py-gy)+w*dt*(leadY-gy+.5*cy*dt))*k
@@ -1115,15 +1115,15 @@ function toss(x,y,strength,now){
 function slosh(){
  const f=liquid
  if(!enabled)return
- const dx=Math.tanh(tx/14),dy=Math.tanh(ty/14)
- f.vx=.91*f.vx+.012*(.34*dx-f.x)
- f.vy=.91*f.vy+.012*(.34*dy-f.y)
+ const dx=Math.tanh(tx/12),dy=Math.tanh(ty/12)
+ f.vx=.91*f.vx+.012*(.47*dx-f.x)
+ f.vy=.91*f.vy+.012*(.47*dy-f.y)
  const cap=max(1,Math.hypot(f.vx,f.vy)/.14)
  f.vx/=cap;f.vy/=cap
  f.x+=f.vx;f.y+=f.vy
  f.energy*=.979
  const speed=Math.hypot(f.x,f.y)
- const pulse=min(1,f.energy+Math.hypot(f.vx,f.vy)*4)
+ const pulse=min(1,f.energy+Math.hypot(f.vx,f.vy)*7)
  if(speed+f.energy<.005)return
  for(const p of objects){
   const w=p.phase+t*2.6,weight=p.pad?1.05:.68
@@ -1203,27 +1203,32 @@ function orient(e){
  if(!armed||(now-stamp<320&&lock))return
  const horizontal=abs(tx)>abs(ty)
  const dest=horizontal?(tx<0?'designer':'planos'):(ty<0?'portfolio':'contato')
- const follow=v=>Math.tanh(v/13)
+ // Pequenas inclinações afetam só a água. A câmera antecipa a direção dominante.
+ const clearAxis=min(abs(tx),abs(ty))<m*.72
+ const deliberate=clearAxis&&m>=(pending?18:20)
  const [u,v]=map[page]
  let target=''
  if(page==='inicio'){
-  gx=.39*follow(tx);gy=.32*follow(ty)
-  if(m>12&&min(abs(tx),abs(ty))<m*.8)target=dest
+  const p=clearAxis?min(1,max(0,(m-12)/11)):0
+  const peek=p*p*(3-2*p)
+  gx=horizontal?.075*peek*Math.sign(tx):0
+  gy=horizontal?0:.048*peek*Math.sign(ty)
+  if(deliberate)target=dest
  }else if(tiltPage){
   // Inclinação em direção ao centro traz o lago de volta, sem exigir o lado oposto.
   const along=tx*u+ty*v
   const progress=min(1,max(0,(14-along)/13))
-  const retreat=.36*progress*progress*(3-2*progress)
-  gx=u*(1-retreat)+(u?0:.06*follow(tx))
-  gy=v*(1-retreat)+(v?0:.06*follow(ty))
+  const retreat=.065*progress*progress*(3-2*progress)
+  gx=u*(1-retreat)
+  gy=v*(1-retreat)
   if(along<7)target='inicio'
- }else if(m>12&&min(abs(tx),abs(ty))<m*.8){
+ }else if(deliberate){
   target=direction(horizontal?Math.sign(tx):0,horizontal?0:Math.sign(ty))
  }
  if(!target||target===page||dt>300){pending='';return}
  if(pending!==target||Math.hypot(x-anchorX,y-anchorY)>3.6){
   pending=target;since=now;anchorX=x;anchorY=y
- }else if(now-since>=(target==='inicio'?260:510)){
+ }else if(now-since>=(target==='inicio'?300:900)){
   openPage(target,false,true)
  }
 }
