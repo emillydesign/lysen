@@ -973,6 +973,7 @@ function sunFlecks(){
 }
 
 function draw(){
+ if(page==='inicio'||Math.hypot(px,py)<.9)window.paintLysen?.(t,breeze(W*.5,H*.36))
  surface()
  if(gl){
  for(let k=X+1;k<n-X-1;k++){
