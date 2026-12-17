@@ -1043,6 +1043,10 @@ function position(){
 function rest(){hold=null;[gx,gy]=map[page]}
 let tiltPage=false,tiltTransition=false
 function openPage(key,focus=false,byTilt=false){
+ if(key!=='inicio'&&rooms[key]){
+  const panel=rooms[key]
+  panel.style.touchAction=panel.scrollHeight>panel.clientHeight+1?'pan-y':'none'
+ }
  tiltTransition=byTilt
  tiltPage=byTilt&&key!=='inicio'
  if(enabled){
@@ -1083,7 +1087,11 @@ function edge(x,y,target){
 }
 let vxCam=0,vyCam=0,leadX=0,leadY=0
 function camera(dt,now){
- if(enabled&&zero&&!start&&active)trackPose(dt,now)
+ // A missing sensor reading must never finish a gesture.
+ if(enabled&&last&&now-last>320){
+  last=0;pending='';rest()
+  tx=ty=rawX=rawY=0
+ }
  if(pending!==indicated){
   indicated=pending
   tilt.classList.toggle('holding',!!pending&&pending!=='inicio')
@@ -1205,7 +1213,7 @@ function slosh(){
 }
 const rotationAngle=()=>screen.orientation?.angle??window.orientation??0
 function motion(e){
- if(!enabled||paused||!active||document.hidden||start||!zero)return
+ if(!enabled||paused||!active||document.hidden||start||!zero||performance.now()-e.timeStamp>200)return
  const a=e.acceleration,withGravity=!Number.isFinite(a?.x)
  const value=withGravity?e.accelerationIncludingGravity:a
  if(!Number.isFinite(value?.x)||!Number.isFinite(value.y))return
@@ -1229,29 +1237,57 @@ function motion(e){
  }
  toss(x*cos(r)-y*sin(r),-x*sin(r)-y*cos(r),min(1.2,speed/10),performance.now())
 }
+// Coordinate axes of the screen, in the device orientation reference frame.
+function screenBasis(alpha,b,g){
+ if(!Number.isFinite(alpha))return null
+ const a=alpha*PI/180,ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b),cg=cos(g),sg=sin(g)
+ return {
+  right:[ca*cg-sa*sb*sg,sa*cg+ca*sb*sg,-cb*sg],
+  up:[-sa*cb,ca*cb,sb],
+  normal:[ca*sg+sa*sb*cg,sa*sg-ca*sb*cg,cb*cg]
+ }
+}
+function dot3(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
 function orient(e){
  if(!enabled||paused||!active||document.hidden||start||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return
  const now=performance.now(),rotation=rotationAngle()
+ if(now-e.timeStamp>200){pending='';return}
  // The projected gravity vector is continuous across the beta/gamma wrap at vertical.
  const beta=e.beta*PI/180,gamma=e.gamma*PI/180
+ const basis=screenBasis(e.alpha,beta,gamma)
  const lateral=cos(beta)*sin(gamma)
  const pitch=Math.atan2(sin(beta),cos(beta)*cos(gamma))
  if(!zero||zero.rotation!==rotation){
   clearTimeout(watch);suspendPose()
-  if(!references.has(rotation))references.set(rotation,{lateral,pitch,rotation})
+  if(!references.has(rotation)){
+   references.set(rotation,{lateral,pitch,rotation,basis})
+   readyX=readyY=.16
+  }
   zero=references.get(rotation)
  }
- const dt=max(8,now-last);last=now
- const b=Math.atan2(sin(pitch-zero.pitch),cos(pitch-zero.pitch))*180/PI
- const g=(Math.asin(lateral)-Math.asin(zero.lateral))*180/PI/max(.32,min(abs(cos(zero.pitch)),abs(cos(pitch))))
+ const gap=last?now-last:Infinity
+ const dt=gap>320?16:max(1,gap)
+ if(gap>320){pending='';rest()}
+ last=now
+ let b,g
+ if(zero.basis&&basis){
+  // Measure the new screen normal in the original screen frame, even upright.
+  const depth=dot3(basis.normal,zero.basis.normal)
+  b=Math.atan2(-dot3(basis.normal,zero.basis.up),max(.01,depth))*180/PI
+  g=Math.atan2(dot3(basis.normal,zero.basis.right),max(.01,depth))*180/PI
+ }else{
+  b=Math.atan2(sin(pitch-zero.pitch),cos(pitch-zero.pitch))*180/PI
+  g=(Math.asin(lateral)-Math.asin(zero.lateral))*180/PI/max(.32,min(abs(cos(zero.pitch)),abs(cos(pitch))))
+ }
  const a=rotation*PI/180
  const x=g*cos(a)+b*sin(a),y=b*cos(a)-g*sin(a)
  const dx=x-rawX,dy=y-rawY
  rawX=x;rawY=y
  const rate=Math.hypot(dx,dy)*1000/dt
- if(rate>280&&Math.hypot(dx,dy)>3.9)toss(dx,dy,min(1.15,rate/395),now)
+ if(gap>=7&&gap<=320&&rate>280&&Math.hypot(dx,dy)>3.9)toss(dx,dy,min(1.15,rate/395),now)
+ trackPose(min(.12,dt/1000),now)
 }
-// Continue the hold between readings, including on devices that stop reporting at rest.
+// Count only fresh, consecutive readings from the same gesture.
 function trackPose(dt,now){
  const f=1-exp(-dt/.096)
  const shaking=now<quietUntil
@@ -1263,15 +1299,17 @@ function trackPose(dt,now){
   return
  }
  // Re-arm each axis separately. An offset on one axis cannot block the other.
- if(readyX<.16)readyX=abs(tx)<11&&abs(rawX)<11?readyX+dt:0
- if(readyY<.16)readyY=abs(ty)<11&&abs(rawY)<11?readyY+dt:0
+ if(readyX<.16)readyX=abs(rawX)<11?readyX+dt:0
+ if(readyY<.16)readyY=abs(rawY)<11?readyY+dt:0
  if(now-stamp<320&&lock)return
  const ax=readyX>=.16?abs(tx):0,ay=readyY>=.16?abs(ty):0
  const m=max(ax,ay),horizontal=ax>ay
  const dest=horizontal?(tx<0?'designer':'planos'):(ty<0?'portfolio':'contato')
  // Pequenas inclinações afetam só a água. A câmera antecipa a direção dominante.
- const clearAxis=min(ax,ay)<m*.84
- const deliberate=clearAxis&&m>=(pending===dest?11.5:14.5)
+ const holding=pending===dest
+ const clearAxis=min(ax,ay)<m*(holding?.98:.86)
+ const live=horizontal?rawX*Math.sign(tx):rawY*Math.sign(ty)
+ const deliberate=clearAxis&&m>=(holding?10:13)&&live>9
  const [u,v]=map[page]
  let target=''
  if(page==='inicio'){
@@ -1287,7 +1325,7 @@ function trackPose(dt,now){
   const retreat=.065*progress*progress*(3-2*progress)
   gx=u*(1-retreat)
   gy=v*(1-retreat)
-  if(along<9)target='inicio'
+  if(along<9&&rawX*u+rawY*v<10)target='inicio'
  }else if(deliberate){
   target=direction(horizontal?Math.sign(tx):0,horizontal?0:Math.sign(ty))
  }
@@ -1333,6 +1371,7 @@ tilt.onclick=async()=>{
 }
 addEventListener('orientationchange',suspendPose)
 function sync(){
+ start=null
  active=parent===window||!document.referrer.startsWith(location.origin+"/")||parent.document.querySelector('#lago').getBoundingClientRect().bottom>innerHeight*.55
  resetPointer();suspendPose();run()
 }
@@ -1352,14 +1391,27 @@ Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.dec
  pause.onclick=()=>{paused=!paused;resetPointer();suspendPose();if(!paused&&mobileMotion&&!optedOut)enable();if(paused){vxCam=vyCam=0;px=leadX=gx;py=leadY=gy;draw()}statusUI();run()}
  main.onpointermove=glide
  main.onpointerdown=e=>{
- if(e.pointerType!=='mouse'&&e.isPrimary&&!e.target.closest('button,a,section')){start=[e.clientX,e.clientY];pending='';pointer=null;glide(e);if(!paused)wake(e.clientX,e.clientY,5,1,22)}
+ if(e.pointerType==='mouse'||!e.isPrimary||e.target.closest('button,a'))return
+ const panel=e.target.closest('section')
+ start={x:e.clientX,y:e.clientY,id:e.pointerId,scroll:panel&&panel.scrollHeight>panel.clientHeight+1}
+ pending='';pointer=null
+ main.setPointerCapture(e.pointerId)
+ if(!panel){glide(e);if(!paused)wake(e.clientX,e.clientY,5,1,22)}
  }
  main.onpointerup=e=>{
- if(!start)return
- let dx=start[0]-e.clientX,dy=start[1]-e.clientY;start=null
- resetPointer();if(max(abs(dx),abs(dy))>max(65,S*.16))openPage(abs(dx)>abs(dy)?direction(Math.sign(dx),0):direction(0,Math.sign(dy)))
+ if(!start||start.id!==e.pointerId)return
+ const dx=start.x-e.clientX,dy=start.y-e.clientY,scroll=start.scroll
+ start=null;resetPointer()
+ const horiz=abs(dx)>abs(dy)
+ if(!horiz&&scroll)return
+ if(max(abs(dx),abs(dy))<min(70,max(40,S*.115)))return
+ const dest=horiz?direction(Math.sign(dx),0):direction(0,Math.sign(dy))
+ if(dest!==page)openPage(dest)
  }
- main.onpointerleave=main.onpointercancel=()=>{start=null;resetPointer()}
+ main.onpointerleave=e=>{if(!start&&e.pointerType==='mouse')resetPointer()}
+ main.onlostpointercapture=main.onpointercancel=e=>{
+  if(start&&e.pointerId===start.id){start=null;resetPointer()}
+ }
  main.onclick=e=>{const link=e.target.closest('a.pill');if(link&&parent!==window){e.preventDefault();visit(link.hash);return}let el=e.target.closest('[data-page]');if(el)openPage(el.dataset.page,true)}
  home.onclick=()=>{
   if(page==='inicio'&&enabled){
