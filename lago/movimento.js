@@ -722,8 +722,8 @@ function driftLeaves(){
  const drift=enabled?1-.93*min(1,Math.hypot(liquid.x,liquid.y)*2.7):1
  o.vx=.91*o.vx+.09*drift*(vert?side:forward)
  o.vy=.91*o.vy+.09*drift*(vert?forward:side)
- if(o.extra&&t-o.entry<1.1){
-  const carry=.083*(1-(t-o.entry)/1.1)
+ if(o.extra&&t-o.entry<o.carry){
+  const carry=(o.carry>1.1?.137:.083)*(1-(t-o.entry)/o.carry)
   o.vx+=carry*o.enterX;o.vy+=carry*o.enterY
  }
  const impulse=min(.22,.34/max(.001,Math.hypot(o.pxForce||0,o.pyForce||0)))
@@ -1144,27 +1144,32 @@ function toss(x,y,strength,now){
  kickAt=now
  const a=Math.atan2(y,x),kick=min(.115,strength*.093)
  liquid.vx+=kick*cos(a);liquid.vy+=kick*sin(a)
+ if(liquid.energy<=.16)nextLeaf=min(nextLeaf,t+.06)
  liquid.energy=min(1,liquid.energy+strength*.46)
 }
-// Three reusable slots. Every new arrival starts beyond the upstream edge.
+// Keep the quiet flow sparse. Extra petals enter from upstream during a shake.
+const baseLeafCount=leaves.length
 let nextLeaf=0,arrival=0
-function inviteLeaf(dx,dy){
- nextLeaf=t+1.15
+function inviteLeaf(dx,dy,shaking){
+ nextLeaf=t+(shaking?.32+.11*(.5+.5*cos(arrival*1.65)):1.15)
  const vert=abs(dy)>abs(dx),side=++arrival%2
- const across=(side?.81:.19)+.086*sin(arrival*2.31)
+ const across=(side?.81:.19)+.115*sin(arrival*2.31)
  const r=max(9,S*(.021+.006*cos(arrival*1.77)))
  const x=vert?across*W:dx>0?-r*1.6:W+r*1.6
  const y=vert?(dy>0?-r*1.6:H+r*1.6):across*H
  const wx=x+px*W*.57,wy=y+py*H*.57
- if(underPad(x,y)||leaves.some(o=>Math.hypot(o.wx-wx,o.wy-wy)<3*r))return
+ if(underPad(x,y)||leaves.some(o=>Math.hypot(o.wx-wx,o.wy-wy)<3*r)){
+  if(shaking)nextLeaf=t+.115
+  return
+ }
  let o=leaves.find(p=>p.extra&&(p.x< -4*r||p.x>W+4*r||p.y< -4*r||p.y>H+4*r))
  if(!o){
-  if(leaves.length>=55)return
+  if(leaves.length>=baseLeafCount+(shaking?7:3))return
   o={k:leaves.length,extra:true};leaves.push(o)
  }
  Object.assign(o,{wx,wy,x,y,r,angle:arrival*2.4,spin:0,vx:dx*1.45,vy:dy*1.45,
   pxForce:0,pyForce:0,twist:0,vert:false,dir:1,speed:S*.047/60,lane:y<H*.5?.13:.87,
-  enterX:dx,enterY:dy,entry:t})
+  enterX:dx,enterY:dy,entry:t,carry:shaking?1.45:1.1})
 }
 function slosh(){
  const f=liquid
@@ -1179,7 +1184,8 @@ function slosh(){
  const speed=Math.hypot(f.x,f.y)
  const pulse=min(1,f.energy+Math.hypot(f.vx,f.vy)*7)
  if(speed+f.energy<.005)return
- if(speed>.29&&t>=nextLeaf&&page==='inicio'&&!lock)inviteLeaf(f.x/speed,f.y/speed)
+ const shaking=f.energy>.16
+ if(speed>(shaking?.075:.29)&&t>=nextLeaf&&page==='inicio'&&!lock)inviteLeaf(f.x/speed,f.y/speed,shaking)
  for(const p of objects){
   const w=p.phase+t*2.6,weight=p.pad?1.05:.68
   p.flowX+=weight*(2.15*f.x+1.05*f.energy*cos(w))
