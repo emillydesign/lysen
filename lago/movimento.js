@@ -1033,7 +1033,9 @@ function position(){
  let [u,v]=map[key],a=u-px,b=v-py,d=Math.hypot(a,b)
  el.style.visibility=d>1.04?'hidden':'visible'
  const ease=enabled?min(1,max(0,(d-.38)/.44)):1
- let opacity=max(0,min(1,(1.04-d)*2.15));if(enabled)opacity=min(opacity,max(0,(.655-d)*3.35));el.style.opacity=String(opacity*opacity*(3-2*opacity))
+ let opacity=max(0,min(1,(1.04-d)*2.15))
+ if(enabled)opacity=min(opacity,max(0,(.705-d)*2.44))
+ el.style.opacity=String(opacity*opacity*(3-2*opacity))
  const travel=.31+.69*ease*ease*(3-2*ease)
  el.style.transform='translate3d('+a*travel*W*.94+'px,'+b*travel*H*.94+'px,0) scale('+(1-.1*min(1,d))+')'
  }
@@ -1082,13 +1084,14 @@ function camera(dt,now){
   tilt.classList.toggle('holding',!!pending&&pending!=='inicio')
  }
  if(hold&&now-holdSince>280)openPage(hold)
- const w=enabled&&tiltTransition&&lock?6.1:enabled?7.3:lock?8.15:7.45,k=exp(-dt*w)
+ const mobileTransition=lock&&(tiltTransition||mobileMotion)
+ const w=mobileTransition?4.45:enabled?7.3:lock?8.15:7.45,k=exp(-dt*w)
  const cx=vxCam+w*(leadX-gx),cy=vyCam+w*(leadY-gy)
  px=gx+((px-gx)+w*dt*(leadX-gx+.5*cx*dt))*k
  py=gy+((py-gy)+w*dt*(leadY-gy+.5*cy*dt))*k
  leadX=gx+(leadX-gx+cx*dt)*k;leadY=gy+(leadY-gy+cy*dt)*k
  vxCam=(vxCam-w*cx*dt)*k;vyCam=(vyCam-w*cy*dt)*k
- if(lock&&now-stamp>1100)lock=false
+ if(lock&&now-stamp>(mobileTransition?1760:1100))lock=false
 }
 const gain=.70
 function statusUI(){
