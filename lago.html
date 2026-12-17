@@ -7,7 +7,7 @@ button{border:none;cursor:pointer;color:inherit;background:none;font:inherit;tra
 svg{width:clamp(62px,10svh,112px);filter:drop-shadow(0 0 10px #f7ffd687)}
 h1,h2{font:normal clamp(88px,min(17vw,22svh),240px)/.94 Georgia,'Times New Roman',serif;letter-spacing:-.078em;margin:0;padding-right:.07em}h1 i{font-weight:400}small,.pill,.hint,.return{font:500 11px/1.5 system-ui;letter-spacing:.23em;text-transform:uppercase}
 small{display:block;margin:2.8svh 0 5svh;letter-spacing:.36em}
-.pill{display:inline-flex;align-items:center;gap:22px;padding:15px 23px 15px 28px;border:1px solid #fffaddb0;background:#1c49689e;backdrop-filter:blur(10px);border-radius:50px}.pill span{font:22px/1 Georgia;transition:transform .5s}.pill:hover,.pill:focus-visible{background:#f7f4d5;color:#0a3323}.pill:hover span{transform:rotate(45deg)}
+.pill{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;border:1px solid #fffaddb0;background:#1c49689e;backdrop-filter:blur(10px);border-radius:50px}.pill:hover,.pill:focus-visible{background:#f7f4d5;color:#0a3323}
 footer{position:absolute;bottom:4%;left:4%;right:4%;display:flex;justify-content:center;align-items:center;pointer-events:none}.hint{font-size:10px;letter-spacing:.2em;transition:opacity 1s}.pause{position:absolute;right:0;pointer-events:auto;border:1px solid #fff7;border-radius:100%;width:44px;height:44px;background:#00272375;font-size:15px}.pause:hover{background:#0a3323}
 section{max-width:610px;width:89vw;background:linear-gradient(140deg,#062e29ed,#033138ba);border:1px solid #eefbdb42;backdrop-filter:blur(16px);border-radius:35px;position:absolute;text-align:center;padding:clamp(20px,5vw,60px);box-shadow:0 25px 100px #01282455}section small{margin:0 0 25px}h2{font-size:clamp(36px,6vw,70px);letter-spacing:-.05em}p{line-height:1.65;font-size:clamp(14px,2vw,18px);max-width:395px;margin:26px auto;color:#f7f4d5}.return{padding:12px;border-bottom:1px solid #fff8}
 @media(max-width:650px){h1{font-size:29vw}small{font-size:9px;letter-spacing:.28em}.hint{font-size:9px;letter-spacing:.12em}.pill{font-size:10px}.light{background:radial-gradient(ellipse at center,#001f24c4,#002e3459 47%,transparent 76%),linear-gradient(transparent 74%,#002321aa)}}
@@ -64,12 +64,11 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
 .hero-petals,.has-petals img{opacity:0}
 .has-petals .hero-petals{opacity:1}
 .hero p{position:relative;color:inherit;font:400 clamp(19px,min(2.2vw,3.25svh),30px)/1.28 "Lysen Text",sans-serif;max-width:none;margin:clamp(16px,3svh,34px) 0 clamp(21px,3.8svh,42px);text-shadow:0 1px 3px #082e45aa,0 3px 13px #0a3e62b0}
+.hero p span{display:block;font-size:clamp(11px,min(1.2vw,2svh),16px);letter-spacing:.26em;padding-left:.26em}
 .hero p::before{content:"";position:absolute;inset:-80% -34%;background:radial-gradient(ellipse,#0a41684a 0%,transparent 72%);z-index:-1}
-.hero p em{display:block;font:400 clamp(30px,min(4.3vw,5.9svh),58px)/1.25 "Lysen Script",cursive;margin-top:.1em}
-.hero .pill{pointer-events:auto;background:var(--ivory);color:#103e48;border:1px solid #fffce6;box-shadow:0 5px 18px #072f482b;font:400 18px/1.3 "Lysen Text",sans-serif;letter-spacing:0;text-transform:none;padding:13px 24px;gap:14px}
-.hero .pill svg{display:block;width:20px;height:20px;filter:none;transition:transform .35s}
+.hero p em{display:block;font:400 clamp(30px,min(4.3vw,5.9svh),58px)/1.25 "Lysen Script",cursive;margin-top:.23em}
+.hero .pill{pointer-events:auto;background:var(--ivory);color:#103e48;border:1px solid #fffce6;box-shadow:0 5px 18px #072f482b;font:400 18px/1.3 "Lysen Text",sans-serif;letter-spacing:0;text-transform:none;padding:13px 36px;min-width:146px}
 .hero .pill:is(:hover,:focus-visible){background:#fffde9;box-shadow:0 4px 24px #fff6bd5c}
-.hero .pill:is(:hover,:focus-visible) svg{transform:translateY(2px)}
 @media(max-width:650px){.hero p{font-size:clamp(15px,4.8vw,22px)}.hero p em{font-size:clamp(23px,7.75vw,36px)}.hero .pill{font-size:17px;padding:12px 20px}}
 @media(max-height:500px){.hero h1{width:23svh}.hero p{font-size:clamp(15px,4.6svh,21px);margin:3svh 0 4svh}.hero p em{font-size:clamp(22px,7svh,32px)}.hero .pill{padding:9px 18px;font-size:16px}}
 </style>
@@ -78,9 +77,9 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
 <canvas id="water"></canvas><canvas id="garden"></canvas>
 <div class="hero">
 <h1 class="hero-brand"><img src="logo-lysen.png" width="977" height="1026" alt="Lysen" fetchpriority="high" draggable="false"><canvas class="hero-petals" width="977" height="1026" aria-hidden="true"></canvas></h1>
-<p>Criamos sites e identidades visuais<em>que dão vida à sua história.</em></p>
-<a class="pill" href="./#servicos" target="_top">Descobrir serviços e preços<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+<p><span>ESTÚDIO DE DESIGN</span> <em>O que vamos criar hoje?</em></p>
+<a class="pill" href="./#servicos" target="_top">Explorar</a></div>
 
 <footer><div id="note" role="status"></div><div class="controls"><button id="tilt" aria-label="Navegação por inclinação" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(20 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M2 11Q2 6 6 3M22 13Q22 18 18 21"/></svg></button><button class="home" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></button><button id="toggle" aria-label="Pausar movimento"></button></div></footer></main>
-<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa13"></script><script src="lago/movimento.js?v=brisa13"></script>
+<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=estudio14"></script><script src="lago/movimento.js?v=estudio14"></script>
 </html>
