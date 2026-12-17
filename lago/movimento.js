@@ -1045,7 +1045,7 @@ let tiltPage=false,tiltTransition=false
 function openPage(key,focus=false,byTilt=false){
  tiltTransition=byTilt
  tiltPage=byTilt&&key!=='inicio'
- if(enabled){armed=byTilt;pending=""}
+ if(enabled){armed=tiltPage;centerTime=0;pending=''}
  page=key;rest();lock=true;stamp=performance.now()
  for(let [k,el] of Object.entries(rooms))el.inert=k!==key
  if(paused){vxCam=vyCam=0;px=leadX=gx;py=leadY=gy;draw()}
@@ -1107,7 +1107,14 @@ function notify(text){
  note.textContent=text;clearTimeout(msg)
  msg=setTimeout(()=>note.textContent='',3900)
 }
+let centerTime=0
+const references=new Map()
+function suspendPose(){
+ gravity=null;pending='';centerTime=0;armed=tiltPage
+ tx=ty=rawX=rawY=0;quietUntil=0;last=0;rest()
+}
 function neutral(){
+ references.clear();centerTime=0
  zero=null;gravity=null;tx=ty=0;tiltPage=false;
  liquid.x=liquid.y=liquid.vx=liquid.vy=liquid.energy=0;pending='';armed=true;rest()
 }
@@ -1220,13 +1227,18 @@ function motion(e){
 function orient(e){
  if(!enabled||paused||!active||document.hidden||start||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return
  const now=performance.now(),rotation=rotationAngle()
+ // The projected gravity vector is continuous across the beta/gamma wrap at vertical.
+ const beta=e.beta*PI/180,gamma=e.gamma*PI/180
+ const lateral=cos(beta)*sin(gamma)
+ const pitch=Math.atan2(sin(beta),cos(beta)*cos(gamma))
  if(!zero||zero.rotation!==rotation){
-  clearTimeout(watch);neutral();zero={b:e.beta,g:e.gamma,rotation};last=now;rawX=rawY=0;return
+  clearTimeout(watch);suspendPose()
+  if(!references.has(rotation))references.set(rotation,{lateral,pitch,rotation})
+  zero=references.get(rotation)
  }
  const dt=max(8,now-last);last=now
- let b=e.beta-zero.b,g=e.gamma-zero.g
- if(abs(g)>100){g-=180*Math.sign(g);b=180-e.beta-zero.b}
- b=(b+540)%360-180
+ const b=Math.atan2(sin(pitch-zero.pitch),cos(pitch-zero.pitch))*180/PI
+ const g=(Math.asin(lateral)-Math.asin(zero.lateral))*180/PI/max(.66,abs(cos(zero.pitch)))
  const a=rotation*PI/180
  const x=g*cos(a)+b*sin(a),y=b*cos(a)-g*sin(a)
  const dx=x-rawX,dy=y-rawY
@@ -1246,7 +1258,11 @@ function trackPose(dt,now){
   return
  }
  const m=max(abs(tx),abs(ty))
- if(m<7)armed=true
+ // Require a settled return before a new gesture. Do not re-arm on a quick pass through zero.
+ if(!armed){
+  centerTime=m<9&&max(abs(rawX),abs(rawY))<9?centerTime+dt:0
+  if(centerTime>=.16)armed=true
+ }
  if(!armed||(now-stamp<320&&lock))return
  const horizontal=abs(tx)>abs(ty)
  const dest=horizontal?(tx<0?'designer':'planos'):(ty<0?'portfolio':'contato')
@@ -1268,7 +1284,7 @@ function trackPose(dt,now){
   const retreat=.065*progress*progress*(3-2*progress)
   gx=u*(1-retreat)
   gy=v*(1-retreat)
-  if(along<8.5)target='inicio'
+  if(along<9)target='inicio'
  }else if(deliberate){
   target=direction(horizontal?Math.sign(tx):0,horizontal?0:Math.sign(ty))
  }
@@ -1312,10 +1328,10 @@ tilt.onclick=async()=>{
  }catch{disable();notify('Inclinação indisponível. Deslize para explorar.')}
  finally{tilt.disabled=false}
 }
-addEventListener('orientationchange',neutral)
+addEventListener('orientationchange',suspendPose)
 function sync(){
  active=parent===window||!document.referrer.startsWith(location.origin+"/")||parent.document.querySelector('#lago').getBoundingClientRect().bottom>innerHeight*.55
- resetPointer();neutral();run()
+ resetPointer();suspendPose();run()
 }
 if(parent!==window&&location.origin!=='null'&&document.referrer.startsWith(location.origin+'/')){
  const frame=parent.document.querySelector('#lago')
@@ -1330,7 +1346,7 @@ Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.dec
  prepare();try{plantSetup()}catch(e){console.warn(e)}resize();statusUI();run();window.addEventListener('resize',resize)
  if(mobileMotion&&!optedOut)enable()
  document.onvisibilitychange=sync
- pause.onclick=()=>{paused=!paused;resetPointer();neutral();if(!paused&&mobileMotion&&!optedOut)enable();if(paused){vxCam=vyCam=0;px=leadX=gx;py=leadY=gy;draw()}statusUI();run()}
+ pause.onclick=()=>{paused=!paused;resetPointer();suspendPose();if(!paused&&mobileMotion&&!optedOut)enable();if(paused){vxCam=vyCam=0;px=leadX=gx;py=leadY=gy;draw()}statusUI();run()}
  main.onpointermove=glide
  main.onpointerdown=e=>{
  if(e.pointerType!=='mouse'&&e.isPrimary&&!e.target.closest('button,a,section')){start=[e.clientX,e.clientY];pending='';pointer=null;glide(e);if(!paused)wake(e.clientX,e.clientY,5,1,22)}
@@ -1342,6 +1358,11 @@ Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.dec
  }
  main.onpointerleave=main.onpointercancel=()=>{start=null;resetPointer()}
  main.onclick=e=>{const link=e.target.closest('a.pill');if(link&&parent!==window){e.preventDefault();visit(link.hash);return}let el=e.target.closest('[data-page]');if(el)openPage(el.dataset.page,true)}
- home.onclick=()=>{neutral();openPage('inicio',true)};cta.onclick=()=>{visit('#sobre')}
+ home.onclick=()=>{
+  if(page==='inicio'&&enabled){
+   neutral();notify('Centro ajustado à posição do celular.')
+  }else suspendPose()
+  openPage('inicio',true)
+ };cta.onclick=()=>{visit('#sobre')}
  document.onkeydown=e=>{let dest={ArrowLeft:'designer',ArrowRight:'planos',ArrowUp:'portfolio',ArrowDown:'contato',Escape:'inicio',Home:'inicio'}[e.key];if(dest&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openPage(dest,true)}}
 })
