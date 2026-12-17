@@ -1039,8 +1039,9 @@ function position(){
  }
 }
 function rest(){hold=null;[gx,gy]=map[page]}
-let tiltPage=false
+let tiltPage=false,tiltTransition=false
 function openPage(key,focus=false,byTilt=false){
+ tiltTransition=byTilt
  tiltPage=byTilt&&key!=='inicio'
  if(enabled){armed=byTilt;pending=""}
  page=key;rest();lock=true;stamp=performance.now()
@@ -1081,7 +1082,7 @@ function camera(dt,now){
   tilt.classList.toggle('holding',!!pending&&pending!=='inicio')
  }
  if(hold&&now-holdSince>280)openPage(hold)
- const w=enabled?7.3:lock?8.15:7.45,k=exp(-dt*w)
+ const w=enabled&&tiltTransition&&lock?6.1:enabled?7.3:lock?8.15:7.45,k=exp(-dt*w)
  const cx=vxCam+w*(leadX-gx),cy=vyCam+w*(leadY-gy)
  px=gx+((px-gx)+w*dt*(leadX-gx+.5*cx*dt))*k
  py=gy+((py-gy)+w*dt*(leadY-gy+.5*cy*dt))*k
@@ -1271,7 +1272,7 @@ function trackPose(dt,now){
  if(!target||target===page){pending='';return}
  if(pending!==target){
   pending=target;since=now
- }else if(now-since>=(target==='inicio'?280:670)){
+ }else if(now-since>=(target==='inicio'?280:860)){
   openPage(target,false,true)
  }
 }
