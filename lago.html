@@ -63,21 +63,20 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
 .hero h1 :is(img,canvas){position:absolute;inset:-24.78% auto auto -26.69%;display:block;width:153.38%;height:auto;z-index:auto;filter:drop-shadow(0 2px 5px #00305152) drop-shadow(0 9px 20px #0b456350)}
 .hero-petals,.has-petals img{opacity:0}
 .has-petals .hero-petals{opacity:1}
-.hero p{position:relative;color:inherit;font:400 clamp(19px,min(2.2vw,3.25svh),30px)/1.28 "Lysen Text",sans-serif;max-width:none;margin:clamp(16px,3svh,34px) 0 clamp(21px,3.8svh,42px);text-shadow:0 1px 3px #082e45aa,0 3px 13px #0a3e62b0}
-.hero p span{display:block;font-size:clamp(11px,min(1.2vw,2svh),16px);letter-spacing:.26em;padding-left:.26em}
+.hero p{position:relative;color:inherit;font:400 clamp(18px,min(1.9vw,2.9svh),25px)/1.28 "Lysen Text",sans-serif;max-width:none;margin:clamp(16px,3svh,34px) 0 clamp(21px,3.8svh,42px);text-shadow:0 1px 3px #082e45aa,0 3px 13px #0a3e62b0}
+.hero p span{display:block;font:400 clamp(34px,min(5vw,6.8svh),64px)/1.25 "Lysen Script",cursive;margin-bottom:.12em}
 .hero p::before{content:"";position:absolute;inset:-80% -34%;background:radial-gradient(ellipse,#0a41684a 0%,transparent 72%);z-index:-1}
-.hero p em{display:block;font:400 clamp(30px,min(4.3vw,5.9svh),58px)/1.25 "Lysen Script",cursive;margin-top:.23em}
-.hero .pill{pointer-events:auto;background:var(--ivory);color:#103e48;border:1px solid #fffce6;box-shadow:0 5px 18px #072f482b;font:400 18px/1.3 "Lysen Text",sans-serif;letter-spacing:0;text-transform:none;padding:13px 36px;min-width:146px}
+.hero .pill{pointer-events:auto;background:var(--ivory);color:#103e48;border:1px solid #fffce6;box-shadow:0 5px 18px #072f482b;font:400 22px/1.18 "Lysen Text",sans-serif;letter-spacing:0;text-transform:none;padding:8px 36px;min-width:188px;min-height:44px}
 .hero .pill:is(:hover,:focus-visible){background:#fffde9;box-shadow:0 4px 24px #fff6bd5c}
-@media(max-width:650px){.hero p{font-size:clamp(15px,4.8vw,22px)}.hero p em{font-size:clamp(23px,7.75vw,36px)}.hero .pill{font-size:17px;padding:12px 20px}}
-@media(max-height:500px){.hero h1{width:23svh}.hero p{font-size:clamp(15px,4.6svh,21px);margin:3svh 0 4svh}.hero p em{font-size:clamp(22px,7svh,32px)}.hero .pill{padding:9px 18px;font-size:16px}}
+@media(max-width:650px){.hero p{font-size:clamp(17px,4.9vw,21px)}.hero p span{font-size:clamp(32px,10vw,46px)}.hero .pill{font-size:20px;min-width:172px}}
+@media(max-height:500px){.hero h1{width:23svh}.hero p{font-size:clamp(15px,4.6svh,21px);margin:3svh 0 4svh}.hero p span{font-size:clamp(24px,8svh,36px)}.hero .pill{padding:6px 24px;font-size:19px;min-width:166px}}
 </style>
 <main>
 <div id="pond" style="background:radial-gradient(ellipse at 75% 25%,#88badb,transparent 55%),linear-gradient(25deg,#5194bc,#386f9a)"></div><img id="plants" hidden alt="" src="lago/plants.webp"><img id="petals" hidden alt="" src="lago/petals.webp">
 <canvas id="water"></canvas><canvas id="garden"></canvas>
 <div class="hero">
 <h1 class="hero-brand"><img src="logo-lysen.png" width="977" height="1026" alt="Lysen" fetchpriority="high" draggable="false"><canvas class="hero-petals" width="977" height="1026" aria-hidden="true"></canvas></h1>
-<p><span>ESTÚDIO DE DESIGN</span> <em>O que vamos criar hoje?</em></p>
+<p><span>Estúdio de design</span> O que vamos criar hoje?</p>
 <a class="pill" href="./#servicos" target="_top">Explorar</a></div>
 
 <footer><div id="note" role="status"></div><div class="controls"><button id="tilt" aria-label="Navegação por inclinação" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(20 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M2 11Q2 6 6 3M22 13Q22 18 18 21"/></svg></button><button class="home" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></button><button id="toggle" aria-label="Pausar movimento"></button></div></footer></main>
