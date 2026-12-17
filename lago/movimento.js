@@ -925,7 +925,7 @@ function underPad(x,y){
 }
 function bubbles(){
  c.save()
- for(const q of [...trails,thread]){
+ for(const q of [...trails,thread,liquid]){
  while(q.dots.length&&t-q.dots[0].born>1.9)q.dots.shift()
  for(const b of q.dots){
  const u=(t-b.born)/b.life
@@ -1012,7 +1012,7 @@ function tick(now){
  request=requestAnimationFrame(tick)
  let dt=min(.05,max(0,(now-then)/1000));then=now;t+=dt;acc+=dt;camera(dt,now)
  let follow=1-exp(-dt*3);mx+=(mouseX-mx)*follow;my+=(mouseY-my)*follow
- while(acc>=1/60){acc-=1/60;advance();driftLeaves();for(let o of objects)settle(o)}
+ while(acc>=1/60){acc-=1/60;advance();slosh();driftLeaves();for(let o of objects)settle(o)}
  draw()
 }
 const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou designer gráfica e web designer à frente da Lysen. Crio identidades visuais e sites a partir das histórias que cada marca tem para contar.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio <span>↗</span></a>","portfolio":"<small>Processo criativo</small><h2>Do primeiro gole<br>à <i>correnteza.</i></h2><p>Conversa, conceito, criação e entrega. Descubra como uma ideia se transforma em identidade visual e site.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo <span>↗</span></a>","planos":"<small>Serviços</small><h2>Planos <i>e preços</i></h2><div class=\"rows\"><div class=\"row\"><strong>Nascente</strong><em>R$ 350</em></div><div class=\"row\"><strong>Essência</strong><em>R$ 350</em></div><div class=\"row\"><strong>Santuário</strong><em>R$ 600</em></div><div class=\"row\"><strong>Santuário Completo</strong><em>R$ 750</em></div></div><a class=\"pill\" target=\"_top\" href=\"./#servicos\">Comparar planos <span>↗</span></a>","contato":"<small>Contato</small><h2>Vamos criar<br><i>juntas?</i></h2><p>Conte um pouco sobre a sua marca e o que você imagina para ela.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar <span>↗</span></a>"}
@@ -1028,14 +1028,16 @@ function position(){
  let [u,v]=map[key],a=u-px,b=v-py,d=Math.hypot(a,b)
  el.style.visibility=d>1.04?'hidden':'visible'
  const ease=enabled?min(1,max(0,(d-.38)/.44)):1
- let opacity=max(0,min(1,(1.04-d)*2.15));if(enabled)opacity=min(opacity,max(0,(.66-d)*3.7));el.style.opacity=String(opacity*opacity*(3-2*opacity))
- const travel=.33+.67*ease*ease*(3-2*ease)
+ let opacity=max(0,min(1,(1.04-d)*2.15));if(enabled)opacity=min(opacity,max(0,(.655-d)*3.35));el.style.opacity=String(opacity*opacity*(3-2*opacity))
+ const travel=.31+.69*ease*ease*(3-2*ease)
  el.style.transform='translate3d('+a*travel*W*.94+'px,'+b*travel*H*.94+'px,0) scale('+(1-.1*min(1,d))+')'
  }
 }
 function rest(){hold=null;[gx,gy]=map[page]}
-function openPage(key,focus=false){
- if(enabled){armed=false;pending=""}
+let tiltPage=false
+function openPage(key,focus=false,byTilt=false){
+ tiltPage=byTilt&&key!=='inicio'
+ if(enabled){armed=byTilt;pending=""}
  page=key;rest();lock=true;stamp=performance.now()
  for(let [k,el] of Object.entries(rooms))el.inert=k!==key
  if(paused){vxCam=vyCam=0;px=leadX=gx;py=leadY=gy;draw()}
@@ -1069,7 +1071,7 @@ function edge(x,y,target){
 let vxCam=0,vyCam=0,leadX=0,leadY=0
 function camera(dt,now){
  if(hold&&now-holdSince>280)openPage(hold)
- const w=lock?8.15:enabled?15:7.45,k=exp(-dt*w)
+ const w=enabled?8.4:lock?8.15:7.45,k=exp(-dt*w)
  const cx=vxCam+w*(leadX-gx),cy=vyCam+w*(leadY-gy)
  px=gx+((px-gx)+w*dt*(leadX-gx+.5*cx*dt))*k
  py=gy+((py-gy)+w*dt*(leadY-gy+.5*cy*dt))*k
@@ -1092,27 +1094,66 @@ function notify(text){
  msg=setTimeout(()=>note.textContent='',3900)
 }
 function neutral(){
- zero=null;gravity=null;tx=ty=0;pending='';armed=true;rest()
+ zero=null;gravity=null;tx=ty=0;tiltPage=false;
+ liquid.x=liquid.y=liquid.vx=liquid.vy=liquid.energy=0;pending='';armed=true;rest()
 }
 function disable(){
  enabled=false;clearTimeout(watch);removeEventListener('deviceorientation',orient)
  removeEventListener('devicemotion',motion)
  tilt.setAttribute('aria-pressed','false');neutral()
 }
+// Movimento da água em passos de 1/60 s, independente da câmera.
+const liquid={x:0,y:0,vx:0,vy:0,energy:0,next:0,seed:0,dots:[]}
 function toss(x,y,strength,now){
- pending='';quietUntil=now+620
- if(now-kickAt<115)return
+ pending='';quietUntil=now+470
+ if(now-kickAt<100)return
  kickAt=now
- const angle=Math.atan2(y,x)
+ const a=Math.atan2(y,x),kick=min(.115,strength*.093)
+ liquid.vx+=kick*cos(a);liquid.vy+=kick*sin(a)
+ liquid.energy=min(1,liquid.energy+strength*.46)
+}
+function slosh(){
+ const f=liquid
+ if(!enabled)return
+ const dx=Math.tanh(tx/14),dy=Math.tanh(ty/14)
+ f.vx=.91*f.vx+.012*(.34*dx-f.x)
+ f.vy=.91*f.vy+.012*(.34*dy-f.y)
+ const cap=max(1,Math.hypot(f.vx,f.vy)/.14)
+ f.vx/=cap;f.vy/=cap
+ f.x+=f.vx;f.y+=f.vy
+ f.energy*=.979
+ const speed=Math.hypot(f.x,f.y)
+ const pulse=min(1,f.energy+Math.hypot(f.vx,f.vy)*4)
+ if(speed+f.energy<.005)return
  for(const p of objects){
-  const a=angle+.46*sin(p.phase+t),force=strength*(p.pad?1.24:.73)
-  p.vx+=force*cos(a);p.vy+=force*sin(a)
-  p.turn+=strength*7*sin(p.phase+a)
+  const w=p.phase+t*2.6,weight=p.pad?1.05:.68
+  p.flowX+=weight*(2.15*f.x+1.05*f.energy*cos(w))
+  p.flowY+=weight*(2.15*f.y+1.05*f.energy*sin(w))
+  p.turn+=weight*(1.8*(f.x*sin(w)-f.y*cos(w))+.9*f.energy*sin(w))
  }
  for(const o of leaves){
-  const a=angle+.66*cos(o.k*2.1+t)
-  o.vx+=strength*2.25*cos(a);o.vy+=strength*2.25*sin(a)
-  o.spin+=.033*strength*sin(o.k+a)
+  const w=o.k*2.4+t*2.15,scale=.115+.024*cos(w)
+  o.vx+=scale*(f.x+.52*f.energy*sin(w))
+  o.vy+=scale*(f.y+.52*f.energy*cos(w))
+  o.spin+=.0012*(f.x*sin(w)-f.y*cos(w)+f.energy*cos(w))
+ }
+ for(const b of f.dots){
+  b.x+=(f.x+.31*f.energy*sin(b.seed+t))*.0021*S/W
+  b.y+=(f.y+.31*f.energy*cos(b.seed+t))*.0021*S/H
+ }
+ if(t<f.next||pulse<.09)return
+ f.next=t+.39-.18*pulse
+ const i=++f.seed
+ const visible=leaves.filter(o=>o.x>12&&o.x<W-12&&o.y>12&&o.y<H-12)
+ const leaf=visible[i%visible.length]
+ const x=leaf?leaf.x-16*f.x+9*sin(i):(.5+.42*sin(3.8*i))*W
+ const y=leaf?leaf.y-16*f.y+9*cos(i):(.5+.4*cos(2.3*i))*H
+ if(underPad(x,y))return
+ const count=pulse>.45&&i%3!==0?2:1
+ for(let j=0;j<count;j++){
+  const seed=i*4.21+j*2.8
+  f.dots.push({x:(x+j*9*cos(seed))/W+px*.32,y:(y+j*8*sin(seed))/H+py*.035,
+   born:t+j*.085,life:1.36+.29*sin(seed),size:(2.35+.85*cos(seed)+.62*pulse)/S,seed})
  }
 }
 const rotationAngle=()=>screen.orientation?.angle??window.orientation??0
@@ -1139,7 +1180,7 @@ function orient(e){
  if(!zero||zero.rotation!==rotation||now-last>1400){
   clearTimeout(watch);neutral();zero={b:e.beta,g:e.gamma,rotation};last=now;rawX=rawY=0;return
  }
- const dt=max(8,now-last),f=1-exp(-min(100,dt)/74);last=now
+ const dt=max(8,now-last),f=1-exp(-min(100,dt)/108);last=now
  let b=e.beta-zero.b,g=e.gamma-zero.g
  if(abs(g)>100){g-=180*Math.sign(g);b=180-e.beta-zero.b}
  b=(b+540)%360-180
@@ -1148,23 +1189,43 @@ function orient(e){
  const dx=x-rawX,dy=y-rawY
  rawX=x;rawY=y
  const rate=Math.hypot(dx,dy)*1000/dt
- if(rate>245&&Math.hypot(dx,dy)>3.4)toss(-dx,-dy,min(1.35,rate/350),now)
- if(now<quietUntil){rest();tx=ty=0;return}
- tx+=f*(x-tx);ty+=f*(y-ty)
- const m=max(abs(tx),abs(ty))
- if(m<6){armed=true;pending=''}
- if(lock||!armed)return
- // Follow both axes continuously. A sustained, stable pose alone can open a panel.
- const follow=v=>Math.sign(v)*Math.tanh(max(0,abs(v)-.65)/12)
- gx=map[page][0]+(page==='inicio'?.32:.09)*follow(tx)
- gy=map[page][1]+(page==='inicio'?.24:.08)*follow(ty)
- const horizontal=abs(tx)>abs(ty),dest=horizontal?direction(Math.sign(tx),0):direction(0,Math.sign(ty))
- if(dest===page||m<17||min(abs(tx),abs(ty))>.72*m||dt>240){
-  pending='';return
+ if(rate>280&&Math.hypot(dx,dy)>3.9)toss(-dx,-dy,min(1.35,rate/350),now)
+ const shaking=now<quietUntil
+ const blend=shaking?.12*f:f
+ tx+=blend*(x-tx);ty+=blend*(y-ty)
+ if(shaking){
+  pending=''
+  gx+=(map[page][0]-gx)*f*.22;gy+=(map[page][1]-gy)*f*.22
+  return
  }
- if(dest!==pending||Math.hypot(x-anchorX,y-anchorY)>2.8){
-  pending=dest;since=now;anchorX=x;anchorY=y
- }else if(now-since>=830){openPage(dest);pending='';armed=false}
+ const m=max(abs(tx),abs(ty))
+ if(m<7)armed=true
+ if(!armed||(now-stamp<320&&lock))return
+ const horizontal=abs(tx)>abs(ty)
+ const dest=horizontal?(tx<0?'designer':'planos'):(ty<0?'portfolio':'contato')
+ const follow=v=>Math.tanh(v/13)
+ const [u,v]=map[page]
+ let target=''
+ if(page==='inicio'){
+  gx=.39*follow(tx);gy=.32*follow(ty)
+  if(m>12&&min(abs(tx),abs(ty))<m*.8)target=dest
+ }else if(tiltPage){
+  // Inclinação em direção ao centro traz o lago de volta, sem exigir o lado oposto.
+  const along=tx*u+ty*v
+  const progress=min(1,max(0,(14-along)/13))
+  const retreat=.36*progress*progress*(3-2*progress)
+  gx=u*(1-retreat)+(u?0:.06*follow(tx))
+  gy=v*(1-retreat)+(v?0:.06*follow(ty))
+  if(along<7)target='inicio'
+ }else if(m>12&&min(abs(tx),abs(ty))<m*.8){
+  target=direction(horizontal?Math.sign(tx):0,horizontal?0:Math.sign(ty))
+ }
+ if(!target||target===page||dt>300){pending='';return}
+ if(pending!==target||Math.hypot(x-anchorX,y-anchorY)>3.6){
+  pending=target;since=now;anchorX=x;anchorY=y
+ }else if(now-since>=(target==='inicio'?260:510)){
+  openPage(target,false,true)
+ }
 }
 function enable(manual=false){
  if(enabled||paused||!window.DeviceOrientationEvent)return
