@@ -1035,20 +1035,20 @@ function tick(now){
  draw()
 }
 const services=[
- ['Marcas','Da primeira ideia à renovação da sua marca, criamos logos, paletas e identidades visuais que contam a sua história.',
+ ['Marcas','Identidades visuais que traduzem a essência da sua marca, da criação do primeiro logo à renovação de cores e formas.',
  'M14 23C18 16 30 4 35 4Q38 7 20 28ZM18 19L24 24M14 23C5 22 10 31 3 33C11 37 19 34 20 28M5 34C15 39 25 29 35 33'],
- ['Sites','Criamos e renovamos sites e landing pages. Quer visualizar a ideia primeiro? Também desenhamos o conceito da página.',
+ ['Sites','Sites e landing pages personalizados, do primeiro conceito à publicação. Já tem um site? Ele também pode ganhar vida nova.',
  'M5 8Q8 5 20 6L31 6Q37 6 37 12V28Q37 34 31 34H9Q3 34 3 28V13Q3 10 5 8ZM3 14H37M9 10H9.5M14 10H14.5M8 27Q14 18 20 24T32 22M29 19H29.5'],
- ['Artes gráficas','Do post ao impresso, criamos<br>artes para redes sociais, convites,<br>cardápios e embalagens.',
+ ['Artes gráficas','Criação e edição de artes<br>para redes sociais, convites,<br>cardápios e embalagens.',
  'M8 29Q3 29 4 24L7 8Q8 3 13 4L29 7Q32 8 31 11M12 18Q12 13 17 13H32Q37 13 37 18V31Q37 36 32 36H17Q12 36 12 31ZM12 30Q18 18 25 27T37 25M30 20a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0Z'],
- ['Sob medida','Ícones para aplicativos, fontes, pacotes de cursores e ilustrações digitais. Tem outra ideia em mente? Vamos desenhar juntos.',
- 'M17 17Q3 19 4 4Q19 3 17 17ZM23 17Q22 4 36 4Q37 18 23 17ZM17 23Q18 36 4 36Q3 22 17 23ZM23 29.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 1 1-13 0ZM27 30L29 32L33 27']
+ ['Sob medida','De ícones para aplicativos a fontes, cursores e ilustrações. Que detalhe daria ao projeto a sua cara?',
+ 'M5 32L23 14Q24 13 25 14L27 16Q28 17 27 18L9 36A2.83 2.83 0 0 1 5 32ZM18 19L22 23M32 3a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 32 3ZM17 5a2 2 0 1 0 .01 4A2 2 0 0 0 17 5ZM34 21a2.3 2.3 0 1 0 .01 4.6A2.3 2.3 0 0 0 34 21ZM33 13.8h3M34.5 12.3v3']
 ]
 function serviceIcon(path){
  return '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
 }
-const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou designer gráfica e web designer à frente da Lysen. Crio identidades visuais e sites a partir das histórias que cada marca tem para contar.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio</a>","portfolio":"<small>Processo criativo</small><h2>Do primeiro gole<br>à <i>correnteza.</i></h2><p>Conversa, conceito, criação e entrega. Descubra como uma ideia se transforma em identidade visual e site.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo</a>","contato":"<small>Contato</small><h2>Vamos criar<br><i>juntas?</i></h2><p>Conte um pouco sobre a sua marca e o que você imagina para ela.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar</a>"}
-const overview='Criamos marcas, sites e artes para a tela e o papel. Escolha um plano ou conte sua ideia para um projeto sob medida.'
+const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou a designer por trás da Lysen, um estúdio independente onde arte, design e tecnologia se encontram.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio</a>","portfolio":"<small>Processo criativo</small><h2>Design<br><i>com IA.</i></h2><p>Eu conduzo a direção criativa de cada projeto. Uso inteligência artificial para explorar ideias, testar caminhos visuais e desenvolver sites.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo</a>","contato":"<small>Contato</small><h2>Qual é a sua<br><i>ideia?</i></h2><p>Me conte o que você imagina para o seu projeto, mesmo que ainda seja só um esboço.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar</a>"}
+const overview='Na Lysen, sua ideia pode virar uma marca, um site ou uma arte para a tela e o papel. Conheça os planos e projetos sob medida.'
 pages.planos='<div class="studio-group"><h2>Serviços e planos</h2>'+
  '<div class="studio-list" role="group" aria-label="Áreas de design">'+
  services.map(([name,,path])=>'<button type="button" aria-controls="service-info"><span class="service-icon">'+serviceIcon(path)+'<i aria-hidden="true"></i></span>'+name+'</button>').join('')+
