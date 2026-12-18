@@ -16,10 +16,11 @@
       ctx.save();
       if(part.amplitude){
         const [ax,ay]=part.anchor;
-        // Positive rotation leans the upright petals to the right.
-        const ripple=Math.sin(time*1.04+part.phase-ax/380);
-        const angle=part.amplitude*Math.PI/180*(.64+.94*wind+.48*ripple);
-        ctx.translate(ax,ay);ctx.rotate(angle);ctx.scale(1,1+Math.sin(time*.86+part.phase)*.005);ctx.translate(-ax,-ay);
+        // A brisa percorre a flor da esquerda para a direita, com a base fixa.
+        const delay=(ax-480)/410+part.phase*.55;
+        const sway=Math.sin(time*1.27-delay);
+        const angle=part.amplitude*Math.PI/180*(.36+.70*wind+1.09*sway);
+        ctx.translate(ax,ay);ctx.rotate(angle);ctx.translate(-ax,-ay);
       }
       ctx.drawImage(image,part.sx,part.sy,part.w,part.h,part.x,part.y,part.w,part.h);ctx.restore();
     }
