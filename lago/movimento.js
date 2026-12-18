@@ -1042,7 +1042,10 @@ pages.planos='<div class="studio-group"><h2>Serviços e planos</h2>'+
  '</div><a class="studio-action" target="_top" draggable="false">'+
  '<div class="studio-copy" id="service-info" aria-live="polite" aria-atomic="true">'+
  [overview,...services.map(([,copy])=>copy)].map(copy=>'<p>'+copy+'</p>').join('')+'</div>'+
- '<span class="water-tap" aria-hidden="true"></span></a></div>'
+ '<svg class="water-tap" aria-hidden="true" viewBox="0 0 84 44" fill="none" stroke="currentColor" stroke-width="1.6">'+
+ '<ellipse class="echo" cx="42" cy="34" rx="32" ry="6"/><ellipse class="pool" cx="42" cy="34" rx="18" ry="3.5"/>'+
+ '<g class="bud" fill="currentColor" stroke="none"><path d="M42 33Q29 24 42 10Q55 24 42 33M39 33Q24 32 23 17Q33 19 35 24Q35 29 39 33M45 33Q60 32 61 17Q51 19 49 24Q49 29 45 33M33 33Q20 35 14 25Q21 24 25 27Q28 31 33 33M51 33Q64 35 70 25Q63 24 59 27Q56 31 51 33"/></g>'+
+ '<g class="dew"><path fill="currentColor" fill-opacity=".32" d="M42 2C40 7 35 10 35 15a7 7 0 0 0 14 0C49 10 44 7 42 2Z"/><path stroke-linecap="round" stroke-width="2" d="M38.5 15q0 2 2 3"/></g></svg></a></div>'
 let page='inicio',request,px=0,py=0,gx=0,gy=0,lock=false,hold=null,holdSince=0,start=null,stamp=0
 const map={inicio:[0,0],designer:[-1,0],planos:[1,0],portfolio:[0,-1],contato:[0,1]}
 const rooms={inicio:hero}
@@ -1056,10 +1059,6 @@ studio.setAttribute('aria-label','Serviços e planos')
 const choices=studio.querySelectorAll('button')
 const info=studio.querySelector('.studio-copy')
 const action=studio.querySelector('.studio-action')
-const gesture=document.querySelector('.plan-hint').cloneNode(true)
-gesture.classList.remove('plan-hint')
-gesture.querySelector('circle').remove()
-action.querySelector('.water-tap').append(gesture)
 let selectedService=-1
 function selectService(index,animate=true){
  selectedService=index
