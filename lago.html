@@ -148,43 +148,22 @@ section.studio{
 .studio-action::before{content:"";position:absolute;inset:0;z-index:1}
 .studio-action:focus-visible{outline:none}
 .studio-action:focus-visible::before{outline:2px solid currentColor;outline-offset:4px;border-radius:18px}
-.studio-action .water-tap{display:block;width:4.2em;height:2.2em;margin:.52em auto 0;pointer-events:none;overflow:visible;filter:drop-shadow(0 1px 3px #114162aa)}
-.water-tap .dew{transform-origin:42px 21px;animation:dew-fall 4.6s linear infinite}
-.water-tap .pool,.water-tap .echo,.water-tap .bud{transform-origin:42px 34px}
-.water-tap .pool{opacity:.8}
-.water-tap .echo{opacity:0;animation:dew-echo 4.6s ease-out infinite}
-.water-tap .bud{opacity:0;transform:scale(.32,.2);transition:transform .62s cubic-bezier(.2,.72,.2,1),opacity .32s}
-@media(hover:none){
- .water-tap .bud{animation:dew-bloom 4.6s ease-in-out infinite}
- .studio-action:active .bud{animation:none}
+.studio-invite{
+ display:inline-block;margin-top:.5em;font:400 1.28em/1.4 "Lysen Script",cursive;
+ transition:transform .36s,color .36s;pointer-events:none;
+ animation:invite-light 5s ease-in-out infinite
 }
-@keyframes dew-bloom{
- 0%,52%,80%,100%{opacity:0;transform:scale(.32,.2)}
- 63%,70%{opacity:1;transform:scale(1)}
+.touch-word{display:none}
+@media(pointer:coarse){.touch-word{display:inline}.click-word{display:none}}
+@media(pointer:none){.studio-invite{font-size:1.1em}}
+@keyframes invite-light{
+ 0%,60%,100%{text-shadow:0 1px 3px #07324b,0 2px 10px #103e60aa}
+ 78%{text-shadow:0 1px 3px #07324b,0 0 10px #fffac5bb}
 }
-@keyframes dew-fall{
- 0%,38%{transform:translateY(0);opacity:1}
- 20%{transform:translateY(-2px)}
- 38%{animation-timing-function:ease-in}
- 51%{transform:translateY(12px) scale(.85,1.04);opacity:1}
- 55%,76%{transform:translateY(13px) scale(1.15,.05);opacity:0}
- 77%{transform:scale(.3);opacity:0}
- 93%,100%{transform:scale(1);opacity:1}
-}
-@keyframes dew-echo{
- 0%,50%{opacity:0;transform:scale(.2)}
- 55%{opacity:.96}
- 79%,100%{opacity:0;transform:scale(1.24)}
-}
-.studio-copy{animation:water-reflection 4.6s ease-in-out infinite}
-@keyframes water-reflection{0%,51%,80%,100%{filter:none}61%{filter:drop-shadow(0 0 4px #fffad870)}}
-.studio-group:has(.studio-action:is(:focus-visible,:active)) .bud{opacity:1;transform:scale(1)}
-.studio-group:has(.studio-action:is(:focus-visible,:active)) .dew{visibility:hidden}
+.studio-action:is(:active,:focus-visible) .studio-invite{color:white;transform:translateY(-2px)}
 .still .studio-group *,.still .studio-group *::before,.still .studio-group *::after{animation-play-state:paused}
 @media(hover:hover){
- .studio-action:hover .bud{opacity:1;transform:scale(1)}
- .studio-action:hover .dew{visibility:hidden}
- .studio-action:hover .echo{animation-duration:2.4s}
+ .studio-action:hover .studio-invite{color:white;transform:translateY(-2px)}
  .studio-group:has(.studio-action:hover) h2{color:#fffde8;text-shadow:0 2px 6px #0a3558,0 0 14px #fffac575}
  .studio-list button:hover .service-icon{transform:translateY(-2px) scale(1.055)}
  .studio-list [aria-pressed=false]:hover .service-icon{background-color:#fffde326}
@@ -202,7 +181,7 @@ section.studio{
  section.studio{--space:13px;padding:4px 0;margin-top:-3svh;font-size:16px}
  .service-icon{width:2.5em;height:2.5em}
  .studio-list{row-gap:.65em}
- .studio-action .water-tap{margin-top:.3em}
+ .studio-invite{font-size:1.15em;margin-top:.35em}
 }
 @media(max-height:500px) and (min-width:525px){
  section.studio{max-height:75svh;width:95vw;--space:9px}
@@ -210,7 +189,7 @@ section.studio{
  .studio h2{font-size:1.85em}
  .studio-copy{width:min(34em,96%)}
 }
-@media(prefers-reduced-motion:reduce){.studio .service-icon,.studio-group{transition:none;transform:none!important}.studio-group *,.studio-group *::before,.studio-group *::after{animation:none}.water-tap .bud{transition:none}}
+@media(prefers-reduced-motion:reduce){.studio .service-icon,.studio-group{transition:none;transform:none!important}.studio-group *,.studio-group *::before,.studio-group *::after{animation:none}.studio-invite{transition:none;transform:none!important}}
 </style>
 <main>
 <div id="pond" style="background:radial-gradient(ellipse at 75% 25%,#88badb,transparent 55%),linear-gradient(25deg,#5194bc,#386f9a)"></div><img id="plants" hidden alt="" src="lago/plants.webp"><img id="petals" hidden alt="" src="lago/petals.webp">
@@ -223,5 +202,5 @@ section.studio{
 </a></div>
 
 <footer><div id="note" role="status"></div><div class="controls"><button id="tilt" aria-label="Navegação por inclinação" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(20 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M2 11Q2 6 6 3M22 13Q22 18 18 21"/></svg></button><button class="home" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></button><button id="toggle" aria-label="Pausar movimento"></button></div></footer></main>
-<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa22"></script><script src="lago/movimento.js?v=atelier27"></script>
+<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa22"></script><script src="lago/movimento.js?v=atelier28"></script>
 </html>
