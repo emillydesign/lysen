@@ -1021,7 +1021,24 @@ function tick(now){
  while(acc>=1/60){acc-=1/60;advance();slosh();driftLeaves();for(let o of objects)settle(o)}
  draw()
 }
-const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou designer gráfica e web designer à frente da Lysen. Crio identidades visuais e sites a partir das histórias que cada marca tem para contar.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio</a>","portfolio":"<small>Processo criativo</small><h2>Do primeiro gole<br>à <i>correnteza.</i></h2><p>Conversa, conceito, criação e entrega. Descubra como uma ideia se transforma em identidade visual e site.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo</a>","planos":"<small>Serviços</small><h2>Planos <i>e preços</i></h2><div class=\"rows\"><div class=\"row\"><strong>Nascente</strong><em>R$ 350</em></div><div class=\"row\"><strong>Essência</strong><em>R$ 350</em></div><div class=\"row\"><strong>Santuário</strong><em>R$ 600</em></div><div class=\"row\"><strong>Santuário Completo</strong><em>R$ 750</em></div></div><a class=\"pill\" target=\"_top\" href=\"./#servicos\">Comparar planos</a>","contato":"<small>Contato</small><h2>Vamos criar<br><i>juntas?</i></h2><p>Conte um pouco sobre a sua marca e o que você imagina para ela.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar</a>"}
+const services=[
+ ['Marcas','Conceitos, logos e identidades visuais novas ou renovadas.', 'M20 4C18 13 13 18 5 20c8 1 13 6 15 16 2-10 7-15 15-16C27 18 22 13 20 4ZM20 13v14M13 20h14'],
+ ['Sites','Criação e edição de sites, landing pages e layouts conceituais.', 'M7 6h26q3 0 3 3v22q0 3-3 3H7q-3 0-3-3V9q0-3 3-3ZM4 14h32M9 10h.4M13 10h.4M17 10h.4M10 20h8v8h-8zM23 21h7M23 26h5'],
+ ['Redes sociais','Criação e edição de posts, carrosséis e stories.', 'M8 27H6q-3 0-3-3V7q0-3 3-3h19q3 0 3 3v2M15 12h19q3 0 3 3v18q0 3-3 3H15q-3 0-3-3V15q0-3 3-3ZM12 30l8-8 7 7 4-4 6 6M31 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
+ ['Impressos','Artes para imprimir em cardápios, cartões, cartazes e convites.', 'M6 7l24-3 4 30-24 3zM11 13l15-2M12 18l10-1M13 24l9-1M14 29l9-1M27 22h.3M28 27h.3'],
+ ['Sob medida','Fontes personalizadas e pacotes de cursores para computador.', 'M3 31L13 7l10 24M1 31h6M19 31h6M7 22h12M25 19q10-6 10 2v10h3M35 22q-12 0-9 7 4 5 9-2']
+]
+function serviceIcon(path){
+ return '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
+}
+const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou designer gráfica e web designer à frente da Lysen. Crio identidades visuais e sites a partir das histórias que cada marca tem para contar.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio</a>","portfolio":"<small>Processo criativo</small><h2>Do primeiro gole<br>à <i>correnteza.</i></h2><p>Conversa, conceito, criação e entrega. Descubra como uma ideia se transforma em identidade visual e site.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo</a>","contato":"<small>Contato</small><h2>Vamos criar<br><i>juntas?</i></h2><p>Conte um pouco sobre a sua marca e o que você imagina para ela.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar</a>"}
+pages.planos='<svg class="pads" viewBox="0 0 104 54" aria-hidden="true" fill="currentColor">'+
+ '<g class="pad"><path d="M49 37C26 49 7 33 16 18S54-1 65 16Q71 24 57 34L42 23Z"/><circle cx="70" cy="7" r="2"/></g>'+
+ '<g class="pad"><path d="M62 35C63 24 86 17 94 29S79 48 66 41L78 33Z"/><circle cx="53" cy="45" r="1.6"/></g>'+
+ '<path d="M18 31C-9 41 22 53 57 50M92 38Q99 42 84 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'+
+ '<h2>Serviços e planos</h2><div class="studio-list" role="group" aria-label="Áreas de design">'+
+ services.map(([name,,path])=>'<button type="button" aria-controls="service-info">'+serviceIcon(path)+name+'</button>').join('')+
+ '</div><div class="studio-info" id="service-info" aria-live="polite" aria-atomic="true"><p></p><a class="studio-action" target="_top"><span></span></a></div>'
 let page='inicio',request,px=0,py=0,gx=0,gy=0,lock=false,hold=null,holdSince=0,start=null,stamp=0
 const map={inicio:[0,0],designer:[-1,0],planos:[1,0],portfolio:[0,-1],contato:[0,1]}
 const rooms={inicio:hero}
@@ -1029,6 +1046,23 @@ for(let key of Object.keys(pages)){
 
  let panel=document.createElement('section');panel.style.visibility='hidden';panel.innerHTML=pages[key];panel.tabIndex=-1;panel.inert=true;panel.setAttribute('aria-label',key==='portfolio'?'Processo criativo':key);main.insertBefore(panel,$('footer'));rooms[key]=panel
 }
+const studio=rooms.planos
+studio.classList.add('studio')
+studio.setAttribute('aria-label','Serviços e planos')
+const choices=studio.querySelectorAll('button')
+const info=studio.querySelector('.studio-info')
+const action=info.querySelector('a')
+action.append(document.querySelector('.plan-hint').cloneNode(true))
+function selectService(index){
+ choices.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+ info.querySelector('p').textContent=services[index][1]
+ action.href=index<2?'./#planos':'./#contato'
+ action.querySelector('span').textContent=index<2?'Ver planos e preços':'Pedir orçamento'
+ if(!paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  info.animate([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'})
+}
+choices.forEach((button,i)=>button.onclick=()=>selectService(i))
+selectService(0)
 function position(){
  for(let [key,el] of Object.entries(rooms)){
  let [u,v]=map[key],a=u-px,b=v-py,d=Math.hypot(a,b)
@@ -1431,7 +1465,7 @@ Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.dec
  }
  main.onclick=e=>{
  if(e.detail&&press?.dragged&&cta.contains(e.target)){e.preventDefault();return}
- const link=e.target.closest('a.pill,.invitation');if(link&&parent!==window){e.preventDefault();visit(link.hash);return}let el=e.target.closest('[data-page]');if(el)openPage(el.dataset.page,true)}
+ const link=e.target.closest('a.pill,.invitation,.studio-action');if(link&&parent!==window){e.preventDefault();visit(link.hash);return}let el=e.target.closest('[data-page]');if(el)openPage(el.dataset.page,true)}
  home.onclick=()=>{
   if(page==='inicio'&&enabled){
    neutral();notify('Centro ajustado à posição do celular.')
