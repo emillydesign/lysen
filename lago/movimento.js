@@ -1035,9 +1035,13 @@ function serviceIcon(path){
  return '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
 }
 const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou designer gráfica e web designer à frente da Lysen. Crio identidades visuais e sites a partir das histórias que cada marca tem para contar.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio</a>","portfolio":"<small>Processo criativo</small><h2>Do primeiro gole<br>à <i>correnteza.</i></h2><p>Conversa, conceito, criação e entrega. Descubra como uma ideia se transforma em identidade visual e site.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo</a>","contato":"<small>Contato</small><h2>Vamos criar<br><i>juntas?</i></h2><p>Conte um pouco sobre a sua marca e o que você imagina para ela.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar</a>"}
-pages.planos='<h2>Serviços e planos</h2><div class="studio-list" role="group" aria-label="Áreas de design">'+
- services.map(([name,,path])=>'<button type="button" aria-controls="service-info">'+serviceIcon(path)+name+'</button>').join('')+
- '</div><div class="studio-info" id="service-info" aria-live="polite" aria-atomic="true"><div class="studio-copy">'+services.map(([,copy])=>'<p>'+copy+'</p>').join('')+'</div><a class="studio-action" target="_top"><span></span></a></div>'
+const overview='Criamos marcas, sites e artes para a tela e o papel. Escolha um plano ou conte sua ideia para um projeto sob medida.'
+pages.planos='<h2>Serviços e planos</h2>'+
+ '<div class="studio-copy" id="service-info" aria-live="polite" aria-atomic="true">'+
+ [overview,...services.map(([,copy])=>copy)].map(copy=>'<p>'+copy+'</p>').join('')+'</div>'+
+ '<div class="studio-list" role="group" aria-label="Áreas de design">'+
+ services.map(([name,,path])=>'<button type="button" aria-controls="service-info"><span class="service-icon">'+serviceIcon(path)+'</span>'+name+'</button>').join('')+
+ '</div><a class="studio-action" target="_top"><span></span></a>'
 let page='inicio',request,px=0,py=0,gx=0,gy=0,lock=false,hold=null,holdSince=0,start=null,stamp=0
 const map={inicio:[0,0],designer:[-1,0],planos:[1,0],portfolio:[0,-1],contato:[0,1]}
 const rooms={inicio:hero}
@@ -1049,19 +1053,21 @@ const studio=rooms.planos
 studio.classList.add('studio')
 studio.setAttribute('aria-label','Serviços e planos')
 const choices=studio.querySelectorAll('button')
-const info=studio.querySelector('.studio-info')
-const action=info.querySelector('a')
+const info=studio.querySelector('.studio-copy')
+const action=studio.querySelector('.studio-action')
 action.append(document.querySelector('.plan-hint').cloneNode(true))
-function selectService(index){
+let selectedService=-1
+function selectService(index,animate=true){
+ selectedService=index
  choices.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
- info.querySelectorAll('p').forEach((p,i)=>p.setAttribute('aria-hidden',i!==index))
+ info.querySelectorAll('p').forEach((p,i)=>p.setAttribute('aria-hidden',i!==index+1))
  action.href=index<2?'./#planos':'./#contato'
  action.querySelector('span').textContent=index<2?'Ver planos e preços':'Pedir orçamento'
- if(!paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
+ if(animate&&!paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
   info.animate([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'})
 }
-choices.forEach((button,i)=>button.onclick=()=>selectService(i))
-selectService(0)
+choices.forEach((button,i)=>button.onclick=()=>selectService(selectedService===i?-1:i))
+selectService(-1,false)
 function position(){
  for(let [key,el] of Object.entries(rooms)){
  let [u,v]=map[key],a=u-px,b=v-py,d=Math.hypot(a,b)
@@ -1077,6 +1083,7 @@ function position(){
 function rest(){hold=null;[gx,gy]=map[page]}
 let tiltPage=false,tiltTransition=false
 function openPage(key,focus=false,byTilt=false){
+ if(key==='planos'&&page!==key){selectService(-1,false);studio.scrollTop=0}
  if(key!=='inicio'&&rooms[key]){
   const panel=rooms[key]
   panel.style.touchAction=panel.scrollHeight>panel.clientHeight+1?'pan-y':'none'
