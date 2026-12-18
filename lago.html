@@ -116,7 +116,15 @@ section.studio{
 .studio h2{font:400 2.4em/1.2 "Lysen Script",cursive;letter-spacing:0;padding:0}
 .studio-copy{display:grid;margin:var(--space) auto 0;width:min(25em,95%);pointer-events:none}
 .studio-copy p{grid-area:1/1;align-self:center;font:inherit;color:inherit;max-width:none;margin:0;text-wrap:balance}
-.studio-copy p[aria-hidden=true]{visibility:hidden}
+.studio-copy p[aria-hidden=true]{visibility:hidden;opacity:0;transform:translateY(7px)}
+@media(prefers-reduced-motion:no-preference){
+ main:not(.still) .studio:not([inert]) .studio-copy p{
+  transition:opacity .34s ease-out .14s,transform .42s cubic-bezier(.18,.74,.29,1) .14s
+ }
+ main:not(.still) .studio:not([inert]) .studio-copy p[aria-hidden=true]{
+  transition:opacity .15s ease-in,visibility 0s .15s,transform 0s .15s
+ }
+}
 .studio-list{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,30em);margin:var(--space) auto 0}
 .studio-list button{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.52em;padding:0;text-shadow:inherit;font-size:.94em;line-height:1.28}
 .service-icon{
@@ -126,9 +134,28 @@ section.studio{
  box-shadow:inset 0 1px 5px #fffde351,0 2px 6px #12395022;
  transition:background-color .35s,color .35s,transform .35s
 }
-.service-icon::before{content:"";position:absolute;inset:4px;border:2px solid transparent;border-top-color:#fffde4bd;border-radius:50%;transform:rotate(-40deg)}
+.service-icon::before{
+ content:"";position:absolute;inset:5%;border-radius:50%;
+ background:radial-gradient(ellipse 25% 8% at 50% 6%,#fffef1d9,transparent 98%),radial-gradient(ellipse 15% 5% at 50% 95%,#bff9ffb0,transparent);
+ transform:rotate(-36deg)
+}
+@keyframes bubble-drift{
+ 0%,100%{translate:-.045em 0}
+ 36%{translate:.05em -.13em}
+ 73%{translate:.08em .045em}
+}
+@keyframes bubble-reflection{
+ from{transform:rotate(-52deg);opacity:.72}
+ to{transform:rotate(-19deg);opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .service-icon{animation:bubble-drift var(--drift,7.4s) ease-in-out var(--delay,-1s) infinite}
+ .service-icon::before{animation:bubble-reflection 4.7s ease-in-out var(--delay,-1s) infinite alternate}
+ .studio-list button:is(:hover,:focus-visible,:active) .service-icon{animation-play-state:paused}
+}
 .service-icon svg{width:1.75em;height:1.75em;overflow:visible;filter:drop-shadow(0 1px 2px #123c58aa)}
 .studio-list [aria-pressed=true] .service-icon{color:#155367;background:#f7f4d5;box-shadow:0 2px 6px #12395022}
+.studio-list [aria-pressed=true] .service-icon::before{display:none}
 .studio-list [aria-pressed=true] svg{filter:none;stroke-width:1.9}
 .service-icon i{position:absolute;inset:0;pointer-events:none;color:#fffde5}
 .service-icon i::before,.service-icon i::after{
@@ -138,9 +165,9 @@ section.studio{
  box-shadow:inset 0 0 3px #fffde577;animation:rise-drop 5.6s ease-out infinite var(--delay,-1s)
 }
 .service-icon i::after{width:.23em;height:.23em;left:104%;top:18%;animation-delay:calc(var(--delay,-1s) + .46s)}
-.studio-list button:nth-child(2){--delay:-3.8s}
-.studio-list button:nth-child(3){--delay:-2.4s}
-.studio-list button:nth-child(4){--delay:-5.2s}
+.studio-list button:nth-child(2){--delay:-3.8s;--drift:8.6s}
+.studio-list button:nth-child(3){--delay:-2.4s;--drift:6.8s}
+.studio-list button:nth-child(4){--delay:-5.2s;--drift:8s}
 @keyframes rise-drop{
  0%,42%,100%{opacity:0;transform:translate(0,0) scale(.35)}
  10%{opacity:.9;transform:translate(.1em,-.26em) scale(1)}
@@ -196,5 +223,5 @@ section.studio{
 </a></div>
 
 <footer><div id="note" role="status"></div><div class="controls"><button id="tilt" aria-label="Navegação por inclinação" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(20 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M2 11Q2 6 6 3M22 13Q22 18 18 21"/></svg></button><button class="home" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></button><button id="toggle" aria-label="Pausar movimento"></button></div></footer></main>
-<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa22"></script><script src="lago/movimento.js?v=atelier29"></script>
+<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa22"></script><script src="lago/movimento.js?v=atelier30"></script>
 </html>

@@ -787,7 +787,13 @@ function spacePads(){
  if(!moved)break
  }
 }
+// O caminho se abre aos poucos conforme a câmera se aproxima dos serviços.
+const serviceBounds={width:0,height:0}
 function avoidPlants(){
+ const view=max(0,min(1,(px-.20)/.72))
+ const weight=view*view*(3-2*view)
+ const halfWidth=min(W*.43,serviceBounds.width*.44)
+ const halfHeight=min(H*.37,serviceBounds.height*.54)+.024*S
  for(const p of objects){
  const a=p.k*2.46+t*.65
  const central=exp(-(((p.x/W-.5)/.263)**6))
@@ -807,6 +813,13 @@ function avoidPlants(){
  if(p.pad){
  p.cx+=S*(.024*sin(t*.39+p.phase)+min(.072,.028*W/H)*cos(t*.106+p.phase*2.4))
  p.cy+=S*(p.lateral+.026*cos(t*.61+p.phase))
+ }
+ if(weight>0&&p.row>0&&p.row<1){
+  const edge=abs(p.cx-W*1.07)-halfWidth
+  const taper=max(0,min(1,1-edge/(p.rad+.12*S)))
+  const shift=halfHeight+p.rad-abs(p.cy-H*.5)
+  // A curva suave preserva o balanço e usa a mesma posição para as colisões.
+  p.cy+=direction*weight*taper*taper*(3-2*taper)*.5*(shift+Math.hypot(shift,.025*S))
  }
  p.turnAngle=(p.pad?.19*sin(t*.44+p.phase):0)+.054*sway+.035*lag+.018*cos(a*.65)
  p.rotation=(p.i<3||p.i===9?.27*sin(p.k*3.54):p.k*1.76)+p.turnAngle+p.roll
@@ -1023,16 +1036,16 @@ function tick(now){
 }
 const services=[
  ['Marcas','Da primeira ideia à renovação da sua marca, criamos logos, paletas e identidades visuais que contam a sua história.',
- 'M5 5l18 5 6 13-6 6-13-6ZM5 5l10 10M19 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21 31l10-10 4 4-10 10zM28 32l4 4M32 28l4 4'],
+ 'M14 23C18 16 30 4 35 4Q38 7 20 28ZM18 19L24 24M14 23C5 22 10 31 3 33C11 37 19 34 20 28M5 34C15 39 25 29 35 33'],
  ['Sites','Criamos e renovamos sites e landing pages. Quer visualizar a ideia primeiro? Também desenhamos o conceito da página.',
- 'M21 30H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v5M3 12h30M8 8.5h.3M12 8.5h.3M16 30v5M10 35h11M27 16h8q2 0 2 2v16q0 2-2 2h-8q-2 0-2-2V18q0-2 2-2ZM30 32.5h2'],
+ 'M5 8Q8 5 20 6L31 6Q37 6 37 12V28Q37 34 31 34H9Q3 34 3 28V13Q3 10 5 8ZM3 14H37M9 10H9.5M14 10H14.5M8 27Q14 18 20 24T32 22M29 19H29.5'],
  ['Artes gráficas','Do post ao impresso, criamos<br>artes para redes sociais, convites,<br>cardápios e embalagens.',
- 'M8 29l-5-1 5-25 22 4-.6 3M14 13h20q2 0 2 2v19q0 2-2 2H14q-2 0-2-2V15q0-2 2-2ZM12 30l8-9 7 8 4-4 5 5M30 19a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0ZM12 31h24'],
+ 'M8 29Q3 29 4 24L7 8Q8 3 13 4L29 7Q32 8 31 11M12 18Q12 13 17 13H32Q37 13 37 18V31Q37 36 32 36H17Q12 36 12 31ZM12 30Q18 18 25 27T37 25M30 20a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0Z'],
  ['Sob medida','Ícones para aplicativos, fontes, pacotes de cursores e ilustrações digitais. Tem outra ideia em mente? Vamos desenhar juntos.',
- 'M8 4h5q4 0 4 4v5q0 4-4 4H8q-4 0-4-4V8q0-4 4-4ZM29.5 3q1 6.5 7.5 7.5-6.5 1-7.5 7.5-1-6.5-7.5-7.5Q28.5 9.5 29.5 3ZM17 29.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM27 23h5q4 0 4 4v5q0 4-4 4h-5q-4 0-4-4v-5q0-4 4-4Z']
+ 'M17 17Q3 19 4 4Q19 3 17 17ZM23 17Q22 4 36 4Q37 18 23 17ZM17 23Q18 36 4 36Q3 22 17 23ZM23 29.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 1 1-13 0ZM27 30L29 32L33 27']
 ]
 function serviceIcon(path){
- return '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
+ return '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
 }
 const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou designer gráfica e web designer à frente da Lysen. Crio identidades visuais e sites a partir das histórias que cada marca tem para contar.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio</a>","portfolio":"<small>Processo criativo</small><h2>Do primeiro gole<br>à <i>correnteza.</i></h2><p>Conversa, conceito, criação e entrega. Descubra como uma ideia se transforma em identidade visual e site.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo</a>","contato":"<small>Contato</small><h2>Vamos criar<br><i>juntas?</i></h2><p>Conte um pouco sobre a sua marca e o que você imagina para ela.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar</a>"}
 const overview='Criamos marcas, sites e artes para a tela e o papel. Escolha um plano ou conte sua ideia para um projeto sob medida.'
@@ -1059,19 +1072,26 @@ const touchHint=cta.querySelector('.plan-hint')
 for(const paragraph of info.querySelectorAll('p')){
  paragraph.append(document.createTextNode('\u00a0'),touchHint.cloneNode(true))
 }
+const serviceGroup=studio.querySelector('.studio-group')
+function measureServices(){
+ serviceBounds.width=serviceGroup.offsetWidth
+ serviceBounds.height=serviceGroup.offsetHeight
+}
+measureServices()
+if(window.ResizeObserver)new ResizeObserver(measureServices).observe(serviceGroup)
+else window.addEventListener('resize',measureServices)
 let selectedService=-1
-function selectService(index,animate=true){
+function selectService(index){
  selectedService=index
  choices.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
  info.querySelectorAll('p').forEach((p,i)=>p.setAttribute('aria-hidden',i!==index+1))
  action.href=index<2?'./#planos':'./#contato'
  action.setAttribute('aria-label',index<2?'Ver planos e preços':'Pedir orçamento')
  action.setAttribute('aria-describedby','service-info')
- if(animate&&!paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
-  info.animate([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'})
+
 }
 choices.forEach((button,i)=>button.onclick=()=>selectService(selectedService===i?-1:i))
-selectService(-1,false)
+selectService(-1)
 function position(){
  for(let [key,el] of Object.entries(rooms)){
  let [u,v]=map[key],a=u-px,b=v-py,d=Math.hypot(a,b)
@@ -1087,7 +1107,7 @@ function position(){
 function rest(){hold=null;[gx,gy]=map[page]}
 let tiltPage=false,tiltTransition=false
 function openPage(key,focus=false,byTilt=false){
- if(key==='planos'&&page!==key){selectService(-1,false);studio.scrollTop=0}
+ if(key==='planos'&&page!==key){selectService(-1);studio.scrollTop=0}
  if(key!=='inicio'&&rooms[key]){
   const panel=rooms[key]
   panel.style.touchAction=panel.scrollHeight>panel.clientHeight+1?'pan-y':'none'
