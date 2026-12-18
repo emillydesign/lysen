@@ -112,12 +112,13 @@ section.studio{
  color:#f7f4d5;font:400 clamp(18px,1.5vw,22px)/1.44 "Lysen Text",sans-serif;
  text-shadow:0 1px 3px #07324b,0 2px 10px #103e60aa;scrollbar-width:none
 }
+.studio-group{position:relative;width:min(100%,30em);margin:auto;transition:transform .52s cubic-bezier(.2,.7,.2,1)}
 .studio h2{font:400 2.4em/1.2 "Lysen Script",cursive;letter-spacing:0;padding:0}
-.studio-copy{display:grid;margin:calc(var(--space) * .55) auto 0;width:min(25em,95%)}
+.studio-copy{display:grid;margin:var(--space) auto 0;width:min(25em,95%);pointer-events:none}
 .studio-copy p{grid-area:1/1;align-self:center;font:inherit;color:inherit;max-width:none;margin:0;text-wrap:balance}
 .studio-copy [aria-hidden=true]{visibility:hidden}
 .studio-list{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,30em);margin:var(--space) auto 0}
-.studio-list button{display:flex;flex-direction:column;align-items:center;gap:.52em;padding:0;text-shadow:inherit;font-size:.94em;line-height:1.28}
+.studio-list button{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.52em;padding:0;text-shadow:inherit;font-size:.94em;line-height:1.28}
 .service-icon{
  display:grid;place-items:center;position:relative;width:3.25em;height:3.25em;
  border:1px solid #fffde3ce;border-radius:50%;box-shadow:inset 0 0 10px #fffde332,0 2px 6px #12395022;
@@ -127,10 +128,36 @@ section.studio{
 .service-icon svg{width:1.75em;height:1.75em;overflow:visible;filter:drop-shadow(0 1px 2px #123c58aa)}
 .studio-list [aria-pressed=true] .service-icon{color:#155367;background:#f7f4d5;box-shadow:0 0 16px #fffbd559}
 .studio-list [aria-pressed=true] svg{filter:none;stroke-width:1.9}
-.studio-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.4em;margin-top:calc(var(--space) * .85);font-size:1.1em;color:inherit;text-decoration:none;transition:transform .4s}
-.studio-action svg{width:1.1em;height:1.1em}
+.service-icon i{position:absolute;inset:0;pointer-events:none;color:#fffde5}
+.service-icon i::before,.service-icon i::after{
+ content:"";position:absolute;opacity:0;top:22%;left:93%;width:.38em;height:.38em;
+ border-radius:50%;border:1px solid #fffde5ae;
+ background:radial-gradient(circle at 30% 25%,currentColor 0 10%,transparent 25%);
+ box-shadow:inset 0 0 3px #fffde577;animation:rise-drop 5.6s ease-out infinite var(--delay,-1s)
+}
+.service-icon i::after{width:.23em;height:.23em;left:104%;top:18%;animation-delay:calc(var(--delay,-1s) + .46s)}
+.studio-list button:nth-child(2){--delay:-3.8s}
+.studio-list button:nth-child(3){--delay:-2.4s}
+.studio-list button:nth-child(4){--delay:-5.2s}
+@keyframes rise-drop{
+ 0%,42%,100%{opacity:0;transform:translate(0,0) scale(.35)}
+ 10%{opacity:.9;transform:translate(.1em,-.26em) scale(1)}
+ 40%{opacity:0;transform:translate(.48em,-1.52em) scale(.75)}
+}
+.studio-action{display:block;color:inherit;text-decoration:none;user-select:none;touch-action:none}
+.studio-action::before{content:"";position:absolute;inset:0;z-index:1}
+.studio-action:focus-visible{outline:none}
+.studio-action:focus-visible::before{outline:2px solid currentColor;outline-offset:4px;border-radius:18px}
+.water-tap{display:block;position:relative;width:2.5em;height:1.9em;margin:.72em auto 0;pointer-events:none}
+.water-tap svg{width:1.38em;height:1.38em;position:absolute;left:.72em;top:.26em;filter:drop-shadow(0 1px 2px #114162aa);animation:dip 3.6s ease-in-out infinite}
+.water-tap::before,.water-tap::after{content:"";position:absolute;top:.35em;left:.25em;width:2em;height:.6em;border-radius:50%;border:1px solid currentColor;animation:ring-out 3.6s ease-out infinite}
+.water-tap::after{animation-delay:.3s}
+@keyframes dip{0%,55%,95%,100%{transform:rotate(-12deg)}68%{transform:translateY(-.22em) rotate(-5deg)}}
+@keyframes ring-out{0%{opacity:0;transform:scale(.48)}16%,47%{opacity:.42;transform:scale(.48)}65%{opacity:.78;transform:scale(.35)}74%{opacity:.98;transform:scale(.66)}98%{opacity:0;transform:scale(1.2)}100%{opacity:0;transform:scale(.48)}}
+.still .studio-group *,.still .studio-group *::before,.still .studio-group *::after{animation-play-state:paused}
 @media(hover:hover){
- .studio-list button:hover .service-icon,.studio-action:hover{transform:translateY(-2px) scale(1.055)}
+ .studio-group:has(.studio-action:hover){transform:scale(1.035)}
+ .studio-list button:hover .service-icon{transform:translateY(-2px) scale(1.055)}
  .studio-list [aria-pressed=false]:hover .service-icon{background-color:#fffde326}
 }
 @media(max-width:650px){
@@ -146,7 +173,7 @@ section.studio{
  section.studio{--space:13px;padding:4px 0;margin-top:-3svh;font-size:16px}
  .service-icon{width:2.5em;height:2.5em}
  .studio-list{row-gap:.65em}
- .studio-action{margin-top:6px}
+ .water-tap{margin-top:.48em}
 }
 @media(max-height:500px) and (min-width:525px){
  section.studio{max-height:75svh;width:95vw;--space:9px}
@@ -154,7 +181,7 @@ section.studio{
  .studio h2{font-size:1.85em}
  .studio-copy{width:min(34em,96%)}
 }
-@media(prefers-reduced-motion:reduce){.studio .service-icon,.studio .studio-action{transition:none}}
+@media(prefers-reduced-motion:reduce){.studio .service-icon,.studio-group{transition:none;transform:none!important}.studio-group *,.studio-group *::before,.studio-group *::after{animation:none}.water-tap::after{display:none}}
 </style>
 <main>
 <div id="pond" style="background:radial-gradient(ellipse at 75% 25%,#88badb,transparent 55%),linear-gradient(25deg,#5194bc,#386f9a)"></div><img id="plants" hidden alt="" src="lago/plants.webp"><img id="petals" hidden alt="" src="lago/petals.webp">
@@ -167,5 +194,5 @@ section.studio{
 </a></div>
 
 <footer><div id="note" role="status"></div><div class="controls"><button id="tilt" aria-label="Navegação por inclinação" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(20 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M2 11Q2 6 6 3M22 13Q22 18 18 21"/></svg></button><button class="home" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></button><button id="toggle" aria-label="Pausar movimento"></button></div></footer></main>
-<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa22"></script><script src="lago/movimento.js?v=atelier25"></script>
+<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa22"></script><script src="lago/movimento.js?v=atelier26"></script>
 </html>

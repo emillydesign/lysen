@@ -1026,7 +1026,7 @@ const services=[
  'M5 5l18 5 6 13-6 6-13-6ZM5 5l10 10M19 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21 31l10-10 4 4-10 10zM28 32l4 4M32 28l4 4'],
  ['Sites','Criamos e renovamos sites e landing pages. Quer visualizar a ideia primeiro? Também desenhamos o conceito da página.',
  'M21 30H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v5M3 12h30M8 8.5h.3M12 8.5h.3M16 30v5M10 35h11M27 16h8q2 0 2 2v16q0 2-2 2h-8q-2 0-2-2V18q0-2 2-2ZM30 32.5h2'],
- ['Artes gráficas','Da tela ao papel, criamos e adaptamos artes para posts, carrosséis, cardápios, convites, cartões e embalagens.',
+ ['Artes gráficas','Do post ao impresso, criamos<br>artes para redes sociais, convites,<br>cardápios e embalagens.',
  'M8 29l-5-1 5-25 22 4-.6 3M14 13h20q2 0 2 2v19q0 2-2 2H14q-2 0-2-2V15q0-2 2-2ZM12 30l8-9 7 8 4-4 5 5M30 19a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0ZM12 31h24'],
  ['Sob medida','Ícones para aplicativos, fontes, pacotes de cursores e ilustrações digitais. Tem outra ideia em mente? Vamos desenhar juntos.',
  'M8 4h5q4 0 4 4v5q0 4-4 4H8q-4 0-4-4V8q0-4 4-4ZM29.5 3q1 6.5 7.5 7.5-6.5 1-7.5 7.5-1-6.5-7.5-7.5Q28.5 9.5 29.5 3ZM17 29.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM27 23h5q4 0 4 4v5q0 4-4 4h-5q-4 0-4-4v-5q0-4 4-4Z']
@@ -1036,12 +1036,13 @@ function serviceIcon(path){
 }
 const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou designer gráfica e web designer à frente da Lysen. Crio identidades visuais e sites a partir das histórias que cada marca tem para contar.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio</a>","portfolio":"<small>Processo criativo</small><h2>Do primeiro gole<br>à <i>correnteza.</i></h2><p>Conversa, conceito, criação e entrega. Descubra como uma ideia se transforma em identidade visual e site.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo</a>","contato":"<small>Contato</small><h2>Vamos criar<br><i>juntas?</i></h2><p>Conte um pouco sobre a sua marca e o que você imagina para ela.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar</a>"}
 const overview='Criamos marcas, sites e artes para a tela e o papel. Escolha um plano ou conte sua ideia para um projeto sob medida.'
-pages.planos='<h2>Serviços e planos</h2>'+
+pages.planos='<div class="studio-group"><h2>Serviços e planos</h2>'+
+ '<div class="studio-list" role="group" aria-label="Áreas de design">'+
+ services.map(([name,,path])=>'<button type="button" aria-controls="service-info"><span class="service-icon">'+serviceIcon(path)+'<i aria-hidden="true"></i></span>'+name+'</button>').join('')+
+ '</div><a class="studio-action" target="_top" draggable="false">'+
  '<div class="studio-copy" id="service-info" aria-live="polite" aria-atomic="true">'+
  [overview,...services.map(([,copy])=>copy)].map(copy=>'<p>'+copy+'</p>').join('')+'</div>'+
- '<div class="studio-list" role="group" aria-label="Áreas de design">'+
- services.map(([name,,path])=>'<button type="button" aria-controls="service-info"><span class="service-icon">'+serviceIcon(path)+'</span>'+name+'</button>').join('')+
- '</div><a class="studio-action" target="_top"><span></span></a>'
+ '<span class="water-tap" aria-hidden="true"></span></a></div>'
 let page='inicio',request,px=0,py=0,gx=0,gy=0,lock=false,hold=null,holdSince=0,start=null,stamp=0
 const map={inicio:[0,0],designer:[-1,0],planos:[1,0],portfolio:[0,-1],contato:[0,1]}
 const rooms={inicio:hero}
@@ -1055,14 +1056,18 @@ studio.setAttribute('aria-label','Serviços e planos')
 const choices=studio.querySelectorAll('button')
 const info=studio.querySelector('.studio-copy')
 const action=studio.querySelector('.studio-action')
-action.append(document.querySelector('.plan-hint').cloneNode(true))
+const gesture=document.querySelector('.plan-hint').cloneNode(true)
+gesture.classList.remove('plan-hint')
+gesture.querySelector('circle').remove()
+action.querySelector('.water-tap').append(gesture)
 let selectedService=-1
 function selectService(index,animate=true){
  selectedService=index
  choices.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
  info.querySelectorAll('p').forEach((p,i)=>p.setAttribute('aria-hidden',i!==index+1))
  action.href=index<2?'./#planos':'./#contato'
- action.querySelector('span').textContent=index<2?'Ver planos e preços':'Pedir orçamento'
+ action.setAttribute('aria-label',index<2?'Ver planos e preços':'Pedir orçamento')
+ action.setAttribute('aria-describedby','service-info')
  if(animate&&!paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
   info.animate([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'})
 }
@@ -1445,12 +1450,13 @@ Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.dec
  main.onpointerdown=e=>{
  if(!e.isPrimary)return
  const onLogo=cta.contains(e.target)
- press=onLogo?{id:e.pointerId,x:e.clientX,y:e.clientY,dragged:false}:null
- if(e.pointerType==='mouse'||(!onLogo&&e.target.closest('button,a')))return
+ const pressedLink=onLogo?cta:action.contains(e.target)?action:null
+ press=pressedLink?{id:e.pointerId,x:e.clientX,y:e.clientY,dragged:false}:null
+ if(e.pointerType==='mouse'||(!pressedLink&&e.target.closest('button,a')))return
  const panel=e.target.closest('section')
  start={x:e.clientX,y:e.clientY,id:e.pointerId,scroll:panel&&panel.scrollHeight>panel.clientHeight+1}
  pending='';pointer=null
- const capture=onLogo?cta:main
+ const capture=pressedLink||main
  capture.setPointerCapture(e.pointerId)
  if(!panel){glide(e);if(!paused)wake(e.clientX,e.clientY,5,1,22)}
  }
@@ -1470,7 +1476,7 @@ Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.dec
   if(start&&e.pointerId===start.id){start=null;resetPointer()}
  }
  main.onclick=e=>{
- if(e.detail&&press?.dragged&&cta.contains(e.target)){e.preventDefault();return}
+ if(e.detail&&press?.dragged&&e.target.closest('.invitation,.studio-action')){e.preventDefault();return}
  const link=e.target.closest('a.pill,.invitation,.studio-action');if(link&&parent!==window){e.preventDefault();visit(link.hash);return}let el=e.target.closest('[data-page]');if(el)openPage(el.dataset.page,true)}
  home.onclick=()=>{
   if(page==='inicio'&&enabled){
