@@ -105,52 +105,52 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
 }
 
 /* Serviços na margem direita */
-section.studio{width:min(760px,89vw);max-height:80svh;padding:12px 0;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;background:transparent;color:#f7f4d5;font:400 clamp(17px,1.65vw,21px)/1.35 "Lysen Text",sans-serif;text-shadow:0 1px 3px #06354bd9,0 3px 12px #083352ad;scrollbar-width:none}
-.studio h2{font:400 clamp(42px,min(5.4vw,8.3svh),72px)/1.24 "Lysen Script",cursive;letter-spacing:0;padding:0}
-.studio svg{width:1.9em;height:1.9em;overflow:visible;filter:drop-shadow(0 2px 3px #0c4262aa)}
-.studio .pads{display:block;width:clamp(72px,13svh,120px);height:auto;margin:0 auto .45em}
-.studio .pad{transform-origin:center;transform-box:fill-box;animation:float-pad 6s ease-in-out infinite alternate}
-.studio .pad+ .pad{animation-delay:-4s}
-@keyframes float-pad{from{transform:translate(-1px,1px) rotate(-3deg)}to{transform:translate(2px,-2px) rotate(4deg)}}
-.studio-list{display:flex;justify-content:center;flex-wrap:wrap;gap:.5em 0;margin:clamp(16px,4svh,38px) auto 0;max-width:690px}
-.studio-list button{position:relative;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:start;gap:.4em;width:20%;padding:5px 0 14px;font-size:.94em;text-shadow:inherit;color:#fffde9;line-height:1.25}
-.studio-list button::after{content:"";position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;background:#fffce1;box-shadow:0 0 8px #fffde4,0 1px 3px #044772;opacity:0;transition:opacity .3s}
+section.studio{
+ --space:clamp(20px,3.5svh,34px);
+ width:min(730px,89vw);max-height:80svh;padding:12px 0;
+ border:0;border-radius:0;box-shadow:none;backdrop-filter:none;background:transparent;
+ color:#f7f4d5;font:400 clamp(18px,1.5vw,22px)/1.42 "Lysen Text",sans-serif;
+ text-shadow:0 1px 3px #07324b,0 2px 10px #103e60aa;scrollbar-width:none
+}
+.studio h2{font:400 2.28em/1.22 "Lysen Script",cursive;letter-spacing:0;padding:0}
+.studio-list{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,32em);margin:var(--space) auto 0}
+.studio-list button{
+ display:flex;flex-direction:column;align-items:center;gap:.4em;
+ padding:5px 0;text-shadow:inherit;line-height:1.25
+}
+.studio-list svg{
+ width:2em;height:2em;overflow:visible;filter:drop-shadow(0 1px 2px #093552cc);
+ transition:transform .4s
+}
+.studio-list button::after{content:"";width:.32em;height:.32em;border-radius:50%;background:currentColor;opacity:0;box-shadow:0 0 7px #fffde4;transition:opacity .3s}
 .studio-list button[aria-pressed=true]::after{opacity:1}
-.studio-list button[aria-pressed=true] svg{filter:drop-shadow(0 0 6px #fff7be) drop-shadow(0 2px 2px #14506f);stroke-width:1.8}
-.studio-info{margin-top:clamp(16px,3.3svh,32px);text-shadow:0 1px 3px #06334b,0 2px 8px #083352cc}
-.studio-action{position:relative;isolation:isolate}
-.studio-action::before{content:"";position:absolute;inset:-50% -35%;background:radial-gradient(ellipse,#093c6080,transparent 70%);z-index:-1;pointer-events:none}
-.studio-info p{font:inherit;max-width:25em;margin:0 auto;min-height:2.7em;padding:0 7px;text-wrap:balance}
-.studio-action{display:inline-flex;align-items:center;min-height:44px;gap:.36em;margin-top:.5em;color:inherit;text-decoration:none;transition:transform .4s}
+.studio-list button[aria-pressed=true] svg{stroke-width:2;transform:translateY(-2px)}
+.studio-copy{display:grid;margin:calc(var(--space) * .72) auto 0;width:min(29em,96%)}
+.studio-copy p{grid-area:1/1;align-self:center;font:inherit;color:inherit;max-width:none;margin:0;text-wrap:balance}
+.studio-copy [aria-hidden=true]{visibility:hidden}
+.studio-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.45em;margin-top:calc(var(--space) * .72);font-size:1.08em;color:inherit;text-decoration:none;transition:transform .4s}
 .studio-action svg{width:1.1em;height:1.1em}
-@media(hover:hover){.studio-list button:hover,.studio-action:hover{transform:translateY(-3px) scale(1.05)}}
-@media(max-width:700px){
- section.studio{width:94vw;font-size:clamp(16px,4.6vw,19px)}
- .studio-list{max-width:410px;row-gap:.75em}
- .studio-list button{width:33.33%;font-size:.93em}
- .studio h2{font-size:clamp(32px,10vw,46px)}
- .studio-info p{max-width:20em;min-height:4.05em}
+@media(hover:hover){.studio-list button:hover,.studio-action:hover{transform:translateY(-2px) scale(1.045)}}
+@media(max-width:650px){
+ section.studio{width:92vw;font-size:clamp(16px,4.5vw,19px);--space:clamp(14px,2.7svh,23px)}
+ .studio-list{grid-template-columns:repeat(2,1fr);max-width:20em;row-gap:.4em}
+ .studio-list button{gap:.27em}
+ .studio h2{font-size:2em}
+ .studio-copy{width:min(23em,96%)}
 }
-@media(max-height:640px){
- .studio .pads{width:63px;margin-bottom:4px}
- .studio-list,.studio-info{margin-top:12px}
- .studio-action{margin-top:2px}
- .studio-list button{gap:4px}
- .studio-list{row-gap:5px}
- .studio-info p{min-height:2.7em}
- section.studio{margin-top:-4svh}
+@media(max-height:620px){
+ section.studio{--space:12px;padding:3px 0;margin-top:-3svh;font-size:16px}
+ .studio-list svg{width:1.75em;height:1.75em}
+ .studio-list button{padding:2px 0}
+ .studio-action{margin-top:3px}
 }
-@media(max-height:500px){
- .studio .pads{display:none}
- section.studio{padding:3px 0;font-size:16px;max-height:75svh}
- .studio h2{font-size:32px}
- .studio-list{max-width:none}
- .studio-list button{width:20%;font-size:14px}
- @media(max-width:500px){.studio-list button{width:33.33%}}
- .studio-info p{min-height:0;max-width:25em}
+@media(max-height:500px) and (min-width:525px){
+ section.studio{max-height:75svh;width:95vw;--space:9px}
+ .studio-list{grid-template-columns:repeat(4,1fr);max-width:none}
+ .studio h2{font-size:1.85em}
+ .studio-copy{width:min(34em,96%)}
 }
-.still .pad{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.studio .pad{animation:none}.studio button,.studio-action{transition:none}}
+@media(prefers-reduced-motion:reduce){.studio button,.studio-list svg,.studio-action{transition:none}}
 </style>
 <main>
 <div id="pond" style="background:radial-gradient(ellipse at 75% 25%,#88badb,transparent 55%),linear-gradient(25deg,#5194bc,#386f9a)"></div><img id="plants" hidden alt="" src="lago/plants.webp"><img id="petals" hidden alt="" src="lago/petals.webp">
@@ -163,5 +163,5 @@ section.studio{width:min(760px,89vw);max-height:80svh;padding:12px 0;border:0;bo
 </a></div>
 
 <footer><div id="note" role="status"></div><div class="controls"><button id="tilt" aria-label="Navegação por inclinação" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(20 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M2 11Q2 6 6 3M22 13Q22 18 18 21"/></svg></button><button class="home" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></button><button id="toggle" aria-label="Pausar movimento"></button></div></footer></main>
-<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa22"></script><script src="lago/movimento.js?v=atelier23"></script>
+<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa22"></script><script src="lago/movimento.js?v=atelier24"></script>
 </html>

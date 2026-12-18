@@ -1022,23 +1022,22 @@ function tick(now){
  draw()
 }
 const services=[
- ['Marcas','Conceitos, logos e identidades visuais novas ou renovadas.', 'M20 4C18 13 13 18 5 20c8 1 13 6 15 16 2-10 7-15 15-16C27 18 22 13 20 4ZM20 13v14M13 20h14'],
- ['Sites','Criação e edição de sites, landing pages e layouts conceituais.', 'M7 6h26q3 0 3 3v22q0 3-3 3H7q-3 0-3-3V9q0-3 3-3ZM4 14h32M9 10h.4M13 10h.4M17 10h.4M10 20h8v8h-8zM23 21h7M23 26h5'],
- ['Redes sociais','Criação e edição de posts, carrosséis e stories.', 'M8 27H6q-3 0-3-3V7q0-3 3-3h19q3 0 3 3v2M15 12h19q3 0 3 3v18q0 3-3 3H15q-3 0-3-3V15q0-3 3-3ZM12 30l8-8 7 7 4-4 6 6M31 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
- ['Impressos','Artes para imprimir em cardápios, cartões, cartazes e convites.', 'M6 7l24-3 4 30-24 3zM11 13l15-2M12 18l10-1M13 24l9-1M14 29l9-1M27 22h.3M28 27h.3'],
- ['Sob medida','Fontes personalizadas e pacotes de cursores para computador.', 'M3 31L13 7l10 24M1 31h6M19 31h6M7 22h12M25 19q10-6 10 2v10h3M35 22q-12 0-9 7 4 5 9-2']
+ ['Marcas','Da primeira ideia à renovação da sua marca, criamos logos, paletas e identidades visuais que contam a sua história.',
+ 'M5 5l18 5 6 13-6 6-13-6ZM5 5l10 10M19 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21 31l10-10 4 4-10 10zM28 32l4 4M32 28l4 4'],
+ ['Sites','Criamos e renovamos sites e landing pages. Quer visualizar a ideia primeiro? Também desenhamos o conceito da página.',
+ 'M21 30H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v5M3 12h30M8 8.5h.3M12 8.5h.3M16 30v5M10 35h11M27 16h8q2 0 2 2v16q0 2-2 2h-8q-2 0-2-2V18q0-2 2-2ZM30 32.5h2'],
+ ['Artes gráficas','Da tela ao papel, criamos e adaptamos artes para posts, carrosséis, cardápios, convites, cartões e embalagens.',
+ 'M8 29l-5-1 5-25 22 4-.6 3M14 13h20q2 0 2 2v19q0 2-2 2H14q-2 0-2-2V15q0-2 2-2ZM12 30l8-9 7 8 4-4 5 5M30 19a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0ZM12 31h24'],
+ ['Sob medida','Ícones para aplicativos, fontes, pacotes de cursores e ilustrações digitais. Tem outra ideia em mente? Vamos desenhar juntos.',
+ 'M8 4h5q4 0 4 4v5q0 4-4 4H8q-4 0-4-4V8q0-4 4-4ZM29.5 3q1 6.5 7.5 7.5-6.5 1-7.5 7.5-1-6.5-7.5-7.5Q28.5 9.5 29.5 3ZM17 29.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM27 23h5q4 0 4 4v5q0 4-4 4h-5q-4 0-4-4v-5q0-4 4-4Z']
 ]
 function serviceIcon(path){
  return '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
 }
 const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou designer gráfica e web designer à frente da Lysen. Crio identidades visuais e sites a partir das histórias que cada marca tem para contar.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio</a>","portfolio":"<small>Processo criativo</small><h2>Do primeiro gole<br>à <i>correnteza.</i></h2><p>Conversa, conceito, criação e entrega. Descubra como uma ideia se transforma em identidade visual e site.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo</a>","contato":"<small>Contato</small><h2>Vamos criar<br><i>juntas?</i></h2><p>Conte um pouco sobre a sua marca e o que você imagina para ela.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar</a>"}
-pages.planos='<svg class="pads" viewBox="0 0 104 54" aria-hidden="true" fill="currentColor">'+
- '<g class="pad"><path d="M49 37C26 49 7 33 16 18S54-1 65 16Q71 24 57 34L42 23Z"/><circle cx="70" cy="7" r="2"/></g>'+
- '<g class="pad"><path d="M62 35C63 24 86 17 94 29S79 48 66 41L78 33Z"/><circle cx="53" cy="45" r="1.6"/></g>'+
- '<path d="M18 31C-9 41 22 53 57 50M92 38Q99 42 84 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'+
- '<h2>Serviços e planos</h2><div class="studio-list" role="group" aria-label="Áreas de design">'+
+pages.planos='<h2>Serviços e planos</h2><div class="studio-list" role="group" aria-label="Áreas de design">'+
  services.map(([name,,path])=>'<button type="button" aria-controls="service-info">'+serviceIcon(path)+name+'</button>').join('')+
- '</div><div class="studio-info" id="service-info" aria-live="polite" aria-atomic="true"><p></p><a class="studio-action" target="_top"><span></span></a></div>'
+ '</div><div class="studio-info" id="service-info" aria-live="polite" aria-atomic="true"><div class="studio-copy">'+services.map(([,copy])=>'<p>'+copy+'</p>').join('')+'</div><a class="studio-action" target="_top"><span></span></a></div>'
 let page='inicio',request,px=0,py=0,gx=0,gy=0,lock=false,hold=null,holdSince=0,start=null,stamp=0
 const map={inicio:[0,0],designer:[-1,0],planos:[1,0],portfolio:[0,-1],contato:[0,1]}
 const rooms={inicio:hero}
@@ -1055,7 +1054,7 @@ const action=info.querySelector('a')
 action.append(document.querySelector('.plan-hint').cloneNode(true))
 function selectService(index){
  choices.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
- info.querySelector('p').textContent=services[index][1]
+ info.querySelectorAll('p').forEach((p,i)=>p.setAttribute('aria-hidden',i!==index))
  action.href=index<2?'./#planos':'./#contato'
  action.querySelector('span').textContent=index<2?'Ver planos e preços':'Pedir orçamento'
  if(!paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
