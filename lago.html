@@ -63,22 +63,50 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
 .hero h1 :is(img,canvas){position:absolute;inset:-24.78% auto auto -26.69%;display:block;width:153.38%;height:auto;z-index:auto;filter:drop-shadow(0 2px 5px #00305152) drop-shadow(0 9px 20px #0b456350)}
 .hero-petals,.has-petals img{opacity:0}
 .has-petals .hero-petals{opacity:1}
-.hero p{position:relative;color:inherit;font:400 clamp(21px,min(2.25vw,3.3svh),28px)/1.28 "Lysen Text",sans-serif;max-width:none;margin:clamp(18px,3.3svh,32px) 0 clamp(19px,2.9svh,30px);text-shadow:0 1px 3px #082e45aa,0 3px 13px #0a3e62b0}
+.hero p{position:relative;color:inherit;font:400 clamp(21px,min(2.25vw,3.3svh),28px)/1.28 "Lysen Text",sans-serif;max-width:none;margin:clamp(18px,3.3svh,32px) 0 0;text-shadow:0 1px 3px #082e45aa,0 3px 13px #0a3e62b0}
 .hero p span{display:block;font:400 clamp(26px,min(3vw,4.2svh),39px)/1.25 "Lysen Script",cursive;text-transform:uppercase;margin-bottom:.32em}
 .hero p::before{content:"";position:absolute;inset:-80% -34%;background:radial-gradient(ellipse,#0a41684a 0%,transparent 72%);z-index:-1}
-.hero .pill{pointer-events:auto;background:var(--ivory);color:#103e48;border:1px solid #fffce6;box-shadow:0 5px 18px #072f482b;font:400 24px/1.18 "Lysen Text",sans-serif;letter-spacing:0;text-transform:none;padding:8px 36px;min-width:208px;min-height:48px}
-.hero .pill:is(:hover,:focus-visible){background:#fffde9;box-shadow:0 4px 24px #fff6bd5c}
-@media(max-width:650px){.hero p{font-size:clamp(18px,5.5vw,24px)}.hero p span{font-size:clamp(19px,6.3vw,30px)}.hero .pill{font-size:22px;min-width:188px}}
-@media(max-height:500px){.hero h1{width:23svh}.hero p{font-size:clamp(16px,5svh,22px);margin:3svh 0 4svh}.hero p span{font-size:clamp(19px,min(6.3vw,6svh),28px)}.hero .pill{padding:6px 24px;font-size:20px;min-width:178px;min-height:44px}}
+
+
+@media(max-width:650px){.hero p{font-size:clamp(18px,5.5vw,24px)}.hero p span{font-size:clamp(19px,6.3vw,30px)}}
+@media(max-height:500px){.hero h1{width:23svh}.hero p{font-size:clamp(16px,5svh,22px);margin:3svh 0 0}.hero p span{font-size:clamp(19px,min(6.3vw,6svh),28px)}}
+/* A câmera move .hero. A aproximação acontece só no link. */
+.invitation{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none;pointer-events:auto;touch-action:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding:10px 8px 22px;max-width:100%;transition:transform .58s cubic-bezier(.2,.72,.22,1)}
+.invitation>*{pointer-events:none}
+.invitation::before,.invitation::after{content:"";position:absolute;pointer-events:none;transition:opacity .5s,transform .55s}
+.invitation::before{inset:-10% -14%;z-index:-1;background:radial-gradient(ellipse,#fff4b633,transparent 68%);opacity:.28}
+.invitation::after{bottom:7px;width:44%;height:1px;background:linear-gradient(90deg,transparent,#fffce8,transparent);box-shadow:0 1px 7px #fff7ae59;opacity:.8}
+.glints{position:absolute;inset:0}
+.glints::before,.glints::after{position:absolute;content:"";width:15px;height:21px;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 40%);background:#fffde7;opacity:0;animation:glint 6.4s ease-in-out infinite}
+.glints::before{left:19%;top:34%;animation-delay:-1s}
+.glints::after{right:20%;top:12%;width:11px;height:16px;animation-delay:-4.1s}
+@keyframes glint{0%,36%,100%{opacity:0;transform:translateY(5px) scale(.28)}17%{opacity:.95;transform:translateY(-2px) scale(1)}}
+.invitation:focus-visible{outline:2px solid var(--ivory);outline-offset:6px;border-radius:16px}
+.invitation:is(:focus-visible,:active)::after{transform:scaleX(1.6);opacity:1}
+@media(hover:hover) and (pointer:fine){
+ .invitation:hover{transform:scale(1.065) translateY(-3px)}
+ .invitation:hover::before{opacity:1}
+ .invitation:hover::after{transform:scaleX(1.6);opacity:1}
+}
+.invitation:focus-visible{transform:scale(1.05)}
+.invitation:active{transform:scale(1.025);transition-duration:.13s}
+.invitation:active::before{opacity:1}
+.still .glints::before,.still .glints::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ .glints{display:none}
+ .hero .invitation,.hero .invitation::after{transform:none;transition:none}
+}
 </style>
 <main>
 <div id="pond" style="background:radial-gradient(ellipse at 75% 25%,#88badb,transparent 55%),linear-gradient(25deg,#5194bc,#386f9a)"></div><img id="plants" hidden alt="" src="lago/plants.webp"><img id="petals" hidden alt="" src="lago/petals.webp">
 <canvas id="water"></canvas><canvas id="garden"></canvas>
 <div class="hero">
+<a class="invitation" href="./#planos" target="_top" aria-label="Lysen, Estúdio de design. O que vamos criar hoje? Ver planos e preços">
 <h1 class="hero-brand"><img src="logo-lysen.png" width="977" height="1026" alt="Lysen" fetchpriority="high" draggable="false"><canvas class="hero-petals" width="977" height="1026" aria-hidden="true"></canvas></h1>
 <p><span>Estúdio de design</span> O que vamos criar hoje?</p>
-<a class="pill" href="./#servicos" target="_top">Explorar</a></div>
+<span class="glints" aria-hidden="true"></span>
+</a></div>
 
 <footer><div id="note" role="status"></div><div class="controls"><button id="tilt" aria-label="Navegação por inclinação" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(20 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M2 11Q2 6 6 3M22 13Q22 18 18 21"/></svg></button><button class="home" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></button><button id="toggle" aria-label="Pausar movimento"></button></div></footer></main>
-<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=estudio14"></script><script src="lago/movimento.js?v=estudio14"></script>
+<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=estudio14"></script><script src="lago/movimento.js?v=convite17"></script>
 </html>

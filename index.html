@@ -117,6 +117,7 @@ section{padding:110px 0}
 .stat small{font-size:1rem;opacity:.75}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 /* pricing */
+#planos{transform:none;scroll-margin-top:clamp(84px,13svh,128px)}
 .sub-t{font-family:"Lysen Script",cursive;font-size:1.5rem;margin:0 0 20px}
 .entry{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px}
 .e{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 28px;border-radius:18px;border:1px dashed rgba(247,244,213,.3)}
@@ -188,7 +189,7 @@ footer{padding:32px 0;text-align:center;font-size:.8rem;opacity:.6;background:va
   </div>
 </nav>
 
-<header class="hero" style="display:block;padding:0;height:100svh;min-height:0;background:#669ec0"><iframe id="lago" title="Lysen · Lago interativo" src="./lago.html?v=estudio16" allow="accelerometer 'self'; gyroscope 'self'" style="display:block;position:relative;width:100%;height:100%;border:0;z-index:4"></iframe></header>
+<header class="hero" style="display:block;padding:0;height:100svh;min-height:0;background:#669ec0"><iframe id="lago" title="Lysen · Lago interativo" src="./lago.html?v=convite17" allow="accelerometer 'self'; gyroscope 'self'" style="display:block;position:relative;width:100%;height:100%;border:0;z-index:4"></iframe></header>
 
 <section id="sobre"><div class="wrap about">
   <div class="rv">
@@ -216,7 +217,7 @@ footer{padding:32px 0;text-align:center;font-size:.8rem;opacity:.6;background:va
   </div>
   <p class="note rv">✦ O valor dos serviços de entrada é abatido se você fechar um plano.</p>
 
-  <h3 class="sub-t rv">Planos</h3>
+  <h3 id="planos" class="sub-t rv" tabindex="-1">Planos</h3>
   <div class="plans">
     <div class="plan rv"><span class="ic">🌱</span><h3>Nascente</h3><p class="d">Site simples, rápido e bonito.</p>
       <div class="pr"><small>R$</small> 350</div>

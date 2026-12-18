@@ -1,4 +1,4 @@
-const $=q=>document.querySelector(q),main=$('main'),bg=$('#pond'),atlas=$('#plants'),water=$('#water'),garden=$('#garden'),c=garden.getContext('2d'),hero=$('.hero'),pause=$('#toggle'),cta=$('.pill'),home=$('.home')
+const $=q=>document.querySelector(q),main=$('main'),bg=$('#pond'),atlas=$('#plants'),water=$('#water'),garden=$('#garden'),c=garden.getContext('2d'),hero=$('.hero'),pause=$('#toggle'),cta=$('.invitation'),home=$('.home')
 const {sin,cos,PI,sqrt,min,max,abs,exp,random}=Math,TAU=2*PI
 let W,H,D,S,X,Y,n,tex,gl,program,objects=[],motes=[],t=0,then=0,mouseX=0,mouseY=0,mx=0,my=0
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1073,7 +1073,7 @@ function edge(x,y,target){
  if(performance.now()-stamp>380&&m<.70)lock=false
  else return
  }
- if(target.closest('button,footer,section')||m<.62||paused||document.hidden){rest();return}
+ if(target.closest('button,footer,section,.invitation')||m<.62||paused||document.hidden){rest();return}
  let dest=abs(a)>abs(b)?direction(Math.sign(a),0):direction(0,Math.sign(b))
  if(dest===page){rest();return}
  let distance=Infinity
@@ -1109,6 +1109,7 @@ function camera(dt,now){
 }
 const gain=.70
 function statusUI(){
+ main.classList.toggle('still',paused)
  pause.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(paused?'<path style="fill:currentColor" d="M7 4 20 12 7 20Z"/>':'<g fill="currentColor" stroke="none"><rect x="5" y="3" width="5" height="18" rx="2.5"/><rect x="14" y="3" width="5" height="18" rx="2.5"/></g>')+'</svg>'
  pause.title=paused?'Retomar movimento':'Pausar movimento';pause.setAttribute('aria-label',pause.title)
 }
@@ -1396,16 +1397,25 @@ Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.dec
  if(mobileMotion&&!optedOut)enable()
  document.onvisibilitychange=sync
  pause.onclick=()=>{paused=!paused;resetPointer();suspendPose();if(!paused&&mobileMotion&&!optedOut)enable();if(paused){vxCam=vyCam=0;px=leadX=gx;py=leadY=gy;draw()}statusUI();run()}
- main.onpointermove=glide
+ let press=null
+ function trackPress(e){
+  if(press&&press.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>12)press.dragged=true
+ }
+ main.onpointermove=e=>{trackPress(e);glide(e)}
  main.onpointerdown=e=>{
- if(e.pointerType==='mouse'||!e.isPrimary||e.target.closest('button,a'))return
+ if(!e.isPrimary)return
+ const onLogo=cta.contains(e.target)
+ press=onLogo?{id:e.pointerId,x:e.clientX,y:e.clientY,dragged:false}:null
+ if(e.pointerType==='mouse'||(!onLogo&&e.target.closest('button,a')))return
  const panel=e.target.closest('section')
  start={x:e.clientX,y:e.clientY,id:e.pointerId,scroll:panel&&panel.scrollHeight>panel.clientHeight+1}
  pending='';pointer=null
- main.setPointerCapture(e.pointerId)
+ const capture=onLogo?cta:main
+ capture.setPointerCapture(e.pointerId)
  if(!panel){glide(e);if(!paused)wake(e.clientX,e.clientY,5,1,22)}
  }
  main.onpointerup=e=>{
+ trackPress(e)
  if(!start||start.id!==e.pointerId)return
  const dx=start.x-e.clientX,dy=start.y-e.clientY,scroll=start.scroll
  start=null;resetPointer()
@@ -1419,7 +1429,9 @@ Promise.all([$('#koi').decode(),$('#sky').decode(),$('#tree').decode(),atlas.dec
  main.onlostpointercapture=main.onpointercancel=e=>{
   if(start&&e.pointerId===start.id){start=null;resetPointer()}
  }
- main.onclick=e=>{const link=e.target.closest('a.pill');if(link&&parent!==window){e.preventDefault();visit(link.hash);return}let el=e.target.closest('[data-page]');if(el)openPage(el.dataset.page,true)}
+ main.onclick=e=>{
+ if(e.detail&&press?.dragged&&cta.contains(e.target)){e.preventDefault();return}
+ const link=e.target.closest('a.pill,.invitation');if(link&&parent!==window){e.preventDefault();visit(link.hash);return}let el=e.target.closest('[data-page]');if(el)openPage(el.dataset.page,true)}
  home.onclick=()=>{
   if(page==='inicio'&&enabled){
    neutral();notify('Centro ajustado à posição do celular.')
