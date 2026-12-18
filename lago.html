@@ -75,17 +75,15 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
 .invitation>*{pointer-events:none}
 .invitation::before{content:"";position:absolute;pointer-events:none;transition:opacity .5s,transform .55s}
 .invitation::before{inset:-10% -14%;z-index:-1;background:radial-gradient(ellipse,#fff4b633,transparent 68%);opacity:.28}
-.plan-hint{display:flex;align-items:center;gap:8px;margin-top:clamp(14px,2.6svh,25px);font:400 clamp(16px,1.35vw,19px)/1.3 "Lysen Text",sans-serif;text-shadow:0 1px 3px #08334a,0 2px 9px #103d62}
-.plan-hint svg{display:block;width:1.4em;height:1.4em;overflow:visible;filter:drop-shadow(0 1px 2px #0a3558cc)}
+.hero .plan-hint{display:inline-block;vertical-align:-.22em;margin-left:.36em;width:1.06em;height:1.06em;overflow:visible;transform:rotate(-14deg);filter:drop-shadow(0 1px 2px #0a3558cc)}
+@media(prefers-reduced-motion:no-preference){
+ .invitation{animation:invite-tap 3.8s ease-in-out infinite}
+ .still .invitation{animation-play-state:paused}
+}
+@keyframes invite-tap{0%,60%,91%,100%{scale:1}68%{scale:.994}77%{scale:1.014}}
 .plan-hint circle{transform-origin:10px 7px;animation:tap-light 3.8s ease-out infinite}
 @keyframes tap-light{0%,60%,100%{opacity:0;transform:scale(.62)}68%{opacity:1}94%{opacity:0;transform:scale(1.8)}}
 .still .plan-hint circle{animation-play-state:paused}
-.plan-hint .touch-copy{display:none}
-@media(pointer:coarse),(hover:none){
- .plan-hint .touch-copy{display:inline}
- .plan-hint .mouse-copy{display:none}
-}
-@media(max-height:500px){.plan-hint{margin-top:9px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.plan-hint circle{animation:none}}
 .glints{position:absolute;inset:0}
 .glints::before,.glints::after{position:absolute;content:"";width:15px;height:21px;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 40%);background:#fffde7;opacity:0;animation:glint 6.4s ease-in-out infinite}
@@ -112,11 +110,7 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
 <div class="hero">
 <a class="invitation" href="./#planos" target="_top" aria-label="Lysen, Estúdio de design. O que vamos criar hoje? Ver planos e preços">
 <h1 class="hero-brand"><img src="logo-lysen.png" width="977" height="1026" alt="Lysen" fetchpriority="high" draggable="false"><canvas class="hero-petals" width="977" height="1026" aria-hidden="true"></canvas></h1>
-<p><span>Estúdio de design</span> O que vamos criar hoje?</p>
-<span class="plan-hint" aria-hidden="true">
-<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="5"/><path d="M8 15V7a2 2 0 0 1 4 0v6-2a1.8 1.8 0 0 1 3.6 0v2.5-1a1.8 1.8 0 0 1 3.6 0V15a1.8 1.8 0 0 1 3.6 0v2.5c0 4-2.9 7-7 7h-2a8 8 0 0 1-6-3L3.5 16a2 2 0 0 1 3-2.6L8 15Z"/></svg>
-<span class="mouse-copy">Clique para ver os planos</span><span class="touch-copy">Toque para ver os planos</span>
-</span>
+<p><span>Estúdio de design</span> O que vamos criar hoje?<svg class="plan-hint" aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="5"/><path d="M8 15V7a2 2 0 0 1 4 0v6-2a1.8 1.8 0 0 1 3.6 0v2.5-1a1.8 1.8 0 0 1 3.6 0V15a1.8 1.8 0 0 1 3.6 0v2.5c0 4-2.9 7-7 7h-2a8 8 0 0 1-6-3L3.5 16a2 2 0 0 1 3-2.6L8 15Z"/></svg></p>
 <span class="glints" aria-hidden="true"></span>
 </a></div>
 
