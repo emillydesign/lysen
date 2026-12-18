@@ -59,17 +59,17 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
 @font-face{font-family:"Lysen Script";src:url("LysenScript-Regular.woff") format("woff");font-display:swap}
 @font-face{font-family:"Lysen Text";src:url("LysenText-Regular.woff") format("woff");font-display:swap}
 .hero{--ivory:#f7f4d5;color:var(--ivory);font-synthesis:none}
-.hero h1{width:min(43vw,24svh,228px);aspect-ratio:637/686;position:relative;margin:0;padding:0;line-height:1}
+.hero h1{width:min(47vw,26.2svh,248px);aspect-ratio:637/686;position:relative;margin:0;padding:0;line-height:1}
 .hero h1 :is(img,canvas){position:absolute;inset:-24.78% auto auto -26.69%;display:block;width:153.38%;height:auto;z-index:auto;filter:drop-shadow(0 2px 5px #00305152) drop-shadow(0 9px 20px #0b456350)}
 .hero-petals,.has-petals img{opacity:0}
 .has-petals .hero-petals{opacity:1}
-.hero p{position:relative;color:inherit;font:400 clamp(21px,min(2.25vw,3.3svh),28px)/1.28 "Lysen Text",sans-serif;max-width:none;margin:clamp(18px,3.3svh,32px) 0 0;text-shadow:0 1px 3px #082e45aa,0 3px 13px #0a3e62b0}
-.hero p span{display:block;font:400 clamp(26px,min(3vw,4.2svh),39px)/1.25 "Lysen Script",cursive;text-transform:uppercase;margin-bottom:.32em}
+.hero p{position:relative;color:inherit;font:400 clamp(23px,min(2.45vw,3.6svh),30px)/1.28 "Lysen Text",sans-serif;max-width:none;margin:clamp(18px,3.3svh,32px) 0 0;text-shadow:0 1px 3px #082e45aa,0 3px 13px #0a3e62b0}
+.hero p span{display:block;font:400 clamp(28px,min(3.27vw,4.58svh),42px)/1.25 "Lysen Script",cursive;text-transform:uppercase;margin-bottom:.32em}
 .hero p::before{content:"";position:absolute;inset:-80% -34%;background:radial-gradient(ellipse,#0a41684a 0%,transparent 72%);z-index:-1}
 
 
-@media(max-width:650px){.hero p{font-size:clamp(18px,5.5vw,24px)}.hero p span{font-size:clamp(19px,6.3vw,30px)}}
-@media(max-height:500px){.hero h1{width:23svh}.hero p{font-size:clamp(16px,5svh,22px);margin:3svh 0 0}.hero p span{font-size:clamp(19px,min(6.3vw,6svh),28px)}}
+@media(max-width:650px){.hero p{font-size:clamp(19.5px,6vw,26px)}.hero p span{font-size:clamp(21px,6.85vw,33px)}}
+@media(max-height:500px){.hero h1{width:25svh}.hero p{font-size:clamp(17px,5.4svh,24px);margin:3svh 0 0}.hero p span{font-size:clamp(20px,min(6.85vw,6.5svh),30px)}}
 /* A câmera move .hero. A aproximação acontece só no link. */
 .invitation{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none;pointer-events:auto;touch-action:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding:10px 8px;max-width:100%;transition:transform .58s cubic-bezier(.2,.72,.22,1)}
 .invitation>*{pointer-events:none}
@@ -80,7 +80,7 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
  .invitation{animation:invite-tap 3.8s ease-in-out infinite}
  .still .invitation{animation-play-state:paused}
 }
-@keyframes invite-tap{0%,60%,91%,100%{scale:1}68%{scale:.994}77%{scale:1.014}}
+@keyframes invite-tap{0%,43%,100%{scale:1}72%{scale:1.008}}
 .plan-hint circle{transform-origin:10px 7px;animation:tap-light 3.8s ease-out infinite}
 @keyframes tap-light{0%,60%,100%{opacity:0;transform:scale(.62)}68%{opacity:1}94%{opacity:0;transform:scale(1.8)}}
 .still .plan-hint circle{animation-play-state:paused}
@@ -115,5 +115,5 @@ footer{bottom:max(3%,env(safe-area-inset-bottom))}section{overflow:auto;overscro
 </a></div>
 
 <footer><div id="note" role="status"></div><div class="controls"><button id="tilt" aria-label="Navegação por inclinação" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(20 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M2 11Q2 6 6 3M22 13Q22 18 18 21"/></svg></button><button class="home" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></button><button id="toggle" aria-label="Pausar movimento"></button></div></footer></main>
-<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=petalas20"></script><script src="lago/movimento.js?v=convite17"></script>
+<img id="sky" hidden alt="" src="lago/sky.webp"><img id="koi" hidden alt="" src="lago/koi.webp"><img id="tree" hidden alt="" src="lago/tree.webp"><script src="logo-motion.js?v=brisa22"></script><script src="lago/movimento.js?v=convite17"></script>
 </html>

@@ -19,7 +19,7 @@
         // A brisa percorre a flor da esquerda para a direita, com a base fixa.
         const delay=(ax-480)/410+part.phase*.55;
         const sway=Math.sin(time*1.27-delay);
-        const angle=part.amplitude*Math.PI/180*(.36+.70*wind+1.09*sway);
+        const angle=part.amplitude*Math.PI/180*(.36+.78*wind+1.27*sway);
         ctx.translate(ax,ay);ctx.rotate(angle);ctx.translate(-ax,-ay);
       }
       ctx.drawImage(image,part.sx,part.sy,part.w,part.h,part.x,part.y,part.w,part.h);ctx.restore();
