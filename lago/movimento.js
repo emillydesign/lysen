@@ -1041,8 +1041,7 @@ pages.planos='<div class="studio-group"><h2>Serviços e planos</h2>'+
  services.map(([name,,path])=>'<button type="button" aria-controls="service-info"><span class="service-icon">'+serviceIcon(path)+'<i aria-hidden="true"></i></span>'+name+'</button>').join('')+
  '</div><a class="studio-action" target="_top" draggable="false">'+
  '<div class="studio-copy" id="service-info" aria-live="polite" aria-atomic="true">'+
- [overview,...services.map(([,copy])=>copy)].map(copy=>'<p>'+copy+'</p>').join('')+'</div>'+
- '<span class="studio-invite" id="studio-invite"><span class="click-word">Clique</span><span class="touch-word">Toque</span> para <span class="destination"></span></span></a></div>'
+ [overview,...services.map(([,copy])=>copy)].map(copy=>'<p>'+copy+'</p>').join('')+'</div></a></div>'
 let page='inicio',request,px=0,py=0,gx=0,gy=0,lock=false,hold=null,holdSince=0,start=null,stamp=0
 const map={inicio:[0,0],designer:[-1,0],planos:[1,0],portfolio:[0,-1],contato:[0,1]}
 const rooms={inicio:hero}
@@ -1056,14 +1055,17 @@ studio.setAttribute('aria-label','Serviços e planos')
 const choices=studio.querySelectorAll('button')
 const info=studio.querySelector('.studio-copy')
 const action=studio.querySelector('.studio-action')
+const touchHint=cta.querySelector('.plan-hint')
+for(const paragraph of info.querySelectorAll('p')){
+ paragraph.append(document.createTextNode('\u00a0'),touchHint.cloneNode(true))
+}
 let selectedService=-1
 function selectService(index,animate=true){
  selectedService=index
  choices.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
  info.querySelectorAll('p').forEach((p,i)=>p.setAttribute('aria-hidden',i!==index+1))
  action.href=index<2?'./#planos':'./#contato'
- action.querySelector('.destination').textContent=index<2?'ver planos e preços':'pedir um orçamento'
- action.setAttribute('aria-labelledby','studio-invite')
+ action.setAttribute('aria-label',index<2?'Ver planos e preços':'Pedir orçamento')
  action.setAttribute('aria-describedby','service-info')
  if(animate&&!paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
   info.animate([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'})
