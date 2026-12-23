@@ -1042,7 +1042,7 @@ const services=[
  ['Artes gráficas','Criação e edição de artes<br>para redes sociais, convites,<br>cardápios e embalagens.',
  'M8 29Q3 29 4 24L7 8Q8 3 13 4L29 7Q32 8 31 11M12 18Q12 13 17 13H32Q37 13 37 18V31Q37 36 32 36H17Q12 36 12 31ZM12 30Q18 18 25 27T37 25M30 20a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0Z'],
  ['Sob medida','De ícones para aplicativos a fontes, cursores e ilustrações. Que detalhe daria ao projeto a sua cara?',
- 'M5 32L23 14Q24 13 25 14L27 16Q28 17 27 18L9 36A2.83 2.83 0 0 1 5 32ZM18 19L22 23M32 3a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 32 3ZM17 5a2 2 0 1 0 .01 4A2 2 0 0 0 17 5ZM34 21a2.3 2.3 0 1 0 .01 4.6A2.3 2.3 0 0 0 34 21ZM33 13.8h3M34.5 12.3v3']
+ 'M20 15C13 12 14 3 20 3C27 3 26 12 20 15ZM25 19C28 10 38 11 37 17C36 23 29 22 25 19ZM23 24C32 22 36 32 30 35C24 38 22 29 23 24ZM17 24C19 33 11 39 7 34C3 29 10 24 17 24ZM15 19C9 25 0 20 3 14C6 9 13 13 15 19ZM22 20a2 2 0 1 0-4 0 2 2 0 1 0 4 0Z']
 ]
 function serviceIcon(path){
  return '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
