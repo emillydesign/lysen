@@ -1035,20 +1035,20 @@ function tick(now){
  draw()
 }
 const services=[
- ['Marcas','Identidades visuais que traduzem a essência da sua marca, da criação do primeiro logo à renovação de cores e formas.',
+ ['Marcas','Criação e redesign de identidades visuais, incluindo logotipos, paletas de cores, tipografia e elementos gráficos.',
  'M14 23C18 16 30 4 35 4Q38 7 20 28ZM18 19L24 24M14 23C5 22 10 31 3 33C11 37 19 34 20 28M5 34C15 39 25 29 35 33'],
- ['Sites','Sites e landing pages personalizados, do primeiro conceito à publicação. Já tem um site? Ele também pode ganhar vida nova.',
+ ['Sites','Criação e reformulação de sites, landing pages e conceitos de interfaces, com foco em estética, funcionalidade e experiência do usuário.',
  'M5 8Q8 5 20 6L31 6Q37 6 37 12V28Q37 34 31 34H9Q3 34 3 28V13Q3 10 5 8ZM3 14H37M9 10H9.5M14 10H14.5M8 27Q14 18 20 24T32 22M29 19H29.5'],
- ['Artes gráficas','Criação e edição de artes<br>para redes sociais, convites,<br>cardápios e embalagens.',
+ ['Artes gráficas','Criação e edição de materiais digitais e impressos, como publicações para redes sociais, cardápios, convites e embalagens.',
  'M8 29Q3 29 4 24L7 8Q8 3 13 4L29 7Q32 8 31 11M12 18Q12 13 17 13H32Q37 13 37 18V31Q37 36 32 36H17Q12 36 12 31ZM12 30Q18 18 25 27T37 25M30 20a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0Z'],
- ['Sob medida','De ícones para aplicativos a fontes, cursores e ilustrações. Que detalhe daria ao projeto a sua cara?',
+ ['Sob medida','Projetos personalizados de design, incluindo fontes, ícones, cursores, ilustrações e outras soluções desenvolvidas sob demanda.',
  'M20 15C13 12 14 3 20 3C27 3 26 12 20 15ZM25 19C28 10 38 11 37 17C36 23 29 22 25 19ZM23 24C32 22 36 32 30 35C24 38 22 29 23 24ZM17 24C19 33 11 39 7 34C3 29 10 24 17 24ZM15 19C9 25 0 20 3 14C6 9 13 13 15 19ZM22 20a2 2 0 1 0-4 0 2 2 0 1 0 4 0Z']
 ]
 function serviceIcon(path){
  return '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
 }
 const pages={"designer":"<small>Sobre a designer</small><h2>Oi, sou a <i>Emilly.</i></h2><p>Sou a designer por trás da Lysen, um estúdio independente onde arte, design e tecnologia se encontram.</p><a class=\"pill\" target=\"_top\" href=\"./#sobre\">Conheça o estúdio</a>","portfolio":"<small>Processo criativo</small><h2>Design<br><i>com IA.</i></h2><p>Eu conduzo a direção criativa de cada projeto. Uso inteligência artificial para explorar ideias, testar caminhos visuais e desenvolver sites.</p><a class=\"pill\" target=\"_top\" href=\"./#processo\">Conhecer o processo</a>","contato":"<small>Contato</small><h2>Qual é a sua<br><i>ideia?</i></h2><p>Me conte o que você imagina para o seu projeto, mesmo que ainda seja só um esboço.</p><a class=\"pill\" target=\"_top\" href=\"./#contato\">Vamos conversar</a>"}
-const overview='Na Lysen, sua ideia pode virar uma marca, um site ou uma arte para a tela e o papel. Conheça os planos e projetos sob medida.'
+const overview='Soluções em design gráfico e digital para marcas, negócios e projetos pessoais. Conheça os serviços disponíveis e encontre o plano ideal para você.'
 pages.planos='<div class="studio-group"><h2>Serviços e planos</h2>'+
  '<div class="studio-list" role="group" aria-label="Áreas de design">'+
  services.map(([name,,path])=>'<button type="button" aria-controls="service-info"><span class="service-icon">'+serviceIcon(path)+'<i aria-hidden="true"></i></span>'+name+'</button>').join('')+
